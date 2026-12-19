@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer times on a flight</title>
+<meta name="claude:search" content="A calculator that works out when each of the five daily Islamic prayers begins and ends during a flight, using the great-circle route and the sun's position at the plane's location. Enter departure and arrival airports and local times to get a sky-colour timeline, prayer windows, Hanafi Asr and Isha options, and the Qibla direction relative to the plane's nose. Also links a how-to video on praying on board. Similar to an in-flight salah or namaz time finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d24);--card:light-dark(#f6f3fb,#1d1636);--ink:light-dark(#1b1430,#f1edf9);--mute:light-dark(#625a78,#a9a0c2);--line:light-dark(#e3dcef,#33294f);--band:#231942;--acc:#ff7b54;--sky:#5fa8d3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="description" content="Works out when each prayer starts and ends during your flight, and which way to face.">
+<link rel="canonical" href="https://sultans-shield.github.io/flight-salah/"><meta property="og:url" content="https://sultans-shield.github.io/flight-salah/"><meta property="og:title" content="Prayer times on a flight"><meta property="og:description" content="Works out when each prayer starts and ends during your flight, and which way to face.">
+<script>try{const h=location.hash;if(h.startsWith('#move=')){const t=decodeURIComponent(h.slice(6));history.replaceState(null,'',location.pathname);if(!/[<>]/.test(t)&&typeof JSON.parse(t)==='object'&&!localStorage.getItem('flightSalah'))localStorage.setItem('flightSalah',t)}}catch(e){}</script>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:28px 0 26px}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:700}
+header p{margin:10px 0 0;color:#d7cff0;max-width:60ch}
+</style>
+<header><div class="wrap">
+<h1>When to pray on your flight</h1>
+<p>Follows the plane along its route and works out, from where the sun actually is above you, when each prayer time starts and ends on board.</p>
+</div></header>
+
+<style>
+form{background:var(--band);padding:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f{background:#2f2457;border-radius:14px;padding:12px 14px;color:#fff}
+.f b{display:block;font:600 13px/1.3 Inter,sans-serif;color:#cfc5ee;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #4a3d7e;background:#16102e;color:#fff;width:100%}
+.row input{flex:1 1 130px;width:auto}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+small{display:block;color:#b5abd6;font-size:13px;margin-top:6px}
+details.set{margin-top:12px;color:#fff}
+details.set summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#cfc5ee;font-weight:600}
+.go{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--acc);color:#1b1430;cursor:pointer}
+#err{color:#ffb4a0;font-weight:600}
+ul[role=listbox]{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#16102e;border:1px solid #4a3d7e;border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+ul[role=listbox] li{padding:10px 12px;min-height:44px;border-radius:8px;cursor:pointer;color:#fff}
+ul[role=listbox] li small{display:inline;margin:0 0 0 6px}
+ul[role=listbox] li[aria-selected=true],ul[role=listbox] li:hover{background:#2f2457}
+.ac{position:relative}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+label.ck input{width:22px;height:22px;min-height:0}
+</style>
+<form id="fm"><div class="wrap">
+<div class="grid">
+ <div class="f"><b>From</b><div class="ac"><input id="from" autocomplete="off" value="SIN" aria-label="From airport" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="fromL"><ul id="fromL" role="listbox" hidden></ul></div><small id="fromN"></small></div>
+ <div class="f"><b>To</b><div class="ac"><input id="to" autocomplete="off" value="LHR" aria-label="To airport" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="toL"><ul id="toL" role="listbox" hidden></ul></div><small id="toN"></small></div>
+ <div class="f"><b>Departs (local time at origin)</b><div class="row"><input type="date" id="dd" aria-label="Departure date"><input type="time" id="dt" value="23:35" aria-label="Departure time"></div></div>
+ <div class="f"><b>Arrives (local time at destination)</b><div class="row"><input type="date" id="ad" aria-label="Arrival date"><input type="time" id="at" value="06:00" aria-label="Arrival time"></div><small id="adN"></small></div>
+</div>
+<details class="set"><summary>Calculation settings</summary>
+<div class="grid">
+ <div class="f"><b>Asr starts when shadow is</b><select id="asr"><option value="2">2× object length (Hanafi)</option><option value="1">1× object length (Shafi'i, Maliki, Hanbali)</option></select></div>
+ <div class="f"><b>Fajr / Isha sun angle below horizon</b><div class="row"><input type="number" id="fa" value="18" step="0.5" min="10" max="20" aria-label="Fajr angle"><input type="number" id="ia" value="18" step="0.5" min="10" max="20" aria-label="Isha angle"></div><small>18° = true dawn and the white glow fully gone (Abu Hanifa)</small></div>
+ <div class="f"><label class="ck"><input type="checkbox" id="dip" checked> Use sunrise and sunset as seen from the plane</label><small>At cruising height the sun sets later and rises earlier than on the ground</small></div>
+ <div class="f"><b>Cruising altitude (feet)</b><input type="number" id="cru" value="37000" step="1000" min="0" max="45000"></div>
+</div>
+<small>Airport not listed? Pick the nearest big city, or type coordinates and a time zone, e.g. <code>33.55,72.83 Asia/Karachi</code></small>
+</details>
+<div class="go"><button type="submit">Work it out</button><span id="err" role="alert"></span></div>
+</div></form>
+
+<style>
+#out{padding-top:26px;padding-bottom:10px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;color:var(--mute)}
+.sum strong{color:var(--ink);font-size:20px;font-family:Outfit,sans-serif;display:block}
+.headline{font-size:clamp(24px,4.6vw,34px);margin:0 0 16px}
+.headline em{font-style:normal;color:var(--acc)}
+.strip{position:relative;height:74px;border-radius:14px;margin:34px 0 30px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);font:600 13px Inter,sans-serif;white-space:nowrap;color:var(--ink)}
+.mk.t span{bottom:100%;margin-bottom:4px}.mk.b span{top:100%;margin-top:4px}
+.mk.l span{left:0;transform:none}.mk.r span{left:auto;right:0;transform:none}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.ends span:last-child{text-align:right}
+</style>
+<main id="out" class="wrap" aria-live="polite"></main>
+
+<style>
+.wins{display:grid;gap:12px;margin:8px 0 28px}
+.w{background:var(--card);border-radius:16px;padding:16px 18px}
+.w h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.chip{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:var(--acc);color:#1b1430}
+.chip.soft{background:var(--line);color:var(--ink)}
+.w dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0}
+.w dt{color:var(--mute)}.w dd{margin:0}
+.w.none{background:transparent;border:1px dashed var(--line);padding:10px 18px;color:var(--mute)}
+.qb{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:6px 0 12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:14px;max-width:70ch;margin:24px 0 40px}
+</style>
+
+<style>
+#guide p{color:var(--mute);max-width:65ch;margin:0 0 14px}
+.vid:hover{outline:2px solid var(--acc)}
+.vid{display:flex;gap:14px;align-items:center;background:var(--band);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none;margin:0 0 22px}
+.vid i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.vid i::after{content:"";border-left:16px solid #1b1430;border-block:10px solid transparent;margin-left:4px}
+.vid span{display:block;color:#cfc5ee;font-size:14px}
+details.fold{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:var(--bg)}
+details.fold>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font:700 18px/1.2 Outfit,system-ui,sans-serif}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"Show";flex:none;font:600 14px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:var(--line);color:var(--ink)}
+details.fold[open]>summary::after{content:"Hide"}
+details.fold>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:14px}
+details.fold>div{padding:0 16px 16px}
+#guide{margin:6px 0 18px}
+footer{background:var(--band);color:#d7cff0;padding:22px 0;font-size:15px}
+footer a{color:#fff;font-weight:600}
+</style>
+<div id="hold" hidden><section id="guide">
+<h2>Praying on board</h2>
+<p>For questions about how to pray on board, check with a scholar you trust.</p>
+<a class="vid" href="https://youtube.com/shorts/P82u8AC2vrY" target="_blank" rel="noopener"><i></i><div><strong>Video: how to pray on a plane</strong><span>Watch on YouTube</span></div></a>
+</section></div>
+<footer><div class="wrap">Made by Sultan's Shield · <a href="../">More free apps</a> · <a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener">Follow on Instagram @sultans.shield</a></div></footer>
+
+<script>
+{
+const APS=`United Kingdom|Europe/London|LHR London Heathrow 51.47 -0.4543;LGW London Gatwick 51.1537 -0.1821;STN London Stansted 51.885 0.235;LTN London Luton 51.8747 -0.3683;LCY London City 51.5048 0.0495;SEN London Southend 51.5703 0.6933;MAN Manchester 53.3537 -2.275;BHX Birmingham 52.4539 -1.748;EDI Edinburgh 55.95 -3.3725;GLA Glasgow 55.8719 -4.4331;BRS Bristol 51.3827 -2.7191;LPL Liverpool 53.3336 -2.8497;NCL Newcastle 55.0375 -1.6917;LBA Leeds Bradford 53.8659 -1.6606;EMA East Midlands 52.8311 -1.3281;ABZ Aberdeen 57.2019 -2.1978;BFS Belfast International 54.6575 -6.2158;BHD Belfast City 54.6181 -5.8725;CWL Cardiff 51.3967 -3.3433;SOU Southampton 50.9503 -1.3568;EXT Exeter 50.7344 -3.4139;NQY Newquay 50.4406 -4.9954
+Ireland|Europe/Dublin|DUB Dublin 53.4264 -6.2499;ORK Cork 51.8413 -8.4911;SNN Shannon 52.702 -8.9248
+France|Europe/Paris|CDG Paris Charles de Gaulle 49.0097 2.5479;ORY Paris Orly 48.7262 2.3652;BVA Paris Beauvais 49.4544 2.1128;NCE Nice 43.6584 7.2159;LYS Lyon 45.7256 5.0811;MRS Marseille 43.4393 5.2214;TLS Toulouse 43.6291 1.3638;BOD Bordeaux 44.8283 -0.7156;NTE Nantes 47.1532 -1.6107;BSL Basel Mulhouse 47.5896 7.5299
+Netherlands|Europe/Amsterdam|AMS Amsterdam Schiphol 52.3105 4.7683;EIN Eindhoven 51.45 5.3747;RTM Rotterdam 51.9569 4.4372
+Belgium|Europe/Brussels|BRU Brussels 50.901 4.4844;CRL Brussels Charleroi 50.4592 4.4538
+Luxembourg|Europe/Luxembourg|LUX Luxembourg 49.6233 6.2044
+Germany|Europe/Berlin|FRA Frankfurt 50.0379 8.5622;MUC Munich 48.3538 11.7861;BER Berlin 52.3667 13.5033;DUS Düsseldorf 51.2895 6.7668;HAM Hamburg 53.6304 9.9882;CGN Cologne Bonn 50.8659 7.1427;STR Stuttgart 48.6899 9.222;HAJ Hannover 52.4611 9.685;NUE Nuremberg 49.4987 11.0669;DTM Dortmund 51.5183 7.6122
+Switzerland|Europe/Zurich|ZRH Zurich 47.4582 8.5555;GVA Geneva 46.2381 6.109
+Austria|Europe/Vienna|VIE Vienna 48.1103 16.5697;SZG Salzburg 47.7933 13.0043;INN Innsbruck 47.2602 11.344
+Denmark|Europe/Copenhagen|CPH Copenhagen 55.618 12.6508
+Sweden|Europe/Stockholm|ARN Stockholm Arlanda 59.6498 17.9238;GOT Gothenburg 57.6628 12.2798
+Norway|Europe/Oslo|OSL Oslo 60.1976 11.1004;BGO Bergen 60.2934 5.2181
+Finland|Europe/Helsinki|HEL Helsinki 60.3172 24.9633
+Iceland|Atlantic/Reykjavik|KEF Reykjavik Keflavik 63.985 -22.6056
+Spain|Europe/Madrid|MAD Madrid 40.4983 -3.5676;BCN Barcelona 41.2974 2.0833;AGP Malaga 36.6749 -4.4991;ALC Alicante 38.2822 -0.5582;PMI Palma de Mallorca 39.5517 2.7388;VLC Valencia 39.4893 -0.4816;SVQ Seville 37.418 -5.8931;IBZ Ibiza 38.8729 1.3731;BIO Bilbao 43.3011 -2.9106
+Spain (Canary Islands)|Atlantic/Canary|TFS Tenerife South 28.0445 -16.5725;LPA Gran Canaria 27.9319 -15.3866;ACE Lanzarote 28.9455 -13.6052
+Portugal|Europe/Lisbon|LIS Lisbon 38.7742 -9.1342;OPO Porto 41.2481 -8.6814;FAO Faro 37.0144 -7.9659
+Portugal (Madeira)|Atlantic/Madeira|FNC Madeira Funchal 32.6979 -16.7745
+Italy|Europe/Rome|FCO Rome Fiumicino 41.8003 12.2389;CIA Rome Ciampino 41.7994 12.5949;MXP Milan Malpensa 45.6306 8.7281;LIN Milan Linate 45.4451 9.2767;BGY Milan Bergamo 45.6739 9.7042;VCE Venice 45.5053 12.3519;BLQ Bologna 44.5354 11.2887;FLR Florence 43.81 11.2051;PSA Pisa 43.6839 10.3927;NAP Naples 40.886 14.2908;CTA Catania 37.4668 15.0664;PMO Palermo 38.176 13.091;BRI Bari 41.1389 16.7606;TRN Turin 45.2008 7.6496;CAG Cagliari 39.2515 9.0543
+Malta|Europe/Malta|MLA Malta 35.8575 14.4775
+Greece|Europe/Athens|ATH Athens 37.9364 23.9445;SKG Thessaloniki 40.5197 22.9709;HER Heraklion Crete 35.3397 25.1803;RHO Rhodes 36.4054 28.0862;CFU Corfu 39.6019 19.9117
+Cyprus|Asia/Nicosia|LCA Larnaca 34.8751 33.6249;PFO Paphos 34.718 32.4857
+Albania|Europe/Tirane|TIA Tirana 41.4147 19.7206
+Bosnia and Herzegovina|Europe/Sarajevo|SJJ Sarajevo 43.8246 18.3315;TZL Tuzla 44.4587 18.7248;OMO Mostar 43.2829 17.8459;BNX Banja Luka 44.9414 17.2975
+Kosovo|Europe/Belgrade|PRN Pristina 42.5728 21.0358
+North Macedonia|Europe/Skopje|SKP Skopje 41.9616 21.6214;OHD Ohrid 41.18 20.7423
+Montenegro|Europe/Podgorica|TGD Podgorica 42.3594 19.2519;TIV Tivat 42.4047 18.7233
+Serbia|Europe/Belgrade|BEG Belgrade 44.8184 20.3091;INI Nis 43.3373 21.8537
+Croatia|Europe/Zagreb|ZAG Zagreb 45.7429 16.0688;SPU Split 43.5389 16.298;DBV Dubrovnik 42.5614 18.2682;ZAD Zadar 44.1083 15.3467;PUY Pula 44.8935 13.9222
+Slovenia|Europe/Ljubljana|LJU Ljubljana 46.2237 14.4576
+Bulgaria|Europe/Sofia|SOF Sofia 42.6967 23.4114;VAR Varna 43.2321 27.8251;BOJ Burgas 42.5696 27.5152
+Romania|Europe/Bucharest|OTP Bucharest 44.5711 26.085;CLJ Cluj-Napoca 46.7852 23.6862;TSR Timisoara 45.8099 21.3379;IAS Iasi 47.1785 27.6206
+Moldova|Europe/Chisinau|RMO Chisinau 46.9277 28.931
+Poland|Europe/Warsaw|WAW Warsaw 52.1657 20.9671;KRK Krakow 50.0777 19.7848;GDN Gdansk 54.3776 18.4662;WRO Wroclaw 51.1027 16.8858;KTW Katowice 50.4743 19.08
+Czechia|Europe/Prague|PRG Prague 50.1008 14.26
+Hungary|Europe/Budapest|BUD Budapest 47.4369 19.2556
+Slovakia|Europe/Bratislava|BTS Bratislava 48.1702 17.2127
+Latvia|Europe/Riga|RIX Riga 56.9236 23.9711
+Lithuania|Europe/Vilnius|VNO Vilnius 54.6341 25.2858
+Estonia|Europe/Tallinn|TLL Tallinn 59.4133 24.8328
+Ukraine|Europe/Kiev|KBP Kyiv Boryspil 50.345 30.8947
+Russia|Europe/Moscow|SVO Moscow Sheremetyevo 55.9726 37.4146;DME Moscow Domodedovo 55.4088 37.9063
+Turkey|Europe/Istanbul|IST Istanbul 41.2753 28.7519;SAW Istanbul Sabiha Gokcen 40.8986 29.3092;AYT Antalya 36.8987 30.8005;ESB Ankara 40.1281 32.9951;ADB Izmir 38.2924 27.157;DLM Dalaman 36.7131 28.7925;BJV Bodrum 37.2506 27.6643;TZX Trabzon 40.9951 39.7897
+Azerbaijan|Asia/Baku|GYD Baku 40.4675 50.0467
+Georgia|Asia/Tbilisi|TBS Tbilisi 41.6692 44.9547
+Armenia|Asia/Yerevan|EVN Yerevan 40.1473 44.3959
+Uzbekistan|Asia/Tashkent|TAS Tashkent 41.2579 69.2812;SKD Samarkand 39.7005 66.9838
+Kazakhstan|Asia/Almaty|ALA Almaty 43.3521 77.0405;NQZ Astana 51.0222 71.4669
+Kyrgyzstan|Asia/Bishkek|FRU Bishkek 43.0613 74.4776
+Tajikistan|Asia/Dushanbe|DYU Dushanbe 38.5433 68.825
+United Arab Emirates|Asia/Dubai|DXB Dubai 25.2532 55.3657;DWC Dubai World Central 24.896 55.161;AUH Abu Dhabi 24.433 54.6511;SHJ Sharjah 25.3286 55.5172;RKT Ras Al Khaimah 25.6135 55.9388
+Qatar|Asia/Qatar|DOH Doha 25.2731 51.6081
+Bahrain|Asia/Bahrain|BAH Bahrain 26.2708 50.6336
+Kuwait|Asia/Kuwait|KWI Kuwait 29.2266 47.9689
+Oman|Asia/Muscat|MCT Muscat 23.5933 58.2844;SLL Salalah 17.0387 54.0913
+Saudi Arabia|Asia/Riyadh|JED Jeddah 21.6796 39.1565;MED Madinah 24.5534 39.7051;RUH Riyadh 24.9576 46.6988;DMM Dammam 26.4712 49.7979;TIF Taif 21.4834 40.5443;AHB Abha 18.2404 42.6566;TUU Tabuk 28.3654 36.6189;ELQ Qassim 26.3028 43.7744
+Jordan|Asia/Amman|AMM Amman 31.7226 35.9932;AQJ Aqaba 29.6116 35.0181
+Lebanon|Asia/Beirut|BEY Beirut 33.8209 35.4884
+Syria|Asia/Damascus|DAM Damascus 33.4115 36.5156
+Iraq|Asia/Baghdad|BGW Baghdad 33.2625 44.2346;EBL Erbil 36.2376 43.9632;NJF Najaf 31.9899 44.4043;BSR Basra 30.5491 47.6621
+Iran|Asia/Tehran|IKA Tehran Imam Khomeini 35.4161 51.1522;MHD Mashhad 36.2352 59.641
+Israel|Asia/Jerusalem|TLV Tel Aviv 32.0055 34.8854
+Afghanistan|Asia/Kabul|KBL Kabul 34.5659 69.2123
+Egypt|Africa/Cairo|CAI Cairo 30.1219 31.4056;HRG Hurghada 27.1783 33.7994;SSH Sharm El Sheikh 27.9773 34.395;LXR Luxor 25.671 32.7066;HBE Alexandria Borg El Arab 30.9177 29.6964
+Morocco|Africa/Casablanca|CMN Casablanca 33.3675 -7.5898;RAK Marrakesh 31.6069 -8.0363;AGA Agadir 30.325 -9.4131;TNG Tangier 35.7269 -5.9169;FEZ Fez 33.9273 -4.978;RBA Rabat 34.0515 -6.7515
+Tunisia|Africa/Tunis|TUN Tunis 36.851 10.2272;DJE Djerba 33.875 10.7755;MIR Monastir 35.7581 10.7547
+Algeria|Africa/Algiers|ALG Algiers 36.691 3.2154;ORN Oran 35.6239 -0.6212
+Libya|Africa/Tripoli|MJI Tripoli Mitiga 32.8941 13.276
+Sudan|Africa/Khartoum|KRT Khartoum 15.5895 32.5532
+Ethiopia|Africa/Addis_Ababa|ADD Addis Ababa 8.9779 38.7993
+Kenya|Africa/Nairobi|NBO Nairobi -1.3192 36.9278;MBA Mombasa -4.0348 39.5942
+Tanzania|Africa/Dar_es_Salaam|DAR Dar es Salaam -6.8781 39.2026;ZNZ Zanzibar -6.222 39.2249
+Uganda|Africa/Kampala|EBB Entebbe 0.0424 32.4435
+Rwanda|Africa/Kigali|KGL Kigali -1.9686 30.1395
+Somalia|Africa/Mogadishu|MGQ Mogadishu 2.0144 45.3047;HGA Hargeisa 9.5182 44.0888
+Djibouti|Africa/Djibouti|JIB Djibouti 11.5473 43.1595
+South Africa|Africa/Johannesburg|JNB Johannesburg -26.1337 28.242;CPT Cape Town -33.9715 18.6021;DUR Durban -29.6144 31.1197
+Nigeria|Africa/Lagos|LOS Lagos 6.5774 3.3212;ABV Abuja 9.0068 7.2632;KAN Kano 12.0476 8.5246
+Ghana|Africa/Accra|ACC Accra 5.6052 -0.1668
+Senegal|Africa/Dakar|DSS Dakar 14.67 -17.0733
+Mauritius|Indian/Mauritius|MRU Mauritius -20.4302 57.6836
+Seychelles|Indian/Mahe|SEZ Seychelles -4.6743 55.5218
+India|Asia/Kolkata|DEL Delhi 28.5562 77.1;BOM Mumbai 19.0896 72.8656;BLR Bengaluru 13.1986 77.7066;MAA Chennai 12.9941 80.1709;HYD Hyderabad 17.2403 78.4294;CCU Kolkata 22.6547 88.4467;COK Kochi 10.152 76.4019;AMD Ahmedabad 23.0772 72.6347;GOI Goa 15.3808 73.8314;ATQ Amritsar 31.7096 74.7973;LKO Lucknow 26.7606 80.8893;JAI Jaipur 26.8242 75.8122;TRV Thiruvananthapuram 8.4821 76.9201;CCJ Kozhikode Calicut 11.1368 75.9553;PNQ Pune 18.5821 73.9197;SXR Srinagar 33.9871 74.7742
+Pakistan|Asia/Karachi|ISB Islamabad 33.549 72.825;LHE Lahore 31.5216 74.4036;KHI Karachi 24.9065 67.1608;SKT Sialkot 32.5356 74.3639;PEW Peshawar 33.9939 71.5146;MUX Multan 30.2032 71.4191;LYP Faisalabad 31.365 72.9948;UET Quetta 30.2514 66.9378
+Bangladesh|Asia/Dhaka|DAC Dhaka 23.8433 90.3978;ZYL Sylhet 24.9632 91.8668;CGP Chittagong 22.2496 91.8133
+Sri Lanka|Asia/Colombo|CMB Colombo 7.1808 79.8841
+Maldives|Indian/Maldives|MLE Male 4.1918 73.529
+Nepal|Asia/Kathmandu|KTM Kathmandu 27.6966 85.3591
+Singapore|Asia/Singapore|SIN Singapore Changi 1.3644 103.9915
+Malaysia|Asia/Kuala_Lumpur|KUL Kuala Lumpur 2.7456 101.7099;PEN Penang 5.2971 100.277;BKI Kota Kinabalu 5.9372 116.051;KCH Kuching 1.4847 110.347;LGK Langkawi 6.3297 99.7287
+Brunei|Asia/Brunei|BWN Bandar Seri Begawan 4.9442 114.9283
+Indonesia|Asia/Jakarta|CGK Jakarta -6.1256 106.6559;SUB Surabaya -7.3798 112.7869;KNO Medan Kualanamu 3.6422 98.8853;YIA Yogyakarta -7.9 110.0573;BTH Batam 1.121 104.119
+Indonesia (Bali, Lombok, Sulawesi)|Asia/Makassar|DPS Bali Denpasar -8.7482 115.167;LOP Lombok -8.7573 116.2767;UPG Makassar -5.0617 119.554
+Thailand|Asia/Bangkok|BKK Bangkok Suvarnabhumi 13.69 100.7501;DMK Bangkok Don Mueang 13.9126 100.6068;HKT Phuket 8.1132 98.3169;CNX Chiang Mai 18.7668 98.9626
+Vietnam|Asia/Ho_Chi_Minh|SGN Ho Chi Minh City 10.8188 106.652;HAN Hanoi 21.2212 105.8072
+Cambodia|Asia/Phnom_Penh|PNH Phnom Penh 11.5466 104.8441
+Myanmar|Asia/Yangon|RGN Yangon 16.9073 96.1332
+Philippines|Asia/Manila|MNL Manila 14.5086 121.0198;CEB Cebu 10.3075 123.9794
+Hong Kong|Asia/Hong_Kong|HKG Hong Kong 22.308 113.9185
+Macau|Asia/Macau|MFM Macau 22.1496 113.5916
+Taiwan|Asia/Taipei|TPE Taipei Taoyuan 25.0797 121.2342
+China|Asia/Shanghai|PEK Beijing Capital 40.0799 116.6031;PKX Beijing Daxing 39.5098 116.4105;PVG Shanghai Pudong 31.1443 121.8083;SHA Shanghai Hongqiao 31.1979 121.3363;CAN Guangzhou 23.3924 113.2988;SZX Shenzhen 22.6393 113.8107;TFU Chengdu Tianfu 30.3125 104.4417;URC Urumqi 43.9071 87.4742
+South Korea|Asia/Seoul|ICN Seoul Incheon 37.4602 126.4407
+Japan|Asia/Tokyo|NRT Tokyo Narita 35.772 140.3929;HND Tokyo Haneda 35.5494 139.7798;KIX Osaka Kansai 34.432 135.2304
+Australia|Australia/Sydney|SYD Sydney -33.9399 151.1753
+Australia (Victoria)|Australia/Melbourne|MEL Melbourne -37.669 144.841
+Australia (Queensland)|Australia/Brisbane|BNE Brisbane -27.3942 153.1218
+Australia (Western Australia)|Australia/Perth|PER Perth -31.9385 115.9672
+Australia (South Australia)|Australia/Adelaide|ADL Adelaide -34.945 138.5306
+New Zealand|Pacific/Auckland|AKL Auckland -37.0082 174.785;CHC Christchurch -43.4894 172.5322
+USA|America/New_York|JFK New York JFK 40.6413 -73.7781;EWR Newark 40.6895 -74.1745;BOS Boston 42.3656 -71.0096;IAD Washington Dulles 38.9531 -77.4565;PHL Philadelphia 39.8744 -75.2424;ATL Atlanta 33.6407 -84.4277;MIA Miami 25.7959 -80.287;MCO Orlando 28.4312 -81.3081
+USA (Michigan)|America/Detroit|DTW Detroit 42.2162 -83.3554
+USA (Central)|America/Chicago|ORD Chicago O'Hare 41.9742 -87.9073;DFW Dallas Fort Worth 32.8998 -97.0403;IAH Houston 29.9902 -95.3368
+USA (Mountain)|America/Denver|DEN Denver 39.8561 -104.6737
+USA (Pacific)|America/Los_Angeles|LAX Los Angeles 33.9416 -118.4085;SFO San Francisco 37.6213 -122.379;SEA Seattle 47.4502 -122.3088;LAS Las Vegas 36.084 -115.1537
+Canada|America/Toronto|YYZ Toronto 43.6777 -79.6248;YUL Montreal 45.4706 -73.7408
+Canada (British Columbia)|America/Vancouver|YVR Vancouver 49.1967 -123.1815
+Canada (Alberta)|America/Edmonton|YYC Calgary 51.1215 -114.0076
+Mexico|America/Mexico_City|MEX Mexico City 19.4361 -99.0719
+Mexico (Quintana Roo)|America/Cancun|CUN Cancun 21.0365 -86.8771
+Brazil|America/Sao_Paulo|GRU Sao Paulo Guarulhos -23.4356 -46.4731
+Argentina|America/Argentina/Buenos_Aires|EZE Buenos Aires Ezeiza -34.8222 -58.5358
+Colombia|America/Bogota|BOG Bogota 4.7016 -74.1469
+Peru|America/Lima|LIM Lima -12.0219 -77.1143
+Panama|America/Panama|PTY Panama City 9.0714 -79.3835
+Trinidad and Tobago|America/Port_of_Spain|POS Port of Spain 10.5954 -61.3372
+Guyana|America/Guyana|GEO Georgetown 6.4985 -58.2541`;
+const AP=[];
+for(const l of APS.split('\n')){const[c,tz,it]=l.split('|');for(const x of it.split(';')){const p=x.split(' ');AP.push({code:p[0],name:p.slice(1,-2).join(' '),country:c,lat:+p[p.length-2],lon:+p[p.length-1],tz})}}
+const byCode=Object.fromEntries(AP.map(a=>[a.code,a]));
+const $=i=>document.getElementById(i);
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const label=a=>`${a.code} – ${a.name}, ${a.country}`;
+function search(q){
+ q=norm(q.trim().replace(/\s+–.*$/,''));if(!q)return[];
+ const r=[];
+ for(const a of AP){const c=a.code.toLowerCase(),n=norm(a.name),k=norm(a.country);let s=
+  c===q?0:n===q?1:n.startsWith(q)?2:c.startsWith(q)?3:(' '+n).includes(' '+q)?4:k.startsWith(q)?5:(n+' '+k).includes(q)?6:-1;
+  if(s>=0)r.push([s,a])}
+ return r.sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+}
+
+const D=Math.PI/180, H=36e5, KAABA=[21.4225,39.8262];
+const COL={Fajr:'#c86b98',Zuhr:'#f5c242',Asr:'#ff7b54',Maghrib:'#b4405f',Isha:'#5b3f8c',Sunrise:'#9fd8f5'};
+const NAME={fajr:'Fajr',sunrise:'Sunrise',zuhr:'Zuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
+let opt={};
+
+function sun(ms,lat,lon){
+ const T=(ms/864e5+2440587.5-2451545)/36525;
+ const L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360;
+ const M=357.52911+T*(35999.05029-0.0001537*T);
+ const e=0.016708634-T*(0.000042037+0.0000001267*T);
+ const C=Math.sin(M*D)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*D)*(0.019993-0.000101*T)+Math.sin(3*M*D)*0.000289;
+ const om=125.04-1934.136*T, lam=L0+C-0.00569-0.00478*Math.sin(om*D);
+ const eps=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60+0.00256*Math.cos(om*D);
+ const dec=Math.asin(Math.sin(eps*D)*Math.sin(lam*D)), y=Math.tan(eps*D/2)**2;
+ const eq=4/D*(y*Math.sin(2*L0*D)-2*e*Math.sin(M*D)+4*e*y*Math.sin(M*D)*Math.cos(2*L0*D)-0.5*y*y*Math.sin(4*L0*D)-1.25*e*e*Math.sin(2*M*D));
+ const mins=((ms/6e4)%1440+1440)%1440;
+ const ha=((mins+eq+4*lon)/4-180+540)%360-180;
+ const alt=Math.asin(Math.sin(lat*D)*Math.sin(dec)+Math.cos(lat*D)*Math.cos(dec)*Math.cos(ha*D))/D;
+ return {alt,ha,dec:dec/D};
+}
+function state(t,p){
+ const s=sun(t,p.lat,p.lon);
+ const hz=-0.833-(opt.dip?1.76*Math.sqrt(Math.max(0,p.h||0))/60:0);
+ const asrAlt=Math.atan(1/(opt.asrF+Math.tan(Math.abs(p.lat-s.dec)*D)))/D;
+ return {dawn:s.alt>-opt.fa,rise:s.alt>hz,noon:s.ha>=0,asr:s.ha>0&&s.alt<asrAlt,dusk:s.alt>-opt.ia,alt:s.alt,ha:s.ha};
+}
+const EV=[['dawn',true,'fajr'],['rise',true,'sunrise'],['rise',false,'maghrib'],['noon',true,'zuhr'],['asr',true,'asr'],['dusk',false,'isha']];
+function scan(t0,t1,pos,step){
+ const ev=[];let pt=t0,ps=state(pt,pos(pt));
+ for(let t=t0+step;;t+=step){
+  if(t>t1)t=t1;
+  const cs=state(t,pos(t));
+  for(const [k,dir,name] of EV){
+   if(ps[k]!==cs[k]&&cs[k]===dir){
+    let a=pt,b=t;
+    while(b-a>4000){const m=(a+b)/2;if(state(m,pos(m))[k]===dir)b=m;else a=m}
+    const hb=state(b,pos(b)).ha;
+    if((name==='sunrise'||name==='fajr')&&hb>0)continue;
+    if((name==='maghrib'||name==='isha')&&hb<0)continue;
+    ev.push({name,t:b});
+   }
+  }
+  pt=t;ps=cs;if(t>=t1)break;
+ }
+ return ev.sort((a,b)=>a.t-b.t);
+}
+function vec(lat,lon){return[Math.cos(lat*D)*Math.cos(lon*D),Math.cos(lat*D)*Math.sin(lon*D),Math.sin(lat*D)]}
+function gc(a,b){const v1=vec(a.lat,a.lon),v2=vec(b.lat,b.lon);const d=Math.acos(Math.min(1,v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]));
+ return f=>{if(d<1e-9)return{lat:a.lat,lon:a.lon};const A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d);const x=A*v1[0]+B*v2[0],y=A*v1[1]+B*v2[1],z=A*v1[2]+B*v2[2];return{lat:Math.atan2(z,Math.hypot(x,y))/D,lon:Math.atan2(y,x)/D}}}
+function dist(a,b){const v1=vec(a.lat,a.lon),v2=vec(b.lat,b.lon);return 6371*Math.acos(Math.min(1,v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]))}
+function bearing(a,b){const y=Math.sin((b.lon-a.lon)*D)*Math.cos(b.lat*D),x=Math.cos(a.lat*D)*Math.sin(b.lat*D)-Math.sin(a.lat*D)*Math.cos(b.lat*D)*Math.cos((b.lon-a.lon)*D);return(Math.atan2(y,x)/D+360)%360}
+
+const fmts={};
+function fm(tz){return fmts[tz]||(fmts[tz]=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'}))}
+function parts(ms,tz){const o={};for(const p of fm(tz).formatToParts(ms))o[p.type]=p.value;return o}
+function offset(ms,tz){const o=parts(ms,tz);return Date.UTC(+o.year,o.month-1,+o.day,+o.hour%24,+o.minute,+o.second)-Math.floor(ms/1000)*1000}
+function zoned(date,time,tz){const[y,mo,d]=date.split('-').map(Number),[h,mi]=time.split(':').map(Number);const base=Date.UTC(y,mo-1,d,h,mi);let g=base;for(let i=0;i<3;i++)g=base-offset(g,tz);return g}
+function tf(ms,tz,wd=true){const o=parts(ms,tz);return(wd?o.weekday+' ':'')+o.hour+':'+o.minute}
+function dur(ms){const m=Math.round(Math.abs(ms)/6e4);return(m>=60?Math.floor(m/60)+'h ':'')+(m%60)+'m'}
+function ll(p){return Math.abs(p.lat).toFixed(1)+'°'+(p.lat>=0?'N':'S')+' '+Math.abs(p.lon).toFixed(1)+'°'+(p.lon>=0?'E':'W')}
+function addDay(ds,n){const[y,m,d]=ds.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d+n));return x.toISOString().slice(0,10)}
+let lastDd='',groundOpen=false;
+function lab(n){return !n||n==='unknown'?'—':n==='sunrise'?'None due':NAME[n]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+
+function place(v){
+ v=v.trim();
+ const m=v.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s+([A-Za-z_\/+-]+)$/);
+ if(m){try{new Intl.DateTimeFormat('en',{timeZone:m[3]});return{code:'',name:ll({lat:+m[1],lon:+m[2]}),lat:+m[1],lon:+m[2],tz:m[3]}}catch(e){return null}}
+ const c=byCode[v.slice(0,3).toUpperCase()];
+ if(c&&(v.length===3||/^[A-Za-z]{3}\s+–/.test(v)))return{...c,name:c.name+', '+c.country};
+ const a=search(v)[0];
+ return a?{...a,name:a.name+', '+a.country}:null;
+}
+function skyCol(a){
+ const S=[[-24,[11,10,26]],[-18,[28,24,64]],[-12,[70,51,122]],[-6,[178,96,127]],[-1,[255,140,90]],[3,[255,211,138]],[10,[159,216,245]],[60,[110,195,239]]];
+ if(a<=S[0][0])return'rgb(11,10,26)';
+ for(let i=1;i<S.length;i++)if(a<=S[i][0]){const[a0,c0]=S[i-1],[a1,c1]=S[i],f=(a-a0)/(a1-a0);return'rgb('+c0.map((c,j)=>Math.round(c+(c1[j]-c)*f)).join(',')+')'}
+ return'rgb(110,195,239)';
+}
+function relDesc(r){r=((r+540)%360)-180;const a=Math.abs(r),clock=Math.round(((r+360)%360)/30)%12||12;
+ const side=a<12?'straight ahead of you':a>168?'directly behind you':Math.round(a)+'° '+(r>0?'right':'left')+' of the nose'+(a>100?', behind the wing':'');
+ return clock+" o'clock — "+side}
+
+function run(e){
+ e&&e.preventDefault();
+ const err=$('err');err.textContent='';
+ const A=place($('from').value),B=place($('to').value);
+ $('fromN').textContent=A?A.name+' · '+A.tz:'Airport not found';
+ $('toN').textContent=B?B.name+' · '+B.tz:'Airport not found';
+ if(A&&!A.code)A.code='Start';if(B&&!B.code)B.code='End';
+ if(!A||!B){err.textContent='Pick both airports from the list (or type coordinates).';return}
+ if(!$('dd').value||!$('dt').value||!$('ad').value||!$('at').value){err.textContent='Add departure and arrival dates and times.';return}
+ opt={asrF:+$('asr').value,fa:+$('fa').value||18,ia:+$('ia').value||18,dip:$('dip').checked,cru:(+$('cru').value||0)*0.3048};
+ const dep=zoned($('dd').value,$('dt').value,A.tz);
+ let arr=zoned($('ad').value,$('at').value,B.tz),moved=0;
+ while(arr<=dep&&moved<3){$('ad').value=addDay($('ad').value,1);moved++;arr=zoned($('ad').value,$('at').value,B.tz)}
+ const len=arr-dep;
+ if(!(len>0)){err.textContent='Arrival needs to be after departure — check the dates.';return}
+ $('adN').textContent=moved?`Moved to ${tf(arr,B.tz,true).split(' ')[0]} ${$('ad').value.split('-').reverse().join('/')} — the arrival time was before take-off, so it's taken as the next day`:'';
+ lastDd=$('dd').value;
+ if(len>30*H){err.textContent='That flight is longer than 30 hours — check the dates.';return}
+ try{localStorage.setItem('flightSalah',JSON.stringify(['from','to','dd','dt','ad','at'].map(i=>$(i).value)))}catch(x){}
+
+ const path=gc(A,B),climb=Math.min(25*6e4,len*.3),desc=Math.min(30*6e4,len*.3);
+ const fpos=t=>{const f=Math.min(1,Math.max(0,(t-dep)/len)),p=path(f);p.h=opt.cru*Math.max(0,Math.min(1,(t-dep)/climb,(arr-t)/desc));return p};
+ const gA={lat:A.lat,lon:A.lon,h:0},gB={lat:B.lat,lon:B.lon,h:0};
+ const before=scan(dep-36*H,dep,()=>gA,12e4),last=before[before.length-1];
+ const inF=scan(dep,arr,fpos,6e4);
+ const next=scan(arr,arr+30*H,()=>gB,12e4)[0];
+ const wins=[];let cur=last||{name:'unknown',t:dep};
+ for(const ev of inF){wins.push({name:cur.name,s:cur.t,e:ev.t});cur=ev}
+ wins.push({name:cur.name,s:cur.t,e:next?next.t:arr});
+
+ const T2=(t)=>`${tf(t,A.tz)} ${A.code} · ${tf(t,B.tz)} ${B.code}`;
+ const onboard=wins.filter(w=>w.name!=='sunrise'&&w.s>=dep&&w.e<=arr).map(w=>NAME[w.name]);
+ const touching=wins.filter(w=>w.name!=='sunrise'&&w.name!=='unknown').map(w=>NAME[w.name]);
+
+ // sky strip
+ const N=140,stops=[];for(let i=0;i<=N;i++){const t=dep+len*i/N;stops.push(skyCol(sun(t,fpos(t).lat,fpos(t).lon).alt)+' '+(i/N*100).toFixed(2)+'%')}
+ const mks=inF.map((ev,i)=>{const pc=Math.min(97,Math.max(3,(ev.t-dep)/len*100));return`<div class="mk ${i%2?'b':'t'} ${pc<18?'l':pc>82?'r':''}" style="left:${pc}%"><span>${ev.name==='sunrise'?'Sunrise':NAME[ev.name]} ${tf(ev.t,A.tz,false)}</span></div>`}).join('');
+
+ const cards=wins.map(w=>{
+  if(w.name==='sunrise')return`<div class="w none">Sunrise ${w.s<dep?'(before takeoff)':tf(w.s,A.tz)} → midday: no obligatory prayer due.</div>`;
+  if(w.name==='unknown')return`<div class="w none">Couldn't place the prayer time at takeoff (very high latitude).</div>`;
+  const pre=w.s<dep,post=w.e>arr,n=NAME[w.name];
+  const verdict=pre&&post?['Pray before boarding, on board or after landing','soft']:pre?['Pray before boarding, or on board','soft']:post?['Pray on board, or after landing','soft']:['Pray on board',''];
+  const s0=Math.max(w.s,dep),e0=Math.min(w.e,arr);
+  const sug=Math.min(Math.max(s0,dep+20*6e4),e0-5*6e4)>s0?Math.min(Math.max(s0,dep+20*6e4),e0-5*6e4):s0;
+  const p=fpos(sug),hd=bearing(p,{lat:B.lat,lon:B.lon}),qb=bearing(p,{lat:KAABA[0],lon:KAABA[1]});
+  const startTxt=pre?`${tf(w.s,A.tz)} ${A.code} — before takeoff`:`${T2(w.s)} <br><span style="color:var(--mute)">${dur(w.s-dep)} into the flight, near ${ll(fpos(w.s))}</span>`;
+  const endTxt=post?(next||w.e>arr?`${tf(w.e,B.tz)} ${B.code} — after landing`:'after landing'):`${T2(w.e)} <br><span style="color:var(--mute)">${dur(w.e-dep)} into the flight</span>`;
+  return`<div class="w"><h3><span class="dot" style="background:${COL[n]}"></span>${n}<span class="chip ${verdict[1]}">${verdict[0]}</span></h3>
+<dl><dt>Starts</dt><dd>${startTxt}</dd><dt>Ends</dt><dd>${endTxt}</dd><dt>On board</dt><dd>${dur(e0-s0)} of this window is in the air${e0-s0<25*6e4&&!pre&&!post?' — <strong>tight, be ready</strong>':''}</dd></dl>
+<div class="qb">At ${T2(sug)}: Qibla is at <strong>${relDesc(qb-hd)}</strong> (compass ${Math.round(qb)}°, plane heading ≈${Math.round(hd)}°).</div></div>`;
+ }).join('');
+
+ const table=(P,date)=>{const d0=zoned(date,'00:00',P.tz),ev=scan(d0,d0+24*H,()=>({lat:P.lat,lon:P.lon,h:0}),12e4),g=k=>{const x=ev.find(v=>v.name===k);return x?tf(x.t,P.tz,false):'—'};return['fajr','sunrise','zuhr','asr','maghrib','isha'].map(g)};
+ const ta=table(A,$('dd').value),tb=table(B,$('ad').value);
+
+ const gd=$('guide');$('hold').appendChild(gd);
+ $('out').innerHTML=`
+<p class="headline">${onboard.length?`${onboard.length>1?'Prayers that fall':'Prayer that falls'} entirely in the air: <em>${onboard.join(', ')}</em>`:`No prayer falls entirely in the air${touching.length?` — but ${esc(touching.join(', '))} time${touching.length>1?'s overlap':' overlaps'} the flight`:''}`}</p>
+<div class="sum"><span><strong>${dur(len)}</strong>flight time</span><span><strong>${Math.round(dist(A,B)).toLocaleString()} km</strong>great-circle route</span><span><strong>${lab(last&&last.name)}</strong>time at takeoff</span><span><strong>${lab(wins[wins.length-1].name)}</strong>time on landing</span></div>
+<div class="strip" style="background:linear-gradient(90deg,${stops.join(',')})" role="img" aria-label="Sky colour above the plane from takeoff to landing">${mks}</div>
+<div class="ends"><span>Takeoff<br>${tf(dep,A.tz)} ${esc(A.code)}</span><span>Landing<br>${tf(arr,B.tz)} ${esc(B.code)}</span></div>
+<h2 style="margin-top:28px">Prayer windows, in order</h2>
+<p style="margin:-4px 0 12px;color:var(--mute);font-size:14px">Times shown in both ${esc(A.code)} and ${esc(B.code)} local time.</p>
+<div class="wins">${cards}</div>
+<div id="guideSlot"></div>
+<details class="fold" id="groundF"${groundOpen?' open':''}><summary>On the ground, for comparison</summary><div><div class="scroll"><table><thead><tr><th></th><th>${esc(A.code)} · ${esc($('dd').value)}</th><th>${esc(B.code)} · ${esc($('ad').value)}</th></tr></thead><tbody>
+${['Fajr','Sunrise','Zuhr','Asr','Maghrib','Isha'].map((n,i)=>`<tr><th scope="row">${n}</th><td>${ta[i]}</td><td>${tb[i]}</td></tr>`).join('')}
+</tbody></table></div></div></details>
+<p class="note">How it works: the plane is assumed to fly the shortest (great-circle) route at a steady speed, climbing for the first ~25 minutes and descending for the last ~30. Every minute the app checks the sun's height and shadow at the plane's position, so times can differ from the ground by a lot on east–west flights. Real routes, delays and winds shift things, so allow 10–15 minutes either side and go by what you see through the window where you can. These are calculated times, not rulings — for questions like praying seated or facing Qibla on board, ask your scholar.</p>`;
+ $('guideSlot').replaceWith(gd);
+ $('groundF').addEventListener('toggle',e=>groundOpen=e.target.open);
+}
+
+// defaults: saved inputs, else a sample flight tomorrow
+const td=new Date(),ld=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const t1=new Date(td.getFullYear(),td.getMonth(),td.getDate()+1),t2=new Date(td.getFullYear(),td.getMonth(),td.getDate()+2);
+$('dd').value=ld(t1);$('ad').value=ld(t2);
+try{const s=JSON.parse(localStorage.getItem('flightSalah')||'null');if(Array.isArray(s)&&s.length===6)['from','to','dd','dt','ad','at'].forEach((i,k)=>{if(s[k])$(i).value=s[k]})}catch(x){}
+$('fm').addEventListener('submit',run);
+for(const id of ['from','to']){
+ const inp=$(id),ul=$(id+'L');let items=[],sel=0;
+ const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')};
+ const pick=a=>{inp.value=label(a);close();run()};
+ const draw=()=>{ul.innerHTML=items.map((a,i)=>`<li role="option" id="${id}o${i}" aria-selected="${i===sel}"><strong>${esc(a.code)}</strong> ${esc(a.name)}<small>${esc(a.country)}</small></li>`).join('')||'<li aria-disabled="true">No match: try a nearby city, or type lat,lon and a time zone</li>';ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+ inp.addEventListener('input',()=>{items=search(inp.value).slice(0,8);sel=0;inp.value.trim()?draw():close()});
+ inp.addEventListener('focus',()=>inp.select());
+ inp.addEventListener('keydown',e=>{if(ul.hidden)return;if(e.key==='ArrowDown'){sel=Math.min(sel+1,items.length-1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==='Enter'&&items[sel]){pick(items[sel]);e.preventDefault()}else if(e.key==='Escape')close()});
+ ul.addEventListener('pointerdown',e=>{const li=e.target.closest('li[role=option]');if(li){e.preventDefault();pick(items[+li.id.slice(id.length+1)])}});
+ inp.addEventListener('blur',()=>setTimeout(close,150));
+}
+// changing the departure date moves the arrival date by the same number of days
+$('dd').addEventListener('change',()=>{const n=$('dd').value;if(lastDd&&n&&$('ad').value){const k=Math.round((Date.parse(n)-Date.parse(lastDd))/864e5);if(k)$('ad').value=addDay($('ad').value,k)}lastDd=n});
+let tm;$('fm').addEventListener('change',()=>{clearTimeout(tm);tm=setTimeout(run,250)});
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

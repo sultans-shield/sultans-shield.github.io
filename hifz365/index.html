@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hifz365</title>
+<meta name="claude:search" content="Hifz365, a Quran memorisation planner and tracker. Choose how many years to take, and it sets a daily lesson and revision by surah, verse and page, adjusts when you miss days, plays the recitation and has a 6-4-4-6 repetition counter. Five screens, deep green and rose. Sister app to Khatm24.">
+<meta name="description" content="Plan, track and listen your way through memorising the Quran, in 1 to 10 years.">
+<link rel="canonical" href="https://sultans-shield.github.io/hifz365/"><meta property="og:url" content="https://sultans-shield.github.io/hifz365/"><meta property="og:title" content="Hifz365"><meta property="og:description" content="Plan, track and listen your way through memorising the Quran, in 1 to 10 years.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6faf5,#08211f);--card:light-dark(#fff,#0e302d);--ink:light-dark(#12312e,#e6f1ea);--soft:light-dark(#4a6662,#a5c2bb);--line:light-dark(#d9e6df,#24504b);--deep:#0b4a46;--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3,.big{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}h2{font-size:34px}h3{font-size:22px;margin:34px 0 8px}.big{font-size:30px}
+.v{max-width:620px;margin:auto;padding:36px 20px 40px}.s{color:var(--soft);font-size:15px}a{color:var(--rose)}p{margin:8px 0 0}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input:not([type=checkbox]),textarea{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}.p{background:var(--rosebg);border-color:var(--rosebg);color:#fff;font-weight:700}:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+label{display:grid;gap:4px;font-size:15px;color:var(--soft)}label select,label input{width:100%;color:var(--ink)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--rosebg);margin:0}
+summary{cursor:pointer;min-height:48px;padding:12px 0;color:var(--soft)}
+.wide{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;text-decoration:none;margin-top:20px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}.bar b{display:block;height:100%;background:var(--rosebg)}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 12px}.chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
+</style></head><body>
+<style>
+#home{background:var(--deep);color:#f2faf5;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);text-align:center}#home .v{padding-top:28px;display:grid;justify-items:center}
+h1{font-size:46px}#home p{max-width:32ch}#home .s,#home footer{color:#b9dcd2}#ros{width:100%;max-width:400px;margin:10px 0 4px;display:block}#ros text{font-family:inherit;fill:#f2faf5}
+#verdict{font-size:19px}.go2{display:grid;gap:10px;width:100%;max-width:320px;margin-top:18px}.go2 a{display:grid;place-items:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;border:1px solid #5d8f88}.go2 a:first-child{background:#fff;color:#b8264f;border-color:#fff}
+#home footer{margin-top:22px;font-size:14px}#home footer a{color:#fff;display:inline-block;padding:8px 0}
+</style>
+<section id="home"><div class="v"><h1>Hifz365</h1><p>Memorise the Quran, a few lines a day.</p>
+<svg id="ros" viewBox="0 0 400 400" role="img" aria-label="Thirty petals, one for each juz"></svg>
+<p id="verdict"></p><p class="s" id="hs"></p><div class="go2"><a id="g1" href="#setup"></a><a id="g2" href="#plan"></a></div>
+<footer>Made by Sultan's Shield. <a href="../">More free apps</a><br><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener">Follow @sultans.shield on Instagram</a></footer></div></section>
+
+<style>
+.rows{margin-top:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}.rows>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;text-align:left;border:0;border-radius:0;min-height:62px;padding:10px 16px;background:none}.rows>*+button{border-top:1px solid var(--line)}
+.rows>button b{font-size:18px}.rows>button span{color:var(--soft);text-align:right;font-size:15px}.rows>button::after{content:"";width:9px;height:9px;border:solid var(--rose);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.rows>button[aria-expanded=true]::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.panel{padding:4px 16px 20px}.panel p:first-child{margin:0 0 10px}.panel label+label,.panel .chips+*{margin-top:14px}
+#yrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#yrs button{line-height:1.25;padding:8px 4px}#yrs small{display:block;font-size:14px;font-weight:400;opacity:.85}
+#dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}#dow button{padding:4px 0;font-size:15px}#kj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#kj button{padding:4px}textarea{width:100%;min-height:90px;margin-top:10px;font-size:16px}
+</style>
+<section id="setup" hidden><div class="v"><h2>Set up my hifz</h2><p class="s" id="fit" role="status"></p>
+<div class="rows">
+<button id="bY" aria-expanded="true" aria-controls="pY"><b>How long</b><span id="sY"></span></button>
+<div class="panel" id="pY"><p class="s">With the new lines to learn each lesson day.</p><div id="yrs" role="group" aria-label="How long"></div><p class="s" id="warn" hidden style="margin-top:12px"></p></div>
+<button id="bD" aria-expanded="false" aria-controls="pD"><b>Start date</b><span id="sD"></span></button>
+<div class="panel" id="pD" hidden><label>First lesson<input type="date" id="start"></label></div>
+<button id="bW" aria-expanded="false" aria-controls="pW"><b>Lesson days</b><span id="sW"></span></button>
+<div class="panel" id="pW" hidden><p class="s">New lessons on these days. Other days are for revision only.</p><div id="dow" class="chips" role="group" aria-label="Lesson days"></div></div>
+<button id="bO" aria-expanded="false" aria-controls="pO"><b>Order</b><span id="sO"></span></button>
+<div class="panel" id="pO" hidden><label>Memorise in this order<select id="order"><option value="j">Juz 30 first, then from the start</option><option value="m">From the start to the end</option><option value="r">From An-Nas back to Al-Baqarah</option></select></label></div>
+<button id="bK" aria-expanded="false" aria-controls="pK"><b>Already memorised</b><span id="sK"></span></button>
+<div class="panel" id="pK" hidden><p class="s">Tap what you know. It leaves your lessons and joins your revision.</p><div class="chips" id="ks30" role="group" aria-label="Short surahs"></div><label>Any other surah<select id="ksel"></select></label><p class="s" style="margin:16px 0 8px">Or a whole juz</p><div id="kj" class="chips" role="group" aria-label="Juz"></div></div>
+<button id="bR" aria-expanded="false" aria-controls="pR"><b>Revision</b><span id="sR"></span></button>
+<div class="panel" id="pR" hidden><label>Recent: repeat every day<select id="recent"><option value="7">Last 7 lessons</option><option value="14">Last 14 lessons</option><option value="30">Last 30 lessons</option></select></label><label>Older: go round everything once every<select id="cycle"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option></select></label></div>
+<button id="bS" aria-expanded="false" aria-controls="pS"><b>Reciter</b><span id="sS"></span></button>
+<div class="panel" id="pS" hidden><label>Sheikh, for the whole Quran<select id="mode"><option value="b">Fastest for each surah</option><option value="0">Shuraim only</option><option value="1">Sudais only</option></select></label><label>Shuraim speed<select id="v0"></select></label><label>Sudais speed<select id="v1"></select></label><p class="s" style="margin-top:12px">Total listening: <b id="tot"></b></p></div>
+<button id="bB" aria-expanded="false" aria-controls="pB"><b>Backup</b><span>Keep it safe</span></button>
+<div class="panel" id="pB" hidden><p class="s">Your progress is saved only in this browser. Copy a backup now and then, and paste it here to restore it or move to another phone.</p><button id="cp">Copy my backup</button><textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here"></textarea><div class="chips" style="margin-top:8px"><button id="rs">Restore</button><button id="wipe">Clear everything</button></div><p class="s" id="bm" role="status"></p></div>
+</div><a class="wide p" href="#plan" id="begin">See my plan</a></div></section>
+
+<style>
+.task{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}.task:first-child{border:0;padding-top:0}.task:last-child{padding-bottom:0}.task b{font-size:19px;display:block;line-height:1.3}.task.d b{opacity:.55}.task .chips{margin-top:10px}.task .chips button,.task .chips a{min-height:44px;font-size:15px}.task .chips a{display:grid;place-items:center;padding:0 6px}
+#jg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}#jg i{font-style:normal;font-size:14px;text-align:center;padding:7px 0;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:linear-gradient(to top,light-dark(#f4b3c4,#8d2a48) var(--f),var(--card) var(--f))}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px}#cal span{padding:8px 0;border-radius:8px}#cal .n{background:var(--rosebg);color:#fff;font-weight:700}#cal .r{background:light-dark(#cfe5dc,#1f5a53)}#cal .t{outline:2px solid var(--rose)}#cal .x{opacity:.45}
+.li{list-style:none;margin:0;padding:0}.li li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.li li>span:first-child{color:var(--soft);font-size:15px}#hist li{grid-template-columns:88px minmax(0,1fr) auto;align-items:center}#hist button{min-height:44px;font-size:15px}
+.yr{display:grid;grid-template-columns:88px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:38px}.yr .bar{margin:0}.yr span:last-child{text-align:right}
+</style>
+<section id="plan" hidden><div class="v"><h2 id="ph">Today</h2><p class="s" id="pd" style="margin-bottom:18px"></p>
+<div class="card" id="tasks"></div>
+<button class="wide p" id="startb">Start my hifz</button>
+<h3>My progress</h3><div class="card"><div class="big" id="pbig"></div><div class="bar"><b id="pb"></b></div><p id="pst" role="status"></p><p class="s" id="pst2"></p></div>
+<h3>By juz</h3><div id="jg"></div>
+<h3>My last five weeks</h3><div id="cal"></div><p class="s">Rose is a new lesson. Green is revision only.</p>
+<h3>Coming up</h3><ol class="li" id="next"></ol>
+<h3>Where I'll be</h3><div id="years"></div>
+<details><summary>Show every month</summary><ol class="li" id="months"></ol></details>
+<details><summary>I have learned more than this shows</summary><p class="s" style="margin:0 0 8px">Choose the last surah and verse you reached. Every lesson up to there is added to today.</p><div class="seg"><label>Surah<select id="us"></select></label><label>Verse<select id="ua"></select></label></div><button id="uset" style="margin-top:10px">Add to my progress</button><p class="s" id="um" role="status"></p></details>
+<details><summary>Past lessons</summary><ol class="li" id="hist"></ol></details></div></section>
+
+<style>
+#pl{text-align:center;margin-top:22px}#now{font-size:34px}.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin:20px 0 14px}.ctl button{border-radius:50%;width:56px;height:56px;padding:0;display:grid;place-items:center}.ctl #go{width:104px;height:104px;font-size:20px}.ctl svg{width:24px;height:24px;fill:currentColor}audio{width:100%;display:block}#msg{color:var(--rose);margin-top:10px}
+#pre{background:var(--rosebg);color:#fff;border-radius:12px;padding:12px 16px;margin-top:16px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+#list{list-style:none;margin:0;padding:0}#list li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:center;min-height:66px;border-bottom:1px solid var(--line)}#list li.c b{color:var(--rose)}#list button{border-radius:50%;width:48px;padding:0;display:grid;place-items:center}#list svg{width:18px;height:18px;fill:var(--rose)}
+</style>
+<section id="listen" hidden><div class="v"><h2>Listen</h2><div class="seg" style="margin-top:16px" role="group" aria-label="What to play"><button id="mL">Today's lesson</button><button id="mQ">Whole Quran</button></div>
+<p id="pre" hidden>This is a preview, so sound is off here. It will play once the app has its own web address.</p>
+<div id="pl"><div class="big" id="now"></div><p id="sub" class="s" style="margin-top:4px"></p>
+<div class="ctl"><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="go" class="p">Play</button><button id="nx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+<audio id="aud" controls preload="none"></audio><div id="msg" role="status"></div></div>
+<div id="oL" class="opts"><label>Sheikh<select id="ls"><option value="0">Shuraim</option><option value="1">Sudais</option></select></label><label>Speed<select id="lv"></select></label><label>Play each verse<select id="rep"><option value="1">Once</option><option value="3">3 times</option><option value="6">6 times</option><option value="10">10 times</option><option value="20">20 times</option></select></label><label>At the end<select id="loop"><option value="1">Start again</option><option value="0">Stop</option></select></label></div>
+<div id="oQ"><p class="s" id="qt" style="text-align:center;margin-top:16px"></p><h3 id="lh">Up next</h3><ol id="list"></ol><button id="all" class="wide" aria-pressed="false">Show all 114 surahs</button><p style="text-align:center"><a id="ytl" target="_blank" rel="noopener">Open this sheikh on YouTube</a></p></div>
+<p class="s" style="margin-top:24px">Recitations from <a href="https://quranicaudio.com" target="_blank" rel="noopener">QuranicAudio</a> and <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p></div></section>
+
+<style>
+#ct{text-align:center;margin-top:14px;background:var(--deep);color:#f2faf5;border:0}#ct .s{color:#b9dcd2}#dots{display:grid;grid-template-columns:6fr 4fr 4fr 6fr;gap:10px;margin:18px 0}#dots p{display:flex;gap:3px;margin:0}#dots i{flex:1;height:26px;border-radius:5px;background:#24665f}#dots .o i{background:#f2faf5}#dots i.u{opacity:.22}#dots div:not(.o) i.f{background:#f07b98}#dots i.f{opacity:1}
+#dots span{display:block;font-size:14px;line-height:1.25;margin-top:6px}#tap{width:100%;min-height:96px;font-size:24px;border-radius:16px}#ct .chips{justify-content:center;margin-top:12px}#ct .chips button{background:none;border-color:#5d8f88}
+.st{padding-left:22px;margin:10px 0 0}.st li{margin-top:8px;padding-left:4px}.ly{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;margin-top:12px}.ly b{color:var(--rose)}
+</style>
+<section id="advice" hidden><div class="v"><h2>How to memorise</h2><p class="s">Three methods that work together. Choose one for new verses, and always revise.</p>
+<h3>The 6-4-4-6 method</h3><p>Twenty repetitions for each verse, moving between the mushaf and your memory. Use it for today's lesson here.</p>
+<div id="ct" class="card"><div class="big" id="cv"></div><p class="s" id="cs"></p><div id="dots"></div><button id="tap" class="p"></button><div class="chips"><button id="cu">Undo</button><button id="ck">Skip verse</button><button id="cr">Start again</button></div></div>
+<ol class="st"><li>Read the verse 6 times, looking.</li><li>Recite it 4 times from memory.</li><li>Read it 4 times, looking, and correct any slips.</li><li>Recite it 6 times from memory.</li><li>Do the same with the next verse. Then join it to the ones before: 3 times looking, 3 times from memory.</li><li>At the end, recite the whole lesson at least 5 times.</li></ol>
+<p class="s">As shared by <a href="https://qari.substack.com/p/careful-contains-important-content" target="_blank" rel="noopener">Qari Mubashir</a>, from Umm Abdullah's e-book.</p>
+<h3>Three layers: sabaq, sabqi, manzil</h3><p>The traditional madrasah system, and the one your plan follows. If time is short, drop the new lesson before you drop the revision.</p>
+<div class="ly"><b>Sabaq</b><span>Today's new lesson.</span><b>Sabqi</b><span>Your recent lessons, every day, until they are firm.</span><b>Manzil</b><span>Everything older, a portion a day, round and round for life.</span></div>
+<h3>Twenty times, then again tomorrow</h3><p>A method attributed to Shaykh Abdul Muhsin al-Qasim, an imam of Masjid an-Nabawi.</p>
+<ol class="st"><li>Read each verse 20 times.</li><li>After every four verses, read the four together 20 times to link them.</li><li>When the page is done, read it from top to bottom 20 times.</li><li>Next day, recite yesterday's page 20 times before you start a new one.</li></ol>
+<h3>Habits that help</h3><ul class="st"><li>Recite to a teacher. Fix tajweed before you memorise, as a learned mistake is hard to undo.</li><li>Keep to one mushaf, so you remember where each verse sits on the page.</li><li>Choose a fixed time. Many find after Fajr best.</li><li>Pray with what you have learned, in your sunnah and nafl prayers.</li><li>Listen to the lesson before you start and on the move.</li><li>Read the meaning, especially where verses look alike.</li></ul>
+<p style="margin-top:18px">The Prophet ﷺ told us to keep returning to the Quran, because it slips away faster than camels from their ropes.</p><p class="s">Bukhari 5033, Muslim 791</p></div></section>
+
+<nav aria-label="Main"><div><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Set up</a><a href="#plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Plan</a><a href="#listen"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3M4 14h3v6H4zM17 14h3v6h-3z"/></svg>Listen</a><a href="#advice"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>Advice</a></div></nav>
+<script>{
+const PG='1:1 2:1 2:6 2:17 2:25 2:30 2:38 2:49 2:58 2:62 2:70 2:77 2:84 2:89 2:94 2:102 2:106 2:113 2:120 2:127 2:135 2:142 2:146 2:154 2:164 2:170 2:177 2:182 2:187 2:191 2:197 2:203 2:211 2:216 2:220 2:225 2:231 2:234 2:238 2:246 2:249 2:253 2:257 2:260 2:265 2:270 2:275 2:282 2:283 3:1 3:10 3:16 3:23 3:30 3:38 3:46 3:53 3:62 3:71 3:78 3:84 3:92 3:101 3:109 3:116 3:122 3:133 3:141 3:149 3:154 3:158 3:166 3:174 3:181 3:187 3:195 4:1 4:7 4:12 4:15 4:20 4:24 4:27 4:34 4:38 4:45 4:52 4:60 4:66 4:75 4:80 4:87 4:92 4:95 4:102 4:106 4:114 4:122 4:128 4:135 4:141 4:148 4:155 4:163 4:171 4:176 5:3 5:6 5:10 5:14 5:18 5:24 5:32 5:37 5:42 5:46 5:51 5:58 5:65 5:71 5:77 5:83 5:90 5:96 5:104 5:109 5:114 6:1 6:9 6:19 6:28 6:36 6:45 6:53 6:60 6:69 6:74 6:82 6:91 6:95 6:102 6:111 6:119 6:125 6:132 6:138 6:143 6:147 6:152 6:158 7:1 7:12 7:23 7:31 7:38 7:44 7:52 7:58 7:68 7:74 7:82 7:88 7:96 7:105 7:121 7:131 7:138 7:144 7:150 7:156 7:160 7:164 7:171 7:179 7:188 7:196 8:1 8:9 8:17 8:26 8:34 8:41 8:46 8:53 8:62 8:70 9:1 9:7 9:14 9:21 9:27 9:32 9:37 9:41 9:48 9:55 9:62 9:69 9:73 9:80 9:87 9:94 9:100 9:107 9:112 9:118 9:123 10:1 10:7 10:15 10:21 10:26 10:34 10:43 10:54 10:62 10:71 10:79 10:89 10:98 10:107 11:6 11:13 11:20 11:29 11:38 11:46 11:54 11:63 11:72 11:82 11:89 11:98 11:109 11:118 12:5 12:15 12:23 12:31 12:38 12:44 12:53 12:64 12:70 12:79 12:87 12:96 12:104 13:1 13:6 13:14 13:19 13:29 13:35 13:43 14:6 14:11 14:19 14:25 14:34 14:43 15:1 15:16 15:32 15:52 15:71 15:91 16:7 16:15 16:27 16:35 16:43 16:55 16:65 16:73 16:80 16:88 16:94 16:103 16:111 16:119 17:1 17:8 17:18 17:28 17:39 17:50 17:59 17:67 17:76 17:87 17:97 17:105 18:5 18:16 18:21 18:28 18:35 18:46 18:54 18:62 18:75 18:84 18:98 19:1 19:12 19:26 19:39 19:52 19:65 19:77 19:96 20:13 20:38 20:52 20:65 20:77 20:88 20:99 20:114 20:126 21:1 21:11 21:25 21:36 21:45 21:58 21:73 21:82 21:91 21:102 22:1 22:6 22:16 22:24 22:31 22:39 22:47 22:56 22:65 22:73 23:1 23:18 23:28 23:43 23:60 23:75 23:90 23:105 24:1 24:11 24:21 24:28 24:32 24:37 24:44 24:54 24:59 24:62 25:3 25:12 25:21 25:33 25:44 25:56 25:68 26:1 26:20 26:40 26:61 26:84 26:112 26:137 26:160 26:184 26:207 27:1 27:14 27:23 27:36 27:45 27:56 27:64 27:77 27:89 28:6 28:14 28:22 28:29 28:36 28:44 28:51 28:60 28:71 28:78 28:85 29:7 29:15 29:24 29:31 29:39 29:46 29:53 29:64 30:6 30:16 30:25 30:33 30:42 30:51 31:1 31:12 31:20 31:29 32:1 32:12 32:21 33:1 33:7 33:16 33:23 33:31 33:36 33:44 33:51 33:55 33:63 34:1 34:8 34:15 34:23 34:32 34:40 34:49 35:4 35:12 35:19 35:31 35:39 35:45 36:13 36:28 36:41 36:55 36:71 37:1 37:25 37:52 37:77 37:103 37:127 37:154 38:1 38:17 38:27 38:43 38:62 38:84 39:6 39:11 39:22 39:32 39:41 39:48 39:57 39:68 39:75 40:8 40:17 40:26 40:34 40:41 40:50 40:59 40:67 40:78 41:1 41:12 41:21 41:30 41:39 41:47 42:1 42:11 42:16 42:23 42:32 42:45 42:52 43:11 43:23 43:34 43:48 43:61 43:74 44:1 44:19 44:40 45:1 45:14 45:23 45:33 46:6 46:15 46:21 46:29 47:1 47:12 47:20 47:30 48:1 48:10 48:16 48:24 48:29 49:5 49:12 50:1 50:16 50:36 51:7 51:31 51:52 52:15 52:32 53:1 53:27 53:45 54:7 54:28 54:50 55:17 55:41 55:68 56:17 56:51 56:77 57:4 57:12 57:19 57:25 58:1 58:7 58:12 58:22 59:4 59:10 59:17 60:1 60:6 60:12 61:6 62:1 62:9 63:5 64:1 64:10 65:1 65:6 66:1 66:8 67:1 67:13 67:27 68:16 68:43 69:9 69:35 70:11 70:40 71:11 72:1 72:14 73:1 73:20 74:18 74:48 75:20 76:6 76:26 77:20 78:1 78:31 79:16 80:1 81:1 82:1 83:7 83:35 85:1 86:1 87:16 89:1 89:24 91:1 92:15 95:1 97:1 98:8 100:10 103:1 106:1 109:1 112:1';
+const AY=[7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+const JZ='1:1 2:142 2:253 3:93 4:24 4:148 5:82 6:111 7:88 8:41 9:93 11:6 12:53 15:1 17:1 18:75 21:1 23:1 25:21 27:56 29:46 33:31 36:28 39:32 41:47 46:1 51:31 58:1 67:1 78:1';
+const D=[[38,5222,2830,3137,2380,2588,2894,1088,2151,1466,1606,1512,758,768,571,1535,1286,1286,771,1023,991,995,896,1111,768,1137,965,1192,824,660,429,298,1095,708,644,617,766,636,979,987,708,686,749,346,412,516,455,521,328,319,303,260,289,295,375,396,482,422,359,281,176,148,170,205,245,226,273,270,267,200,193,228,171,222,139,220,177,177,162,132,105,70,151,92,90,55,62,75,123,64,50,60,37,22,32,56,23,72,35,41,35,29,16,32,24,19,26,12,23,19,22,12,19,24],[38,5449,3315,3654,2693,2825,3215,1202,2454,1747,1883,1628,891,787,658,1729,1521,1421,941,1143,1144,1188,994,1312,846,1199,1073,1319,903,715,518,349,1434,864,696,756,850,691,1130,1207,765,893,960,389,499,633,555,579,370,440,404,338,397,346,475,379,527,585,465,367,232,182,198,245,288,282,357,330,325,290,254,270,204,257,160,251,207,211,179,149,102,76,170,106,110,70,72,101,145,79,61,77,46,26,38,70,32,93,50,56,52,42,26,42,35,30,34,17,31,26,29,17,26,30]];
+const N=`The Opening|Al-Fatihah,The Cow|Al-Baqarah,The Family of Imraan|Aal-Imran,The Women|An-Nisa,The Table|Al-Ma'idah,The Cattle|Al-An'am,The Heights|Al-A'raf,The Spoils of War|Al-Anfal,The Repentance|At-Tawbah,Jonas|Yunus,Hud|Hud,Joseph|Yusuf,The Thunder|Ar-Ra'd,Abraham|Ibrahim,The Rock|Al-Hijr,The Bee|An-Nahl,The Night Journey|Al-Isra,The Cave|Al-Kahf,Mary|Maryam,Taa-Haa|Ta-Ha,The Prophets|Al-Anbiya,The Pilgrimage|Al-Hajj,The Believers|Al-Mu'minun,The Light|An-Nur,The Criterion|Al-Furqan,The Poets|Ash-Shu'ara,The Ant|An-Naml,The Stories|Al-Qasas,The Spider|Al-Ankabut,The Romans|Ar-Rum,Luqman|Luqman,The Prostration|As-Sajdah,The Clans|Al-Ahzab,Sheba|Saba,The Originator|Fatir,Yaseen|Ya-Sin,Those drawn up in Ranks|As-Saffat,The letter Saad|Sad,The Groups|Az-Zumar,The Forgiver|Ghafir,Explained in detail|Fussilat,Consultation|Ash-Shura,Ornaments of gold|Az-Zukhruf,The Smoke|Ad-Dukhan,Crouching|Al-Jathiyah,The Dunes|Al-Ahqaf,Muhammad|Muhammad,The Victory|Al-Fath,The Inner Apartments|Al-Hujurat,The letter Qaaf|Qaf,The Winnowing Winds|Adh-Dhariyat,The Mount|At-Tur,The Star|An-Najm,The Moon|Al-Qamar,The Beneficent|Ar-Rahman,The Inevitable|Al-Waqi'ah,The Iron|Al-Hadid,The Pleading Woman|Al-Mujadila,The Exile|Al-Hashr,She that is to be examined|Al-Mumtahanah,The Ranks|As-Saff,Friday|Al-Jumu'ah,The Hypocrites|Al-Munafiqun,Mutual Disillusion|At-Taghabun,Divorce|At-Talaq,The Prohibition|At-Tahrim,The Sovereignty|Al-Mulk,The Pen|Al-Qalam,The Reality|Al-Haqqah,The Ascending Stairways|Al-Ma'arij,Noah|Nuh,The Jinn|Al-Jinn,The Enshrouded One|Al-Muzzammil,The Cloaked One|Al-Muddaththir,The Resurrection|Al-Qiyamah,Man|Al-Insan,The Emissaries|Al-Mursalat,The Announcement|An-Naba,Those who drag forth|An-Nazi'at,He frowned|Abasa,The Overthrowing|At-Takwir,The Cleaving|Al-Infitar,Defrauding|Al-Mutaffifin,The Splitting Open|Al-Inshiqaq,The Constellations|Al-Buruj,The Morning Star|At-Tariq,The Most High|Al-A'la,The Overwhelming|Al-Ghashiyah,The Dawn|Al-Fajr,The City|Al-Balad,The Sun|Ash-Shams,The Night|Al-Layl,The Morning Hours|Ad-Duha,The Consolation|Ash-Sharh,The Fig|At-Tin,The Clot|Al-Alaq,The Night of Decree|Al-Qadr,The Evidence|Al-Bayyinah,The Earthquake|Az-Zalzalah,The Chargers|Al-Adiyat,The Calamity|Al-Qari'ah,Competition|At-Takathur,The Declining Day|Al-Asr,The Traducer|Al-Humazah,The Elephant|Al-Fil,Quraysh|Quraysh,Small kindnesses|Al-Ma'un,Abundance|Al-Kawthar,The Disbelievers|Al-Kafirun,Divine Support|An-Nasr,The Palm Fibre|Al-Masad,Sincerity|Al-Ikhlas,The Daybreak|Al-Falaq,Mankind|An-Nas`.split(',').map(x=>x.split('|'));
+const WHO=['Shuraim','Sudais'],PL=['PL_dbPfnJPJtNcKprrZnb_xactNP3Orffu','PLsm7LXVFKqNA7RPDVCj-sdahIZgh3Inj5'],DIR=['sa3ood_al-shuraym','abdurrahmaan_as-sudays'];
+const $=i=>document.getElementById(i),KEY='hifz365',NM=N.map(x=>x[1]);
+// Days are whole numbers counted in UTC, taken from the viewer's own calendar date.
+const toN=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5},toS=n=>new Date(n*864e5).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const fd=(n,o={weekday:'short',day:'numeric',month:'short'})=>new Date(n*864e5).toLocaleDateString('en-GB',{...o,timeZone:'UTC'}),FULL={day:'numeric',month:'long',year:'numeric'};
+// Every verse, with its page, juz and rough length in lines. A page is 15 lines shared equally by its verses; very long verses are split into parts.
+const U=[];{const pg=PG.split(' ').map(x=>x.split(':').map(Number)),jz=JZ.split(' ').map(x=>x.split(':').map(Number)),L=[];let p=0,j=0;
+ const ge=(s,a,q)=>q&&(s>q[0]||s===q[0]&&a>=q[1]);
+ for(let s=1;s<=114;s++)for(let a=1;a<=AY[s-1];a++){while(ge(s,a,pg[p]))p++;while(ge(s,a,jz[j]))j++;L.push([s,a,p,j])}
+ const c={};for(const x of L)c[x[2]]=(c[x[2]]||0)+1;
+ for(const[s,a,q,z]of L){const w=(q<3?8:15)/c[q],n=w>5?Math.ceil(w/4):1;for(let k=1;k<=n;k++)U.push({i:U.length,s,a,k,n,pg:q,jz:z,w:w/n,id:`${s}:${a}:${k}`})}}
+const BY={};U.forEach(u=>BY[u.id]=u.i);const SU=Array.from({length:114},(_,i)=>U.filter(u=>u.s===i+1)),JU=Array.from({length:30},(_,i)=>U.filter(u=>u.jz===i+1)),ALL=U.reduce((t,u)=>t+u.w,0);
+const DEF={on:false,start:toS(today()),yrs:5,dow:[1,1,1,1,1,0,1],order:'j',kj:[],ks:[],recent:'14',cycle:'30',log:{},rd:{},mz:-1,adj:{},mode:'b',v0:'1.25',v1:'1.5',tab:'L',ls:'0',lv:'1',rep:'3',loop:'1',cur:0,cnt:{d:'',v:0,h:0,t:0}};
+let S=structuredClone(DEF);const clean=o=>{const r=structuredClone(DEF);for(const k in r)if(o&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k]))r[k]=o[k];
+ if(!/^\d{4}-\d\d-\d\d$/.test(r.start))r.start=DEF.start;if(!(r.yrs>=.5&&r.yrs<=10))r.yrs=5;if(r.dow.length!==7||!r.dow.some(Boolean))r.dow=DEF.dow;
+ const day=/^\d{4}-\d\d-\d\d$/,g={};for(const k in r.log)if(day.test(k)&&Array.isArray(r.log[k])){const l=r.log[k].filter(x=>x in BY);if(l.length)g[k]=l}r.log=g;
+ const h={};for(const k in r.rd)if(day.test(k)&&r.rd[k])h[k]={r:r.rd[k].r?1:0,o:r.rd[k].o?1:0,m:+r.rd[k].m||0};r.rd=h;r.kj=r.kj.filter(x=>x>0&&x<31);r.ks=r.ks.filter(x=>x>0&&x<115);if(!(r.cur>=0&&r.cur<114))r.cur=0;return r};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=clean(o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const W=l=>l.reduce((t,u)=>t+u.w,0),R1=n=>n<9.5?String(Math.round(n*10)/10):String(Math.round(n));
+const lines=w=>{const r=Math.max(1,Math.round(w));return r>=30?`${R1(w/15)} pages`:`${r} line${r>1?'s':''}`};
+const pages=w=>{const n=w/15;return n<.95?lines(w):`${R1(n)} page${R1(n)==='1'?'':'s'}`};
+const mins=m=>{m=Math.max(5,Math.round(m/5)*5);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
+const yl=y=>y===.5?'6 months':y===1?'1 year':`${y} years`;
+const seq=()=>{const a=[];const sur=s=>a.push(...SU[s-1]);if(S.order==='m')return U.slice();for(let s=114;s>=(S.order==='j'?78:2);s--)sur(s);if(S.order==='j')for(let s=1;s<78;s++)sur(s);else sur(1);return a};
+const addY=(n,y)=>{const d=new Date(n*864e5);const m=d.getUTCMonth()+y*12,last=new Date(Date.UTC(d.getUTCFullYear(),m+1,0)).getUTCDate();return Date.UTC(d.getUTCFullYear(),m,Math.min(d.getUTCDate(),last))/864e5-1};
+const isL=n=>S.dow[(new Date(n*864e5).getUTCDay()+6)%7],cnt=(a,b)=>{let c=0;for(let n=a;n<=b;n++)if(isL(n))c++;return c};
+const name=u=>NM[u.s-1];
+// "Al-Baqarah 6 to 9", or a run across surahs.
+const label=l=>{if(!l.length)return'Nothing';const g=[];for(const u of l){const q=g.at(-1);if(q&&q.s===u.s&&u.i===q.z.i+1)q.z=u;else g.push({s:u.s,a:u,z:u})}
+ const one=x=>{const n=NM[x.s-1],full=SU[x.s-1];if(x.a===full[0]&&x.z===full.at(-1))return n;if(x.a.a===x.z.a)return`${n} ${x.a.a}${x.a.n>1&&!(x.a.k===1&&x.z.k===x.z.n)?`, part ${x.a.k}${x.z.k>x.a.k?`–${x.z.k}`:''} of ${x.a.n}`:''}`;return`${n} ${x.a.a} to ${x.z.a}${x.z.n>1&&x.z.k<x.z.n?' (first part)':''}`};
+ if(g.length<3)return g.map(one).join(', then ');return`${one({...g[0],z:g[0].a}).replace(/ 1$/,'')} to ${one({...g.at(-1),a:g.at(-1).z})}`};
+const pgs=l=>{const a=Math.min(...l.map(u=>u.pg)),b=Math.max(...l.map(u=>u.pg));return a===b?`page ${a}`:`pages ${a} to ${b}`};
+// Take verses until the day's share is met, stopping at whichever verse end is nearest.
+// It then prefers to end with a surah, if that moves the lesson by less than a third, so no stray verse is left over.
+const take=(q,f,share)=>{let w=0,i=f;while(i<q.length&&(i===f||w+q[i].w/2<=share)){w+=q[i].w;i++}
+ if(i>=q.length||q[i-1].s!==q[i].s)return i;const lim=share*.35;let e=i,x=0;while(e<q.length&&q[e].s===q[i].s&&x<=lim)x+=q[e++].w;if(x<=lim)return e;
+ let b=i,y=0;while(b>f&&q[b-1].s===q[i].s&&y<=lim)y+=q[--b].w;return b>f&&y<=lim?b:i};
+let P={};
+const pace=y=>{const st=toN(S.start),kn=new Set([...S.kj.flatMap(j=>JU[j-1]),...S.ks.flatMap(s=>SU[s-1])]);return(ALL-W([...kn]))/Math.max(1,cnt(st,addY(st,y)))};
+const calc=()=>{const t=today(),T=toS(t),st=toN(S.start),end=addY(st,S.yrs),known=new Set();
+ for(const j of S.kj)for(const u of JU[j-1])known.add(u.i);for(const s of S.ks)for(const u of SU[s-1])known.add(u.i);
+ const days=Object.keys(S.log).filter(k=>k<T).sort(),before=new Set();for(const d of days)for(const x of S.log[d])before.add(BY[x]);
+ const tl=S.log[T]?.map(x=>U[BY[x]])||null,q=seq().filter(u=>!known.has(u.i)&&!before.has(u.i)),from=Math.max(t,st),late=from>end;
+ const total=ALL-W([...known].map(i=>U[i])),study=Math.max(1,cnt(st,end)),p0=total/study,left=cnt(from,end),share=late||!left?p0:W(q)/left;
+ const due=S.on&&t>=st&&isL(t),ready=S.on&&t>=st,base=take(q,0,share);
+ let n=due?base:0;if(S.adj[T]!=null)n=Math.max(0,Math.min(q.length,S.adj[T]));
+ const les=tl||q.slice(0,S.on?n:base);
+ const rs=new Set();for(const d of days.slice(-S.recent))for(const x of S.log[d]){const i=BY[x];if(!known.has(i))rs.add(i)}
+ const rec=[...rs].map(i=>U[i]),pool=U.filter(u=>(known.has(u.i)||before.has(u.i))&&!rs.has(u.i)),rd=S.rd[T]||{r:0,o:0},m=rd.o?rd.m:S.mz;
+ const old=[];if(pool.length){const want=Math.min(W(pool),Math.max(15,W(pool)/S.cycle));let k=pool.findIndex(u=>u.i>m);if(k<0)k=0;let w=0;while(w<want-.01&&old.length<pool.length){const u=pool[(k+old.length)%pool.length];old.push(u);w+=u.w}}
+ const done=new Set([...known,...before,...(tl||[]).map(u=>u.i)]),dw=W([...done].map(i=>U[i])),learned=dw-(ALL-total);
+ const exp=t<st?0:Math.min(total,p0*(cnt(st,Math.min(t-1,end))+(tl&&isL(t)?1:0))),gap=(learned-exp)/p0;
+ // Walk the rest of the plan day by day.
+ const rest=tl?q.filter(u=>!tl.includes(u)):q,F=[];let i=0,c=0,d0=tl?from+1:from,ld=late?0:cnt(d0,end),rw=W(rest),sh=ld?rw/ld:p0;
+ for(let d=d0;i<rest.length&&d<d0+6000;d++){if(!isL(d))continue;c+=sh;let e=i;if(rest[i].w/2<=c)e=take(rest,i,Math.max(c,.1));if(d===end)e=rest.length;const w=W(rest.slice(i,e));if(e>i){F.push({d,l:rest.slice(i,e),w});c-=w;i=e}}
+ P={t,T,st,end,known,q,tl,les,due,ready,late,total,p0,share,rec,old,rd,m,done,dw,gap,F,fin:F.at(-1)?.d??t,days}};
+const rosette=()=>{const f={};P.F.forEach(x=>x.l.forEach(u=>f[u.jz]=x.d));const a=P.st,b=Math.max(P.fin,a+1);let g='<defs>';const pt='M200 138C186 112 183 78 200 34C217 78 214 112 200 138Z',pc=[];
+ for(let j=0;j<30;j++){const d=W(JU[j].filter(u=>P.done.has(u.i)))/W(JU[j]);pc.push(d);if(d>0&&d<1)g+=`<clipPath id="c${j}"><rect x="170" y="${(138-104*d).toFixed(1)}" width="60" height="120"/></clipPath>`}
+ g+='</defs>';for(let j=0;j<30;j++){const d=pc[j],k=f[j+1]?Math.min(1,Math.max(0,(f[j+1]-a)/(b-a))):0,o=(.75-.55*k).toFixed(2),r=j*12,q=(r-90)*Math.PI/180;
+  g+=`<g transform="rotate(${r} 200 200)"><path d="${pt}" fill="#8fd9c4" opacity="${o}"/>${d>0?`<path d="${pt}" fill="#f07b98"${d<1?` clip-path="url(#c${j})"`:''}/>`:''}</g><text x="${(200+184*Math.cos(q)).toFixed(1)}" y="${(200+184*Math.sin(q)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14">${j+1}</text>`}
+ const pct=P.dw/ALL*100,A=S.on?`${pct<10?R1(pct):Math.floor(pct)}%`:yl(S.yrs),B=S.on?'memorised':`${lines(P.p0)} a day`;
+ $('ros').innerHTML=g+`<circle cx="200" cy="200" r="60" fill="none" stroke="#5d8f88"/><text x="200" y="196" text-anchor="middle" font-size="${A.length>7?24:30}" font-weight="700">${A}</text><text x="200" y="220" text-anchor="middle" font-size="15">${B}</text>`};
+const tm=()=>({n:W(P.les)*4,r:W(P.rec)/7.5,o:W(P.old)/7.5});
+const render=()=>{calc();const{T,t}=P,fin=fd(S.on?P.fin:P.end,FULL);
+ rosette();$('verdict').textContent=!S.on?`Finish by ${fin}, in sha Allah.`:t<P.st?`Your first lesson is on ${fd(P.st)}.`:P.tl?`Today: ${label(P.les)}, done.`:P.les.length?`Today: ${label(P.les)}`:P.q.length?'Revision only today.':'You have completed the Quran. Keep revising.';
+ $('hs').textContent=S.on?`Finish on ${fin}, in sha Allah. Each petal is a juz.`:'Each petal is a juz. You will learn the brightest first.';
+ $('g1').textContent=S.on?"Today's lesson":'Set up my plan';$('g1').href=S.on?'#plan':'#setup';$('g2').textContent=S.on?'Listen':'See my plan';$('g2').href=S.on?'#listen':'#plan';
+ // Set up
+ for(const b of $('yrs').children){const y=+b.dataset.y,on=y===S.yrs;b.setAttribute('aria-pressed',on);const w=pace(y);b.lastChild.textContent=w>=30?lines(w):R1(w)+' lines'}
+ const full=W([...U])/S.cycle,late=mins(P.p0*4+P.p0*S.recent/7.5+full/7.5);
+ $('fit').textContent=P.total<1?'You have marked everything as memorised, so the plan is all revision.':`About ${lines(P.p0)} each lesson day, finishing by ${fd(P.end,FULL)}. Allow roughly ${mins(P.p0*4)} a day at first, growing to ${late} with full revision.`;
+ $('warn').hidden=S.yrs>1;$('warn').textContent=S.yrs<1?'Six months is usually a full-time commitment, with a teacher.':'One year is demanding alongside work or study. Two or more gives your revision room.';
+ $('sY').textContent=yl(S.yrs);$('sD').textContent=fd(P.st,{day:'numeric',month:'short',year:'numeric'});const nd=S.dow.filter(Boolean).length;$('sW').textContent=nd===7?'Every day':`${nd} a week`;[...$('dow').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!S.dow[i]));
+ $('sO').textContent={j:'Juz 30 first',m:'Start to end',r:'End to start'}[S.order];$('sK').textContent=P.known.size?pages(W([...P.known].map(i=>U[i]))):'None yet';
+ $('ks30').innerHTML=[1,...Array.from({length:22},(_,i)=>114-i),...S.ks.filter(s=>s>1&&s<93)].map(s=>`<button data-s="${s}" aria-pressed="${S.ks.includes(s)}">${NM[s-1]}</button>`).join('');
+ [...$('kj').children].forEach((b,i)=>b.setAttribute('aria-pressed',S.kj.includes(i+1)));$('sR').textContent=`Every ${S.cycle} days`;$('sS').textContent=S.mode==='b'?'Fastest mix':WHO[S.mode];
+ for(const k of['start','order','recent','cycle','mode','v0','v1','ls','lv','rep','loop'])if(document.activeElement!==$(k))$(k).value=S[k];
+ // Plan
+ const x=tm(),act=S.on&&t>=P.st,tk=(id,on,ti,su,ex='')=>`<div class="task${on?' d':''}"><input type="checkbox" id="${id}" ${on?'checked':''} ${act?'':'disabled'} aria-label="${ti}"><div><span class="s">${ti}</span>${su}${ex}</div></div>`;
+ $('ph').textContent=S.on?'Today':'My plan';$('pd').textContent=S.on?fd(t,{weekday:'long',...FULL}):'Here is what your first lesson looks like. Press start when you are ready.';
+ const u=P.les[0];let h=u?tk('kN',!!P.tl,'New lesson',`<b>${label(P.les)}</b><span class="s">${pgs(P.les)[0].toUpperCase()+pgs(P.les).slice(1)}, about ${lines(W(P.les))}, ${mins(x.n)}</span>`,`<div class="chips">${act?'<button id="less">Less</button><button id="more">More</button>':''}<a href="https://quran.com/page/${u.pg}" target="_blank" rel="noopener">Read</a><a href="#listen">Listen</a><a href="#advice">Memorise</a></div>`)
+  :`<div class="task"><span></span><div><span class="s">New lesson</span><b>${P.q.length?act?'Rest from new verses today':'Not started yet':'All memorised'}</b>${act&&P.q.length?'<div class="chips"><button id="more">Learn some anyway</button></div>':''}</div></div>`;
+ if(S.on){h+=P.rec.length?tk('kR',P.rd.r,'Recent revision',`<b>${P.rec[0].s===P.rec.at(-1).s?label(P.rec):name(P.rec[0])+' to '+name(P.rec.at(-1))}</b><span class="s">Your last ${Math.min(S.recent,P.days.length)} lesson${P.days.length>1?'s':''}, about ${pages(W(P.rec))}, ${mins(x.r)}</span>`):'';
+  h+=P.old.length?tk('kO',P.rd.o,'Older revision',`<b>${label(P.old)}</b><span class="s">About ${pages(W(P.old))}, ${mins(x.o)}</span>`):''}
+ $('tasks').innerHTML=h;$('startb').hidden=S.on;
+ $('pbig').textContent=`${R1(P.dw/15.0)==='0'?'0':P.dw>=ALL-.01?'604':R1(Math.min(604,P.dw/ALL*604))} of 604 pages`;$('pb').style.width=P.dw/ALL*100+'%';
+ const g=Math.round(P.gap);$('pst').textContent=!S.on?'Not started yet.':P.late&&P.q.length?'Your finish date has passed. Choose a longer time in Set up.':!P.q.length?'Complete, alhamdulillah.':g<0?`${-g} lesson${g<-1?'s':''} behind the original plan.`:g>0?`${g} lesson${g>1?'s':''} ahead of the original plan.`:'On track.';
+ $('pst2').textContent=S.on&&P.q.length&&!P.late?(g<0?`No need to cram. The rest is spread out, ${R1(P.share)===R1(P.p0)?'and your lessons barely change':`so a lesson is now about ${R1(P.share)} lines instead of ${R1(P.p0)}`}. You still finish on ${fin}.`:`About ${R1(P.share)} lines each lesson day, finishing on ${fin}.`):'';
+ $('jg').innerHTML=JU.map((l,j)=>{const d=Math.round(W(l.filter(u=>P.done.has(u.i)))/W(l)*100);return`<i style="--f:${d}%" title="Juz ${j+1}: ${d}%" aria-label="Juz ${j+1}, ${d}%">${j+1}</i>`}).join('');
+ const mon=t-(new Date(t*864e5).getUTCDay()+6)%7-28;$('cal').innerHTML='MTWTFSS'.split('').map(c=>`<span class="s">${c}</span>`).join('')+Array.from({length:35},(_,i)=>{const d=mon+i,k=toS(d),r=S.rd[k];return`<span class="${S.log[k]?'n':r&&(r.r||r.o)?'r':d>t?'x':''}${d===t?' t':''}">${new Date(d*864e5).getUTCDate()}</span>`}).join('');
+ $('next').innerHTML=P.F.filter(f=>f.d>t||!S.on).slice(0,7).map(f=>`<li><span>${fd(f.d)}</span><span>${label(f.l)}<br><span class="s">${pgs(f.l)}</span></span></li>`).join('')||'<li><span>Done</span><span>No lessons left.</span></li>';
+ let cum=P.dw;const Y={},M={};for(const f of P.F){cum+=f.w;const k=toS(f.d);Y[k.slice(0,4)]=cum;(M[k.slice(0,7)]??={l:[],d:f.d}).l.push(...f.l)}
+ $('years').innerHTML=Object.entries(Y).map(([y,c],i,a)=>`<div class="yr"><span class="s">${i===a.length-1?fd(P.fin,{month:'short',year:'numeric'}):'End '+y}</span><div class="bar"><b style="width:${c/ALL*100}%"></b></div><span class="s">${Math.round(c/ALL*604)} pages</span></div>`).join('');
+ $('months').innerHTML=Object.values(M).map(m=>`<li><span>${fd(m.d,{month:'short',year:'numeric'})}</span><span>${label(m.l)}<br><span class="s">${pages(W(m.l))}</span></span></li>`).join('');
+ const L=Object.keys(S.log).sort().reverse();$('hist').innerHTML=L.slice(0,60).map(k=>`<li><span>${fd(toN(k))}</span><span>${label(S.log[k].map(x=>U[BY[x]]))}</span><button data-d="${k}">Remove</button></li>`).join('')||'<li style="display:block" class="s">Lessons you tick off will appear here.</li>';
+ count();lst()};
+// Plan actions
+const rdT=()=>S.rd[P.T]??={r:0,o:0,m:S.mz},go=()=>{save();render()};
+const start=()=>{S.on=true;const t=today();if(toN(S.start)<t&&!Object.keys(S.log).length)S.start=toS(t);go()};
+$('startb').onclick=()=>{start();scrollTo(0,0)};
+$('tasks').onchange=e=>{const id=e.target.id,c=e.target.checked;if(id==='kN'){if(c)S.log[P.T]=P.les.map(u=>u.id);else{S.adj[P.T]=S.log[P.T].length;delete S.log[P.T]}}
+ else if(id==='kR')rdT().r=c?1:0;else if(id==='kO'){const r=rdT();if(c){r.m=S.mz;r.o=1;S.mz=P.old.at(-1).i}else{S.mz=r.m;r.o=0}}go();$(id)?.focus()};
+$('tasks').onclick=e=>{const id=e.target.id;if(id!=='less'&&id!=='more')return;const n=P.les.length,q=P.tl?[...P.tl,...P.q.filter(u=>!P.tl.includes(u))]:P.q;const m=id==='less'?Math.max(1,n-1):n?Math.min(q.length,n+1):take(q,0,P.share);S.adj={[P.T]:m};if(P.tl)S.log[P.T]=q.slice(0,m).map(u=>u.id);go();$(id)?.focus()};
+$('hist').onclick=e=>{const d=e.target.dataset.d;if(d){delete S.log[d];go()}};
+$('us').innerHTML=NM.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join('');const ua=()=>$('ua').innerHTML=Array.from({length:AY[$('us').value-1]},(_,i)=>`<option>${i+1}</option>`).join('');$('us').value=114;ua();$('ua').value=6;$('us').onchange=ua;
+$('uset').onclick=()=>{const s=+$('us').value,a=+$('ua').value,q=seq().filter(u=>!P.known.has(u.i)),z=q.findLastIndex(u=>u.s===s&&u.a===a);if(z<0){$('um').textContent='You have already marked that as memorised.';return}
+ const bf=new Set(Object.entries(S.log).filter(([k])=>k!==P.T).flatMap(([,l])=>l)),add=q.slice(0,z+1).filter(u=>!bf.has(u.id));if(!add.length){$('um').textContent='Your progress is already past there.';return}if(!S.on)start();S.log[P.T]=[...new Set([...(S.log[P.T]||[]),...add.map(u=>u.id)])];go();$('um').textContent=`Added, up to ${NM[s-1]} ${a}. You can remove it under Past lessons.`};
+// Set up
+$('yrs').innerHTML=[.5,1,2,3,4,5,6,7,8,9,10].map(y=>`<button data-y="${y}">${yl(y)}<small></small></button>`).join('');$('yrs').onclick=e=>{const b=e.target.closest('button');if(b){S.yrs=+b.dataset.y;go()}};
+$('dow').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<button data-i="${i}">${d}</button>`).join('');$('dow').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const d=[...S.dow];d[i]=d[i]?0:1;if(d.some(Boolean)){S.dow=d;go()}};
+$('kj').innerHTML=JU.map((_,i)=>`<button>${i+1}</button>`).join('');const flip=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];go()};
+$('kj').onclick=e=>{if(e.target.tagName==='BUTTON')flip('kj',+e.target.textContent)};$('ks30').onclick=e=>{const s=+e.target.dataset.s;if(s){flip('ks',s);$('ks30').querySelector(`[data-s="${s}"]`)?.focus()}};
+$('ksel').innerHTML='<option value="">Choose a surah</option>'+NM.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join('');$('ksel').onchange=e=>{const s=+e.target.value;e.target.value='';if(s&&!S.ks.includes(s))flip('ks',s)};
+const spd=[.75,1,1.25,1.5,1.75,2].map(v=>`<option value="${v}">x${v}</option>`).join('');for(const k of['v0','v1','lv'])$(k).innerHTML=spd;
+for(const k of['start','order','recent','cycle','mode','v0','v1','ls','lv','rep','loop'])$(k).addEventListener('change',e=>{if(!e.target.value){e.target.value=S[k];return}S[k]=e.target.value;if(k==='ls')aud.pause();go();rate()});
+const PN=[...'YDWOKRSB'];for(const x of PN)$('b'+x).onclick=()=>{const o=$('p'+x).hidden;for(const y of PN){$('p'+y).hidden=!(o&&y===x);$('b'+y).setAttribute('aria-expanded',o&&y===x)}};
+$('cp').onclick=async()=>{const t=JSON.stringify(S);$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bm').textContent='Copied. Paste it into your notes or an email to yourself.'}catch(e){$('bk').select();$('bm').textContent='Select the text above and copy it.'}};
+$('rs').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o!=='object'||!o.log||!o.start)throw 0;S=clean(o);$('bk').value='';go();$('bm').textContent='Restored.'}catch(e){$('bm').textContent='That is not a Hifz365 backup. Paste the whole text.'}};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('wipe').textContent='Clear everything'},4000);$('wipe').textContent='Tap again to clear';return}clearTimeout(arm);arm=0;S=structuredClone(DEF);S.start=toS(today());go();$('wipe').textContent='Clear everything';$('bm').textContent='Cleared.'};
+// 6-4-4-6 counter. Steps alternate between looking and memory; from the second verse on, a 3 + 3 join follows.
+const vers=()=>{const l=P.les.length?P.les:P.q.slice(0,1),o=[];for(const u of l){const q=o.at(-1);if(!q||q.s!==u.s||q.a!==u.a)o.push(u)}return o};
+const A4=[6,4,4,6],A2=[3,3];
+const count=()=>{const l=vers(),c=S.cnt;if(c.d!==P.T)S.cnt={d:P.T,v:0,h:0,t:0};const k=S.cnt,end=k.v>=l.length;if(!l.length||end){$('cv').textContent=l.length?'Lesson complete':'Nothing new today';$('cs').textContent=l.length?'Now recite it all at least 5 times.':'';$('dots').innerHTML='';$('tap').hidden=true;return}
+ $('tap').hidden=false;const u=l[k.v],st=k.h?A2:A4;let f=l[0];for(let i=k.v;i>=0&&l[i].s===u.s;i--)f=l[i];
+ $('cv').textContent=k.h?`${name(u)} ${f.a} to ${u.a}`:`${name(u)} ${u.a}`;$('cs').textContent=k.h?'Join the verses together':`Verse ${k.v+1} of ${l.length} in today's lesson`;
+ let n=k.t,j=0;while(n>=st[j]){n-=st[j];j++}
+ $('dots').style.gridTemplateColumns=st.map(x=>x+'fr').join(' ');let z=0;$('dots').innerHTML=st.map((x,i)=>`<div class="${i%2?'o':''}"><p>${Array.from({length:x},()=>`<i class="${z++<k.t?'f':'u'}"></i>`).join('')}</p><span>${x} ${i%2?'memory':'looking'}</span></div>`).join('');
+ $('tap').textContent=j%2?`From memory, ${n+1} of ${st[j]}`:`Looking, ${n+1} of ${st[j]}`};
+const same=(l,v)=>v>0&&l[v]&&l[v-1].s===l[v].s;
+$('tap').onclick=()=>{const k=S.cnt,l=vers();k.t++;if(k.t>=(k.h?6:20)){k.t=0;if(!k.h&&same(l,k.v))k.h=1;else{k.h=0;k.v++}}save();count()};
+$('cu').onclick=()=>{const k=S.cnt,l=vers();if(k.t)k.t--;else if(k.h){k.h=0;k.t=19}else if(k.v){k.v=Math.min(k.v,l.length)-1;k.h=same(l,k.v)?1:0;k.t=k.h?5:19}save();count()};
+$('ck').onclick=()=>{const k=S.cnt;if(k.v<vers().length){k.v++;k.h=k.t=0}save();count()};$('cr').onclick=()=>{S.cnt={d:P.T,v:0,h:0,t:0};save();count()};
+// Listening
+const aud=$('aud'),EA=['Saood_ash-Shuraym_128kbps','Abdurrahmaan_As-Sudais_192kbps'],z3=n=>String(n).padStart(3,'0');let li=0,lr=0,all=false,shut=false;
+const hms=s=>{s=Math.round(s);const p=n=>String(n).padStart(2,'0');return s>=3600?`${s/3600|0}:${p(s%3600/60|0)}:${p(s%60)}`:`${s/60|0}:${p(s%60)}`};
+const mix=()=>N.map((_,i)=>{const t=[D[0][i]/S.v0,D[1][i]/S.v1],k=S.mode==='b'?(t[0]<t[1]?0:1):+S.mode;return{i,k,t:t[k]}});
+const src=()=>{if(S.tab==='L'){const u=vers()[li];return u?`https://everyayah.com/data/${EA[S.ls]}/${z3(u.s)}${z3(u.a)}.mp3`:''}const m=mix()[S.cur];return`https://download.quranicaudio.com/quran/${DIR[m.k]}/${z3(m.i+1)}.mp3`};
+const rate=()=>{aud.defaultPlaybackRate=aud.playbackRate=+(S.tab==='L'?S.lv:S['v'+mix()[S.cur].k])};
+const lst=()=>{const L=S.tab==='L',M=mix(),tt=hms(M.reduce((t,m)=>t+m.t,0));$('tot').textContent=tt;$('mL').setAttribute('aria-pressed',L);$('mQ').setAttribute('aria-pressed',!L);$('oL').hidden=!L;$('oQ').hidden=L;
+ if(L){const v=vers();if(li>=v.length)li=0;const u=v[li];$('now').textContent=u?`${name(u)} ${u.a}`:'No lesson today';$('sub').textContent=u?`Verse ${li+1} of ${v.length}, time ${lr+1} of ${S.rep}`:''}
+ else{const m=M[S.cur];$('now').textContent=NM[m.i];$('sub').textContent=`${WHO[m.k]} x${S['v'+m.k]}, ${hms(m.t)}`;$('qt').textContent=`The whole Quran in ${tt}`;$('ytl').href='https://www.youtube.com/playlist?list='+PL[m.k];
+  $('lh').textContent=all?'All surahs':'Up next';$('list').innerHTML=(all?M:M.slice(S.cur,S.cur+5)).map(m=>`<li class="${m.i===S.cur?'c':''}"><span><b>${m.i+1}. ${NM[m.i]}</b><br><span class="s">${WHO[m.k]}, ${hms(m.t)}</span></span><button data-p="${m.i}" aria-label="Play ${NM[m.i]}"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></button></li>`).join('')}};
+// The sound must start inside the tap, or phones refuse it.
+const play=()=>{const u=src();$('msg').textContent='';if(!u)return;if(aud.src!==u)aud.src=u;else if(aud.ended)aud.currentTime=0;rate();aud.play().catch(e=>{if(e.name==='NotAllowedError')$('msg').textContent='Tap Play to start the sound.'});lst()};
+const step=d=>{if(S.tab==='L'){const n=vers().length;if(!n)return;li=(li+d+n)%n;lr=0}else S.cur=Math.max(0,Math.min(113,S.cur+d));save();play()};
+aud.onended=()=>{if(S.tab==='L'){const n=vers().length;if(++lr<+S.rep){play();return}lr=0;if(++li>=n){li=0;if(S.loop==='0'){lst();return}}play()}else if(S.cur<113){S.cur++;save();play()}};
+aud.onplay=()=>{$('go').textContent='Pause';rate()};aud.onpause=()=>$('go').textContent='Play';aud.onerror=()=>{if(!shut&&aud.getAttribute('src'))$('msg').textContent='This recording did not load. Check your connection, or try the other sheikh.'};
+addEventListener('securitypolicyviolation',e=>{if(/everyayah|quranicaudio/.test(e.blockedURI)){shut=true;$('pre').hidden=false;$('msg').textContent=''}});
+$('go').onclick=()=>{if(!aud.paused)aud.pause();else play()};$('prev').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+const tab=x=>{if(S.tab===x)return;aud.pause();S.tab=x;save();lst()};$('mL').onclick=()=>tab('L');$('mQ').onclick=()=>tab('Q');
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.cur=+b.dataset.p;save();play();scrollTo({top:0})}};$('all').onclick=()=>{all=!all;$('all').textContent=all?'Show less':'Show all 114 surahs';$('all').setAttribute('aria-pressed',all);lst()};
+// One screen at a time
+const VW=['home','setup','plan','listen','advice'],view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:'home';for(const x of VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',view);view();render();
+// A page left open overnight moves on to the new day.
+const roll=()=>{if(today()!==P.t)render()};setInterval(roll,60000);addEventListener('visibilitychange',roll);
+}</script></body></html>

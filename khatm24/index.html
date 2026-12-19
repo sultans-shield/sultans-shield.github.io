@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Khatm24</title>
+<meta name="description" content="Plan, play and track a full Quran in 24 hours, with prayer times for your town or city.">
+<link rel="canonical" href="https://sultans-shield.github.io/khatm24/"><meta property="og:url" content="https://sultans-shield.github.io/khatm24/"><meta property="og:title" content="Khatm24"><meta property="og:description" content="Plan, play and track a full Quran in 24 hours, with prayer times for your town or city.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6faf5,#08211f);--card:light-dark(#fff,#0e302d);--ink:light-dark(#12312e,#e6f1ea);--soft:light-dark(#4a6662,#a5c2bb);--line:light-dark(#d9e6df,#24504b);--deep:#0b4a46;--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+h1,h2,#now,#tbig{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.1;margin:0}h2{font-size:34px}
+.v{max-width:620px;margin:auto;padding:36px 20px 40px}.s{color:var(--soft);font-size:15px}a{color:var(--rose)}p{margin:8px 0 0}
+button,select,input{font:inherit;color:inherit}button,select,input:not([type=checkbox]){min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}.p{background:var(--rosebg);border-color:var(--rosebg);color:#fff;font-weight:700}:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+summary{cursor:pointer;min-height:48px;padding:12px 0;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
+#home{background:var(--deep);color:#f2faf5;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);text-align:center}#home .v{padding-top:32px;display:grid;justify-items:center}
+h1{font-size:46px}#home p{max-width:30ch}#home .s{color:#b9dcd2}#dial{width:100%;max-width:400px;margin:14px 0 4px;display:block}#dial text{font-family:inherit;fill:#f2faf5}
+#verdict{font-size:19px}.go2{display:grid;gap:10px;width:100%;max-width:320px;margin-top:20px}.go2 a{display:grid;place-items:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;border:1px solid #5d8f88}.go2 a:first-child{background:#fff;color:#b8264f;border-color:#fff}
+#home details{margin-top:14px;max-width:46ch;text-align:left}#home summary{color:#d8efe6;text-align:center}#home details p{max-width:none}#home{display:flex;flex-direction:column}#home .v{width:100%;flex:1;align-content:start}#home footer{border-top:2px solid #fff;background:#083a37;padding:20px}#home footer div{max-width:580px;margin:auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left}
+#home footer svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#home footer p{margin:0;font-size:15px;line-height:1.3;color:#b9dcd2}#home footer b{display:block;font-size:21px;color:#fff}#home footer .mo{display:inline-block;min-height:0;padding:6px 0;background:none;color:#fff;font-weight:400;text-decoration:underline}#home footer a:not(.mo){display:grid;place-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#fff;color:#b8264f;font-weight:700;text-decoration:none}
+</style><script>try{const h=location.hash;if(h.startsWith('#move=')){const t=decodeURIComponent(h.slice(6));history.replaceState(null,'',location.pathname);if(!/[<>]/.test(t)&&typeof JSON.parse(t)==='object'&&!localStorage.getItem('khatm24'))localStorage.setItem('khatm24',t)}}catch(e){}</script>
+</head><body>
+<section id="home"><div class="v"><h1>Khatm24</h1><p>The whole Quran in one day.</p><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Your 24 hours"></svg>
+<p id="verdict"></p><p class="s" id="when"></p><div class="go2"><a href="#setup">Set up my day</a><a href="#listen">Start listening</a></div>
+<details><summary>The story behind this</summary><p id="story">This began as a challenge from my sheikh, Sheikh Tanveer Hussain. He was given the advice by his own teacher, Sheikh Abdul-Ghani al-Nabulsi of Damascus, in a class in the early 2000s. May Allah reward them both.</p><p>Before Ramadan, two or three years ago, Sheikh Tanveer challenged our class to pray the whole Quran in 24 hours, and that made me sit down and work out how. I read from the mushaf with the recitation sped up in my headphones, listening and praying together, which helped me avoid mistakes.</p></details></div>
+<footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
+<style>
+.rows{margin-top:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}.rows>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;text-align:left;border:0;border-radius:0;min-height:62px;padding:10px 16px;background:none}.rows>*+button{border-top:1px solid var(--line)}
+.rows>button b{font-size:18px}.rows>button span{color:var(--soft);text-align:right;font-size:15px}.rows>button::after{content:"";width:9px;height:9px;border:solid var(--rose);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.rows>button[aria-expanded=true]::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.panel{padding:4px 16px 20px}.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}label{display:grid;gap:4px;font-size:15px;color:var(--soft);align-content:end}label input,label select{width:100%;color:var(--ink)}
+#cr{display:grid;gap:6px;margin:8px 0}#cr button{text-align:left}#days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#days button{padding:4px}#days [aria-pressed=true]{background:var(--rosebg);color:#fff;border-color:var(--rosebg);font-weight:700}
+.wide{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;text-decoration:none;margin-top:20px}
+</style>
+<section id="setup" hidden><div class="v"><h2>Set up my day</h2><p class="s" id="fit"></p>
+<div class="rows">
+<button id="bC" aria-expanded="false" aria-controls="pC"><b>City</b><span id="sC"></span></button>
+<div class="panel" id="pC" hidden><label>Enter your town or city<input id="cq" type="search" autocomplete="off" placeholder="For example, Istanbul"></label><div id="cr"></div><p class="s" id="cm" role="status"></p><label style="margin-top:10px">Asr time<select id="asrM"><option value="2">Hanafi (later)</option><option value="1">Shafi'i, Maliki, Hanbali</option></select></label></div>
+<button id="bD" aria-expanded="false" aria-controls="pD"><b>Day</b><span id="sD"></span></button>
+<div class="panel" id="pD" hidden><p class="s" style="margin:0 0 10px">Which day of Ramadan?</p><div id="days" role="group" aria-label="Day of Ramadan"></div><label style="margin-top:14px">1 Ramadan falls on<input type="date" id="start"></label></div>
+<button id="bJ" aria-expanded="false" aria-controls="pJ"><b>Jamaat times</b><span id="sJ"></span></button>
+<div class="panel" id="pJ" hidden><p class="s" id="jn" hidden>This is a Friday. Enter your Jumu'ah time under Zuhr.</p><div class="set" id="jam"></div><p class="s" style="margin-top:16px">Taraweeh and witr, roughly</p><div class="set" style="margin-top:4px"><label>Hours<input type="number" id="tarH" min="0" max="4" inputmode="numeric"></label><label>Minutes<input type="number" id="tarM" min="0" max="59" inputmode="numeric"></label></div></div>
+<button id="bS" aria-expanded="false" aria-controls="pS"><b>Sleep</b><span id="slo"></span></button>
+<div class="panel" id="pS" hidden><div class="set"><label>Sleep from<input type="time" id="slA"></label><label>Sleep until<input type="time" id="slB"></label><label>Nap, minutes<input type="number" id="napL" min="0" max="240" step="5" inputmode="numeric"></label><label>Quran between Zuhr and nap, minutes<input type="number" id="gapZ" min="0" max="240" step="5" inputmode="numeric"></label></div></div>
+<button id="bR" aria-expanded="false" aria-controls="pR"><b>Reciter</b><span id="sR"></span></button>
+<div class="panel" id="pR" hidden><label>Sheikh<select id="mode"><option value="b">Fastest for each surah</option><option value="0">Shuraim only</option><option value="1">Sudais only</option></select></label><div class="set"><label>Shuraim speed<select id="v0"></select></label><label>Sudais speed<select id="v1"></select></label></div><p class="s">Total listening: <b id="tot"></b></p></div>
+<button id="bT" aria-expanded="false" aria-controls="pT"><b>Fine-tune</b><span>Optional</span></button>
+<div class="panel" id="pT" hidden><p class="s">Calculated times can differ from your masjid's, especially the end of sehri. Check them.</p><div class="set" id="times"></div><label style="margin-top:14px">Dawn and Isha angle<select id="ang"><option value="18">18°</option><option value="17">17°</option><option value="15">15°</option></select></label></div>
+</div><a class="wide p" href="#day">See my plan</a></div></section>
+<style>
+#track{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px;margin-top:20px}#tbig{font-size:30px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}.bar b{display:block;height:100%;background:var(--rosebg)}#track>button{width:100%;margin-top:12px}#tBox label{margin-top:14px}
+#plan{list-style:none;margin:24px 0 0;padding:0}#plan li{display:grid;grid-template-columns:56px 10px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:56px}#plan i{align-self:stretch;background:var(--c)}#plan li:first-child i{border-radius:5px 5px 0 0}#plan li:last-child i{border-radius:0 0 5px 5px}#plan b{font-size:19px}#plan li.o{color:var(--soft)}#plan li>span:first-child{font-variant-numeric:tabular-nums}
+</style>
+<section id="day" hidden><div class="v"><h2 id="planH"></h2><p class="s" id="dates"></p>
+<div id="track"><div id="tBox"><div id="tbig" role="status"></div><div class="bar"><b id="tb"></b></div><p id="tsp"></p><p id="tad" class="s"></p><label>I have finished up to<select id="upto"></select></label>
+<details><summary>Try it at another time</summary><label style="margin:0"><input type="time" id="sim" aria-label="Time to try"></label><p id="simx" hidden><button id="simOff">Back to the real time</button></p></details></div>
+<p class="s" id="tint" style="margin:0">On the day, the plan can adjust itself if you run ahead or fall behind.</p><button id="fix" class="p" hidden></button><button id="tOn"></button></div>
+<ol id="plan"></ol><button id="full" class="wide" aria-pressed="false">Show every step</button></div></section>
+<style>
+#pl{text-align:center}#now{font-size:38px;margin-top:6px}.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin:22px 0 14px}.ctl button{border-radius:50%;width:56px;height:56px;padding:0;display:grid;place-items:center}.ctl #go{width:104px;height:104px;font-size:20px}.ctl svg{width:24px;height:24px;fill:currentColor}
+#au audio{width:100%;display:block}#yt{background:#000;border-radius:12px;aspect-ratio:16/9;overflow:hidden;color:#fff}#yt iframe,#yt>div{width:100%;height:100%}#msg{color:var(--rose)}#pre{background:var(--rosebg);color:#fff;border-radius:12px;padding:12px 16px}#pre a{color:#fff}
+h3{font-size:19px;margin:32px 0 6px}#list{list-style:none;margin:0;padding:0}#list li{display:grid;grid-template-columns:28px minmax(0,1fr) 48px;gap:12px;align-items:center;min-height:66px;border-bottom:1px solid var(--line)}#list input{width:24px;height:24px;accent-color:var(--rosebg)}#list li.d .n{opacity:.5}#list li.c b{color:var(--rose)}#list button{border-radius:50%;width:48px;padding:0;display:grid;place-items:center}#list svg{width:18px;height:18px;fill:var(--rose)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.opt{margin-top:16px}.opt p{margin-top:12px}
+</style>
+<section id="listen" hidden><div class="v"><div id="pl"><p id="pre" hidden></p><div id="now"></div><p id="sub" class="s" style="margin-top:4px"></p>
+<div class="ctl"><button id="prev" aria-label="Previous surah"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="go" class="p">Play</button><button id="next" aria-label="Next surah"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+<div id="yt" hidden><div id="ytp"></div></div><div id="au"><audio id="aud" controls preload="metadata"></audio></div><div id="msg" role="status"></div>
+<div class="bar" style="margin-top:20px"><b id="pb"></b></div><p id="prog" class="s" style="margin:0"></p><p id="pace" class="s" style="margin:0"></p></div>
+<h3 id="lh">Up next</h3><ol id="list"></ol><button id="all" class="wide" aria-pressed="false">Show all 114 surahs</button>
+<details class="opt"><summary>Player options</summary><div class="seg" role="group" aria-label="Source"><button id="srcA">Audio</button><button id="srcY">YouTube</button></div><p><button id="tick"></button></p><p><a id="file" target="_blank" rel="noopener">Open this recording on its own</a></p><p><a id="ytl" target="_blank" rel="noopener">Open this surah on YouTube</a></p><p><button id="reset">Clear my progress</button></p>
+<p class="s">Recitations from <a href="https://quranicaudio.com">QuranicAudio</a> and YouTube. Place search by <a href="https://open-meteo.com">Open-Meteo</a> and <a href="https://www.geonames.org">GeoNames</a>.</p></details></div></section>
+<nav aria-label="Main"><div><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Set up</a><a href="#day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Plan</a><a href="#listen"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3M4 14h3v6H4zM17 14h3v6h-3z"/></svg>Listen</a></div></nav>
+<script>{
+// QuranicAudio recording lengths in seconds: Shuraim, then Sudais.
+const D=[[38,5222,2830,3137,2380,2588,2894,1088,2151,1466,1606,1512,758,768,571,1535,1286,1286,771,1023,991,995,896,1111,768,1137,965,1192,824,660,429,298,1095,708,644,617,766,636,979,987,708,686,749,346,412,516,455,521,328,319,303,260,289,295,375,396,482,422,359,281,176,148,170,205,245,226,273,270,267,200,193,228,171,222,139,220,177,177,162,132,105,70,151,92,90,55,62,75,123,64,50,60,37,22,32,56,23,72,35,41,35,29,16,32,24,19,26,12,23,19,22,12,19,24],[38,5449,3315,3654,2693,2825,3215,1202,2454,1747,1883,1628,891,787,658,1729,1521,1421,941,1143,1144,1188,994,1312,846,1199,1073,1319,903,715,518,349,1434,864,696,756,850,691,1130,1207,765,893,960,389,499,633,555,579,370,440,404,338,397,346,475,379,527,585,465,367,232,182,198,245,288,282,357,330,325,290,254,270,204,257,160,251,207,211,179,149,102,76,170,106,110,70,72,101,145,79,61,77,46,26,38,70,32,93,50,56,52,42,26,42,35,30,34,17,31,26,29,17,26,30]];
+const N=`The Opening|Al-Fatihah,The Cow|Al-Baqarah,The Family of Imraan|Aal-Imran,The Women|An-Nisa,The Table|Al-Ma'idah,The Cattle|Al-An'am,The Heights|Al-A'raf,The Spoils of War|Al-Anfal,The Repentance|At-Tawbah,Jonas|Yunus,Hud|Hud,Joseph|Yusuf,The Thunder|Ar-Ra'd,Abraham|Ibrahim,The Rock|Al-Hijr,The Bee|An-Nahl,The Night Journey|Al-Isra,The Cave|Al-Kahf,Mary|Maryam,Taa-Haa|Ta-Ha,The Prophets|Al-Anbiya,The Pilgrimage|Al-Hajj,The Believers|Al-Mu'minun,The Light|An-Nur,The Criterion|Al-Furqan,The Poets|Ash-Shu'ara,The Ant|An-Naml,The Stories|Al-Qasas,The Spider|Al-Ankabut,The Romans|Ar-Rum,Luqman|Luqman,The Prostration|As-Sajdah,The Clans|Al-Ahzab,Sheba|Saba,The Originator|Fatir,Yaseen|Ya-Sin,Those drawn up in Ranks|As-Saffat,The letter Saad|Sad,The Groups|Az-Zumar,The Forgiver|Ghafir,Explained in detail|Fussilat,Consultation|Ash-Shura,Ornaments of gold|Az-Zukhruf,The Smoke|Ad-Dukhan,Crouching|Al-Jathiyah,The Dunes|Al-Ahqaf,Muhammad|Muhammad,The Victory|Al-Fath,The Inner Apartments|Al-Hujurat,The letter Qaaf|Qaf,The Winnowing Winds|Adh-Dhariyat,The Mount|At-Tur,The Star|An-Najm,The Moon|Al-Qamar,The Beneficent|Ar-Rahman,The Inevitable|Al-Waqi'ah,The Iron|Al-Hadid,The Pleading Woman|Al-Mujadila,The Exile|Al-Hashr,She that is to be examined|Al-Mumtahanah,The Ranks|As-Saff,Friday|Al-Jumu'ah,The Hypocrites|Al-Munafiqun,Mutual Disillusion|At-Taghabun,Divorce|At-Talaq,The Prohibition|At-Tahrim,The Sovereignty|Al-Mulk,The Pen|Al-Qalam,The Reality|Al-Haqqah,The Ascending Stairways|Al-Ma'arij,Noah|Nuh,The Jinn|Al-Jinn,The Enshrouded One|Al-Muzzammil,The Cloaked One|Al-Muddaththir,The Resurrection|Al-Qiyamah,Man|Al-Insan,The Emissaries|Al-Mursalat,The Announcement|An-Naba,Those who drag forth|An-Nazi'at,He frowned|Abasa,The Overthrowing|At-Takwir,The Cleaving|Al-Infitar,Defrauding|Al-Mutaffifin,The Splitting Open|Al-Inshiqaq,The Constellations|Al-Buruj,The Morning Star|At-Tariq,The Most High|Al-A'la,The Overwhelming|Al-Ghashiyah,The Dawn|Al-Fajr,The City|Al-Balad,The Sun|Ash-Shams,The Night|Al-Layl,The Morning Hours|Ad-Duha,The Consolation|Ash-Sharh,The Fig|At-Tin,The Clot|Al-Alaq,The Night of Decree|Al-Qadr,The Evidence|Al-Bayyinah,The Earthquake|Az-Zalzalah,The Chargers|Al-Adiyat,The Calamity|Al-Qari'ah,Competition|At-Takathur,The Declining Day|Al-Asr,The Traducer|Al-Humazah,The Elephant|Al-Fil,Quraysh|Quraysh,Small kindnesses|Al-Ma'un,Abundance|Al-Kawthar,The Disbelievers|Al-Kafirun,Divine Support|An-Nasr,The Palm Fibre|Al-Masad,Sincerity|Al-Ikhlas,The Daybreak|Al-Falaq,Mankind|An-Nas`.split(',').map(x=>x.split('|'));
+const WHO=['Shuraim','Sudais'],PL=['PL_dbPfnJPJtNcKprrZnb_xactNP3Orffu','PLsm7LXVFKqNA7RPDVCj-sdahIZgh3Inj5'],DIR=['sa3ood_al-shuraym','abdurrahmaan_as-sudays'];
+const COL={read:'#5fd0b8',pray:'#ffffff',food:'#f2a65a',sleep:'#3b6fb0',spare:'#f07b98'};
+const $=i=>document.getElementById(i),KEY='khatm24';
+const DEF={slA:'08:54',slB:'12:24',gapZ:'90',napL:'60',jM:'18:17',tarH:1,tarM:25,mode:'b',v0:'1.25',v1:'1.5',src:'a',srcV:2,cur:0,done:[],ids:[null,null],flip:[0,0],day:25,start:'2027-02-08',own:{},place:{n:'Bolton',f:'Bolton, England, United Kingdom',la:53.578,lo:-2.429,tz:'Europe/London'},asrM:'2',ang:'18',track:false,pos:null,mag:'17:52',isha:'19:50',seh:'04:54',fajr:'05:20',zuhr:'12:30',asr:'16:00',mag2:'17:54',pM:15,pIs:15,pF:20,pZ:25,pA:20,wud:6,ift:25,sehm:20,cont:30};
+let S={...DEF};try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...o};if(o.srcV!==2){S.src='a';S.srcV=2}
+ if(!o.own){S.own={};for(const k of['mag','mag2','seh','jM','isha','fajr','zuhr','asr'])if(S[k]!==DEF[k])S.own[k]=1}
+ if(!o.place)for(const k of['slA','slB'])if(S[k]!==DEF[k])S.own[k]=1}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const J=[['jM','Maghrib jamaat','time'],['isha','Isha jamaat','time'],['fajr','Fajr jamaat','time'],['zuhr','Zuhr jamaat','time'],['asr','Asr jamaat','time']];
+const F=[['mag','Maghrib begins, evening before','time'],['seh','Sehri ends','time'],['mag2','Maghrib begins, on the day','time'],['pM','Maghrib prayer, min'],['pIs','Isha prayer, min'],['pF','Fajr prayer, min'],['pZ','Zuhr prayer, min'],['pA','Asr prayer, min'],['wud','Each wudhu, min'],['ift','Iftar, min'],['sehm','Sehri, min'],['cont','Contingency, min']];
+const fld=([k,l,t])=>`<label>${l}<input id="${k}" type="${t||'number'}" ${t?'':'min="0" max="240" inputmode="numeric"'}></label>`;
+$('times').innerHTML=F.map(fld).join('');$('jam').innerHTML=J.map(fld).join('');
+for(const k of['v0','v1'])$(k).innerHTML=[1,1.25,1.5,1.75,2].map(v=>`<option value="${v}">x${v}</option>`).join('');
+const two=n=>String(n).padStart(2,'0');
+const hms=s=>{s=Math.round(s);return `${s/3600|0}:${two((s%3600)/60|0)}:${two(s%60)}`};
+const ms=s=>{s=Math.round(s);return s>=3600?hms(s):`${s/60|0}:${two(s%60)}`};
+const hm=m=>{m=Math.round(m);const h=m/60|0,r=m%60;return h?`${h} h${r?` ${r} min`:''}`:`${r} min`};
+const tm=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+let P=[],B=[],R={};
+// Sun times as local clock minutes for the chosen place, on the date of UTC midnight t.
+const tzoff=(tz,t)=>{const o={};for(const p of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(t))o[p.type]=+p.value;return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-t)/6e4)};
+const sun=t=>{const{la:LA,lo,tz}=S.place,q=Math.PI/180,D=t/864e5+2440587.5+.5-lo/360-2451545,g=(357.529+.98560028*D)*q,Q=280.459+.98564736*D,L=(Q+1.915*Math.sin(g)+.02*Math.sin(2*g))*q,e=(23.439-.00000036*D)*q,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/q/15,dc=Math.asin(Math.sin(e)*Math.sin(L)),eq=(((Q/15-ra+12)%24)+24)%24-12,la=LA*q,
+ n=(12-lo/15-eq)*60+tzoff(tz,t+432e5),h=a=>Math.acos((Math.sin(a*q)-Math.sin(la)*Math.sin(dc))/(Math.cos(la)*Math.cos(dc)))/q*4,as=Math.atan(1/(+S.asrM+Math.tan(Math.abs(la-dc))))/q,
+ day=h(-.833),tw=h(-S.ang),tv=isNaN(tw)?day+(1440-2*day)/7:tw; // far north or south with no true night: a seventh of the night
+ return{noon:n,fajr:n-tv,asr:n+h(as),mag:n+day,isha:n+tv}};
+let noSun=false;
+const dayT=()=>{const[y,m,d]=S.start.split('-').map(Number);return Date.UTC(y,m-1,d+S.day-1)};
+const retime=()=>{const t=dayT(),a=sun(t-864e5),b=sun(t),c=m=>{m=((Math.floor(m)%1440)+1440)%1440;return two(m/60|0)+':'+two(m%60)},u=m=>Math.ceil(m/5)*5,r=Math.round,v={},o=(k,m)=>{v[k]=m;return S.own[k]?tm(S[k]):m};
+ noSun=[a.mag,b.mag,b.asr].some(isNaN);if(!noSun){
+ const m=o('mag',r(a.mag)+2),m2=o('mag2',r(b.mag)+2),f=o('seh',r(b.fajr));o('jM',m+25);o('isha',u(a.isha));o('fajr',u(f+22));
+ const z=o('zuhr',u(b.noon+5)),e=o('slB',z-S.wud);o('slA',e-210);o('asr',u(Math.max(b.asr,Math.min(z+210,m2-60))))}
+ for(const k in v)if(!S.own[k])S[k]=c(v[k]);for(const k of['mag','mag2','seh','jM','isha','fajr','zuhr','asr','slA','slB'])$(k).value=S[k]};const best=()=>{let c=0;P=N.map((n,i)=>{const t=[D[0][i]/S.v0,D[1][i]/S.v1],k=S.mode==='b'?(t[0]<t[1]?0:1):+S.mode;c+=t[k];return{i,k,t:t[k],alt:t[1-k],cum:c}})};
+const build=()=>{
+ const w=+S.wud,z=tm(S.mag)-w,abs=t=>{const m=tm(t)-z;return m<0?m+1440:m};
+ const end=tm(S.mag2)-z+1440,fx=[],add=(a,d,l,c)=>{if(+d>0)fx.push({a,d:+d,l,c})};
+ const jm=abs(S.jM),isha=abs(S.isha),seh=abs(S.seh),fj=abs(S.fajr),zu=abs(S.zuhr),as=abs(S.asr),tar=S.tarH*60+ +S.tarM;
+ const i1=Math.max(0,Math.min(+S.ift,jm-w)),sa=abs(S.slA),sl=(tm(S.slB)-tm(S.slA)+1440)%1440;
+ add(0,w,'Wudhu before Maghrib','pray');add(w,i1,'Iftar','food');add(jm,S.pM,'Maghrib','pray');add(jm+ +S.pM,S.ift-i1,'Finish iftar','food');
+ add(isha-w,w,'Wudhu','pray');add(isha,S.pIs,'Isha','pray');add(isha+ +S.pIs,tar,'Taraweeh and witr','pray');
+ add(seh-S.sehm,S.sehm,'Sehri','food');add(fj-w,w,'Wudhu','pray');add(fj,S.pF,'Fajr','pray');add(sa,sl,'Sleep','sleep');
+ add(zu-w,w,'Wudhu','pray');add(zu,S.pZ,'Zuhr','pray');add(Math.max(zu+ +S.pZ,Math.min(zu+ +S.pZ+ +S.gapZ,as-w-S.napL)),S.napL,'Nap','sleep');add(as-w,w,'Wudhu','pray');add(as,S.pA,'Asr','pray');
+ fx.sort((x,y)=>x.a-y.a);let bad='';fx.forEach((x,j)=>{const n=fx[j+1];if(!bad&&(n?x.a+x.d>n.a+.01:x.a+x.d>end))bad=n?`${x.l} runs into ${n.l==='Wudhu'?'wudhu for '+(fx[j+2]?.l||'prayer'):n.l}`:`${x.l} runs past Maghrib`});const slept=sl+ +S.napL;
+ const total=P[113].cum/60,q=fill(fx,0,end,P),free=end-fx.reduce((s,x)=>s+x.d,0);B=q.B;
+ R={z,end,slept,fx,bad,total,free,fin:q.fin,slack:free-total-S.cont,off:tzoff(S.place.tz,dayT()+432e5)};
+};
+// Pour the surahs in seq into the gaps between the fixed blocks, starting at minute pos.
+const fill=(fx,pos,end,seq)=>{const total=seq.length?seq.at(-1).cum/60:0,B=[];let got=0,fin=total?0:pos;
+ const gap=(a,b)=>{if(b-a<.5)return;const r=Math.min(b-a,total-got);if(r>.01){B.push({a,d:r,c:'read',f:got,t:got+r});got+=r;if(got>=total-.01)fin=a+r}if(b-a-r>.5)B.push({a:a+r,d:b-a-r,c:'spare',l:'Spare and contingency'})};
+ for(const x of fx){gap(pos,x.a);B.push(x);pos=Math.max(pos,x.a+x.d)}gap(pos,end);return{B,fin}};
+let sim=null,V=null;
+const startMs=()=>dayT()-864e5+(R.z-R.off)*6e4,nowMin=()=>sim!==null?sim:(Date.now()-startMs())/6e4;
+// How much of the part-played surah is already behind you, in seconds of listening.
+const part=()=>{const o=S.pos;if(!o||S.done.includes(o.i)||P[o.i].k!==o.k||!o.dur)return 0;return P[o.i].t*Math.min(1,o.sec/o.dur)};
+const live=()=>{V=null;const now=nowMin();if(!S.track||now<0||now>=R.end)return;
+ const dn=new Set(S.done),pt=part();let c=0;const seq=P.filter(p=>!dn.has(p.i)).map(p=>{const t=p.t-(S.pos&&pt&&p.i===S.pos.i?pt:0);c+=t;return{i:p.i,t,cum:c}});
+ const fx=R.fx.filter(x=>x.a+x.d>now+.01).map(x=>x.a<now?{...x,a:now,d:x.a+x.d-now}:x),q=fill(fx,now,R.end,seq),free=R.end-now-fx.reduce((s,x)=>s+x.d,0);
+ V={now,seq,fx,B:q.B,fin:q.fin,left:c/60,spare:free-c/60,base:R.free-R.total}};
+const clock=m=>{const t=((Math.round(m)+R.z)%1440+1440)%1440;return two(t/60|0)+':'+two(t%60)};
+const at=i=>{const q=V?V.seq:P,p=q.find(x=>x.i===i);if(!p)return'Done';const m=(p.cum-p.t)/60;for(const b of(V||{B}).B)if(b.c==='read'&&m<b.t-.001)return clock(b.a+Math.max(0,m-b.f));return'–'};
+const surahAt=m=>{const q=V?V.seq:P;return(q.find(p=>p.cum/60>m+.01)||q.at(-1)).i};
+const dial=()=>{
+ const C=200,r=140,T=R.end,pt=(m,q)=>{const a=m/T*2*Math.PI-Math.PI/2;return[(C+q*Math.cos(a)).toFixed(1),(C+q*Math.sin(a)).toFixed(1)]};
+ const arc=(b,o)=>{const a=pt(b.a+.8,r),e=pt(Math.max(b.a+1,b.a+b.d-.8),r);return `<path d="M${a}A${r} ${r} 0 ${b.d>T/2?1:0} 1 ${e}" fill="none" stroke="${COL[b.c]}" stroke-width="34" opacity="${o}"/>`};
+ let g;if(V){const[x1,y1]=pt(V.now,116),[x2,y2]=pt(V.now,164);g=B.filter(b=>b.a<V.now).map(b=>arc({...b,d:Math.min(b.d,V.now-b.a)},.3)).join('')+V.B.map(b=>arc(b,1)).join('')+`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="5"/>`}else g=B.map(b=>arc(b,1)).join('');
+ const fin=V?V.fin:R.fin;
+ const lab=[['Maghrib',0],['Isha',1],['Fajr',2],['Zuhr',3],['Asr',4]].map(([n],j)=>{const m=j?((tm(S[['','isha','fajr','zuhr','asr'][j]])-R.z+1440)%1440):0,[x,y]=pt(m,178);return `<text x="${x}" y="${y}" text-anchor="${j?(x>215?'start':x<185?'end':'middle'):'middle'}" font-size="15" dominant-baseline="middle">${n}</text>`}).join('');
+ $('dial').setAttribute('viewBox','-20 0 440 400');
+ $('dial').innerHTML=g+lab+`<text x="200" y="180" text-anchor="middle" font-size="15">${V?'Left to hear':''}</text><text x="200" y="212" text-anchor="middle" font-size="36" font-weight="700">${hm(V?V.left:R.total)}</text><text x="200" y="240" text-anchor="middle" font-size="17">${V&&!V.seq.length?'All done':fin?(V?'Finish at '+clock(fin):'of Quran'):'Does not fit yet'}</text>`};
+const render=()=>{
+ best();build();
+ const sl=Math.floor(R.slack);
+ $('verdict').textContent=noSun?'The sun does not rise and set here on this day. Enter your own times in Set up.':R.bad?`${R.bad}. Adjust your times to fix the plan.`:sl>=0?`Finish at ${clock(R.fin)}, with ${hm(R.slept)} of sleep.`:`This runs ${hm(-sl)} over. Sleep a little less, or speed up.`;
+ const dt=new Date(dayT()),pv=new Date(dt-864e5),fd=x=>x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+ $('fit').textContent=$('verdict').textContent+(!noSun&&!R.bad&&sl>=0?` You have ${hm(sl+ +S.cont)} to spare.`:'');
+ $('when').textContent=`${S.day} Ramadan, ${S.place.n}`;$('dates').textContent=`${fd(pv)}, ${clock(0)} to ${fd(dt)}, ${clock(R.end)}. Depends on the moon.`;
+ $('sD').textContent=`${S.day} Ramadan`;$('jn').hidden=dt.getUTCDay()!==5;$('sJ').textContent=J.some(([k])=>S.own[k])?'Yours':'Estimated';$('sR').textContent=S.mode==='b'?'Fastest mix':WHO[S.mode];$('tot').textContent=hms(R.total*60);for(const b of $('days').children)b.setAttribute('aria-pressed',+b.textContent===S.day);
+ $('slo').textContent=hm(R.slept);$('sC').textContent=S.place.n;
+ $('list').innerHTML=P.map(p=>`<li data-i="${p.i}"><input type="checkbox" aria-label="Done: ${N[p.i][1]}"><span class="n"><b>${p.i+1}. ${N[p.i][1]}</b><br><span class="s">${WHO[p.k]}, ${ms(p.t)}</span></span><button data-p="${p.i}" aria-label="Play ${N[p.i][1]}"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></button></li>`).join('');
+ state()};
+// The simple plan joins wudhu, prayer and iftar into one step.
+let full=false,all=false;
+const brief=l=>{const o=[];for(const b of l){const q=o.at(-1),j=b.c==='pray'||/iftar/i.test(b.l||'');if(j&&q?.j&&Math.abs(q.a+q.d-b.a)<.01){q.d+=b.d;q.p.push(b.l)}else o.push({...b,j,p:[b.l]})}
+ for(const b of o)if(b.j){const n=[...new Set(b.p.filter(x=>!/wudhu|finish/i.test(x)).map(x=>x==='Taraweeh and witr'?'taraweeh':x))];b.l=n.join(' and ')||'Wudhu'}return o};
+const draw=()=>{live();dial();
+ $('planH').textContent=V?'The rest of my day':'My plan';const L=(V||{B}).B;
+ $('plan').innerHTML=(full?L:brief(L)).map((b,j)=>{let l=b.l;if(b.c==='read'){const a=surahAt(b.f),z=surahAt(b.t-.02);l=`<b>Quran</b><br><span class="s">${full?`${N[a][1]}${z>a?` to ${N[z][1]}`:''}`:z>a?`Surahs ${a+1} to ${z+1}`:`Surah ${a+1}`}</span>`}else if(b.c==='spare')l='Spare time';return `<li class="${b.c==='read'?'':'o'}" style="--c:${b.c==='pray'?'#8fb5ad':COL[b.c]}"><span>${V&&!j?'Now':clock(b.a)}</span><i></i><span>${l}</span><span class="s">${hm(b.d)}</span></li>`}).join('');
+ track()};
+let cutBy=null;
+const track=()=>{$('tOn').textContent=S.track?'Stop tracking':'Start tracking';$('tOn').className=S.track?'':'p';$('tBox').hidden=!S.track;$('tint').hidden=S.track;$('fix').hidden=true;$('simx').hidden=sim===null;if(!S.track)return;
+ const big=$('tbig'),sp=$('tsp'),ad=$('tad');$('tb').parentNode.hidden=!V;ad.textContent='';
+ if(!V){const n=nowMin();big.textContent=n<0?'Ready for your day':'Your 24 hours have ended';sp.textContent=n<0?`Tracking starts at ${clock(0)} on ${new Date(dayT()-864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}.`:'Pick another day in Set up to plan again.';return}
+ const g=ahead(),s=V.spare,c=+S.cont;
+ big.textContent=!V.seq.length?'You have finished':Math.abs(g)<5?'On schedule':g>0?`${hm(g)} ahead`:`${hm(-g)} behind`;
+ $('tb').style.width=Math.max(0,Math.min(100,V.base>0?s/V.base*100:0))+'%';
+ if(!V.seq.length){sp.textContent='All 114 surahs done. May Allah accept it.';return}
+ if(s>=c)sp.textContent=`Finishing at ${clock(V.fin)}, with ${hm(s)} to spare.`;
+ else if(s>=0)sp.textContent=`Finishing at ${clock(V.fin)}. You are into your contingency, with ${hm(s)} left.`;
+ else{const need=Math.ceil(-s/5)*5,f=V.fx.find(x=>x.l==='Nap'&&x.d>=need)||V.fx.find(x=>x.l==='Sleep'&&x.d>=need);sp.textContent=`You are ${hm(-s)} short of finishing by Maghrib.`;
+  if(f){cutBy=[f.l,need];$('fix').hidden=false;$('fix').textContent=`Cut ${f.l==='Nap'?'my nap':'my sleep'} by ${hm(need)}`;ad.textContent='Or choose a faster speed in Set up.'}else ad.textContent='There is not enough sleep left to cut. Choose a faster speed in Set up.'}
+ if(sim!==null)ad.textContent=(ad.textContent+` Showing ${clock(sim)} as a trial.`).trim()};
+const ahead=()=>{const e=nowMin();let x=0;for(const b of B)if(b.c==='read')x+=Math.max(0,Math.min(b.d,e-b.a));let d=part();for(const i of S.done)d+=P[i].t;return d/60-x};
+const vid=(k,i)=>S.ids[k]&&S.ids[k][S.flip[k]?113-i:i];
+const link=p=>{const v=vid(p.k,p.i);return v?`https://www.youtube.com/watch?v=${v}`:'https://www.youtube.com/results?search_query='+encodeURIComponent(`Sheikh ${WHO[p.k]} Surah ${N[p.i][1]} ${p.i+1} full`)};
+const state=()=>{
+ const dn=new Set(S.done);let left=0,did=0;P.forEach(p=>dn.has(p.i)?did+=p.t:left+=p.t);
+ const up=new Set(P.filter(p=>p.i>S.cur&&!dn.has(p.i)).slice(0,5).map(p=>p.i));$('lh').textContent=all?'All surahs':'Up next';$('lh').hidden=!all&&!up.size;
+ for(const li of $('list').querySelectorAll('[data-i]')){const i=+li.dataset.i;li.hidden=!all&&!up.has(i);li.className=(dn.has(i)?'d ':'')+(i===S.cur?'c':'');li.querySelector('input').checked=dn.has(i);}$('ytl').href=link(P[S.cur]);
+ const p=P[S.cur];$('now').textContent=N[S.cur][1];$('sub').textContent=`Surah ${S.cur+1}, ${WHO[p.k]} x${S['v'+p.k]}, ${ms(p.t)}`;
+ $('tick').textContent=dn.has(S.cur)?'Mark this surah not done':'Mark this surah done';$('pb').style.width=did/(did+left)*100+'%';
+ $('prog').textContent=dn.size===114?'All 114 surahs done. May Allah accept it.':`${dn.size} of 114 done, ${hm(left/60)} left`;
+ const e=nowMin();let t='';
+ if(e<0){const q=Math.ceil(-e/1440);t=`${q} day${q>1?'s':''} until you start.`}else if(e<R.end){const g=ahead();t=Math.abs(g)<5?'You are on schedule.':g>0?`You are ${hm(g)} ahead of the plan.`:`You are ${hm(-g)} behind the plan.`}
+ $('pace').textContent=t;$('srcY').setAttribute('aria-pressed',S.src==='y');$('srcA').setAttribute('aria-pressed',S.src==='a');$('yt').hidden=S.src!=='y';$('au').hidden=S.src!=='a';draw()};
+// players
+const aud=$('aud'),say=t=>$('msg').textContent=t,wait=ms=>new Promise(r=>setTimeout(r,ms));
+let yt=null,ytOK=false,ytWait=null,token=0,tried=false,checked=-1,busy=false,want=-1;
+// Carry on from where you stopped in a surah.
+const from=p=>{const o=S.pos;return o&&o.i===p.i&&o.k===p.k&&o.sec>10&&o.sec<o.dur-10?Math.floor(o.sec)-3:0};
+const nth=(k,i)=>S.flip[k]?113-i:i;
+let shut=false;const blocked=()=>{shut=true};
+if(location.protocol==='file:'||location.origin==='null'||/claude/.test(location.hostname))blocked();
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube|quranicaudio/.test(e.blockedURI))blocked()});
+// YouTube
+const ERR={2:'the video address is not valid',5:'this browser cannot play it',100:'the video has been removed',101:'its owner does not allow it on other sites',150:'its owner does not allow it on other sites',153:'YouTube could not identify this page'};
+const loadYT=()=>ytWait||(ytWait=new Promise((ok,no)=>{
+ const timer=setTimeout(()=>no(Error('slow')),15000);
+ window.onYouTubeIframeAPIReady=()=>{const p=P[S.cur];yt=new YT.Player('ytp',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,listType:'playlist',list:PL[p.k],...(location.protocol.startsWith('http')?{origin:location.origin}:{})},events:{onReady:()=>{clearTimeout(timer);ytOK=true;ok()},onStateChange:onY,onError:e=>{if(S.src!=='y'||busy)return;S.src='a';save();state();play(S.cur);say(`YouTube will not play this one: ${ERR[e.data]||'error '+e.data}. Switched to audio. If it is silent, tap Play.`)},onAutoplayBlocked:()=>say('Tap the play button on the video to start.')}})};
+ const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=()=>{clearTimeout(timer);no(Error('blocked'))};document.head.append(t)}).catch(e=>{ytWait=null;throw e}));
+const keep=k=>{const l=yt?.getPlaylist?.();if(l?.length===114&&!S.ids[k]){S.ids[k]=[...l];save();state()}};
+const cue=()=>{const p=P[S.cur],v=vid(p.k,S.cur);const startSeconds=from(p);if(v)yt.cueVideoById({videoId:v,startSeconds});else yt.cuePlaylist({listType:'playlist',list:PL[p.k],index:nth(p.k,S.cur),startSeconds})};
+// Learn both playlists' video addresses, so links and changes of sheikh are direct. Stops as soon as you press Play.
+const prepare=async()=>{const mine=token;await loadYT();busy=true;
+ try{for(const k of[0,1]){if(S.ids[k]?.length===114)continue;const old=String(yt.getPlaylist?.()||'');yt.cuePlaylist({listType:'playlist',list:PL[k]});
+  for(let n=0;n<25;n++){await wait(250);if(mine!==token)return;const l=yt.getPlaylist?.();if(l?.length===114&&(String(l)!==old)){keep(k);break}}}
+  if(mine===token)cue()}finally{if(mine===token)busy=false}};
+const onY=e=>{if(busy||S.src!=='y')return;const n=e.data;
+ if(n===1){const p=P[S.cur],ix=yt.getPlaylistIndex?.();
+  if(want>=0&&ix>=0&&ix!==want){want=-1;finish();return}
+  say('');yt.setPlaybackRate(+S['v'+p.k]);awake();if(want>=0)keep(p.k);if(checked!==S.cur){checked=S.cur;setTimeout(check,1500)}}
+ else if(n===0)finish();$('go').textContent=n===1||n===3?'Pause':'Play'};
+const check=()=>{if(S.src!=='y'||!yt?.getDuration)return;const p=P[S.cur],w=D[p.k][p.i],d=yt.getDuration();if(!d)return;
+ const ti=yt.getVideoData?.().title||'',rev=p.i===0&&/\b114\b|\ba[nl][- ]?naa?s\b|الناس/i.test(ti);
+ if((rev||Math.abs(d-w)>w*.5)&&!tried){tried=true;S.flip[p.k]^=1;save();checked=-1;state();play(S.cur);return}
+ if(Math.abs(d-w)>Math.max(8,w*.08))say(`Check the title: this upload is ${ms(d)} at normal speed and the plan expects ${ms(w)}. The Audio option matches the plan.`);else tried=false};
+// Audio
+const url=p=>`https://download.quranicaudio.com/quran/${DIR[p.k]}/${String(p.i+1).padStart(3,'0')}.mp3`;
+const prime=()=>{const p=P[S.cur],u=url(p);$('file').href=u;if(aud.src!==u){const t=from(p);aud.onloadedmetadata=()=>{if(t)aud.currentTime=t};aud.src=u}aud.defaultPlaybackRate=aud.playbackRate=+S['v'+p.k]};
+// Everything here runs inside the tap, with nothing awaited first, or phones refuse to start the sound.
+const play=i=>{if(i<0||i>113)return;const mine=++token;busy=false;S.cur=i;save();state();say('');const p=P[i];if(shut){$('pre').hidden=false;$('pre').innerHTML='This is a preview, so sound is off here. The live app is at <a href="https://sultans-shield.github.io/khatm24/" target="_blank" rel="noopener">sultans-shield.github.io/khatm24</a>.'}
+ if(S.src==='a'){if(ytOK)try{yt.pauseVideo()}catch(e){}prime();aud.play().catch(e=>{if(mine===token&&e.name==='NotAllowedError')say('Tap Play to start the audio.')});return}
+ aud.pause();checked=-1;
+ if(!ytOK){say('YouTube is still loading. Tap Play again in a moment.');prepare().then(()=>{if(S.src==='y')say('YouTube is ready. Tap Play.')}).catch(()=>say('YouTube did not load. Choose Audio in Player options, or try again.'));return}
+ const v=vid(p.k,i);if(v){want=-1;yt.loadVideoById({videoId:v,startSeconds:from(p)})}else{want=nth(p.k,i);yt.loadPlaylist({listType:'playlist',list:PL[p.k],index:want,startSeconds:from(p)})}
+ setTimeout(()=>{if(mine===token&&S.src==='y'&&![1,2,3,0].includes(yt.getPlayerState()))say('Not started yet. Tap the play button on the video itself, or choose Audio in Player options.')},7000)};
+setInterval(()=>{const p=P[S.cur];let a=0,d=0;if(S.src==='a'){if(aud.paused||aud.src!==url(p))return;a=aud.currentTime;d=aud.duration}else{if(!ytOK||busy||checked!==S.cur||yt.getPlayerState()!==1)return;a=yt.getCurrentTime();d=yt.getDuration()}
+ if(a>1&&d>0&&!S.done.includes(p.i)){S.pos={i:p.i,k:p.k,sec:a,dur:d};save()}},4000);
+const finish=()=>{S.pos=null;if(!S.done.includes(S.cur))S.done.push(S.cur);save();const n=P.findIndex(p=>p.i>S.cur&&!S.done.includes(p.i));if(n>0)play(n);else state()};
+aud.onended=finish;aud.onplay=()=>{say('');aud.playbackRate=+S['v'+P[S.cur].k];$('go').textContent='Pause';awake()};aud.onpause=()=>{$('go').textContent='Play'};
+aud.onerror=()=>{if(S.src==='a'&&!shut)say('This recording did not load. Check your connection, or try "Open this recording on its own".')};
+let lock=null;const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('go').onclick=()=>{if(S.src==='a'){if(aud.src===url(P[S.cur])&&!aud.error)aud.paused?play(S.cur):aud.pause();else play(S.cur)}
+ else{const t=ytOK?yt.getPlayerState():-1;if(t===1)yt.pauseVideo();else if(t===2&&checked===S.cur)yt.playVideo();else play(S.cur)}};
+$('prev').onclick=()=>play(S.cur-1);$('next').onclick=()=>play(S.cur+1);
+const toggle=i=>{if(S.pos?.i===i)S.pos=null;S.done=S.done.includes(i)?S.done.filter(x=>x!==i):[...S.done,i];save();state()};
+$('tick').onclick=()=>toggle(S.cur);
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b){play(+b.dataset.p);scrollTo({top:0})}};
+$('list').onchange=e=>toggle(+e.target.closest('li').dataset.i);
+const ready=()=>{if(S.src==='a')prime();else prepare().catch(()=>say('YouTube did not load. Choose Audio in Player options, or try again.'))};
+const src=x=>{if(S.src===x)return;token++;S.src=x;save();say('');if(x==='a'){if(ytOK)try{yt.pauseVideo()}catch(e){}}else aud.pause();$('go').textContent='Play';state();ready()};
+$('srcY').onclick=()=>src('y');$('srcA').onclick=()=>src('a');
+for(const k of['slA','slB','gapZ','napL','tarH','tarM','mode','v0','v1','asrM','ang','start',...J.map(f=>f[0]),...F.map(f=>f[0])]){const e=$(k);e.value=S[k];e.addEventListener('change',()=>{if(e.value===''){e.value=S[k];return}if(S.own&&/^(mag2?|seh|jM|isha|fajr|zuhr|asr|slA|slB)$/.test(k))S.own[k]=1;S[k]=e.type==='number'?Math.max(0,Math.min(+e.max||240,+e.value||0)):e.value;e.value=S[k];retime();save();render();const r=+S['v'+P[S.cur].k];aud.playbackRate=r;try{yt?.setPlaybackRate?.(r)}catch(x){}})}
+let arm=0;$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent='Tap again to clear';setTimeout(()=>{arm=0;$('reset').textContent='Clear my progress'},4000);return}arm=0;S.done=[];S.cur=0;S.pos=null;save();state();$('reset').textContent='Progress cleared'};
+$('days').innerHTML=Array.from({length:30},(_,i)=>`<button>${i+1}</button>`).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=+b.textContent;retime();save();render()};
+const PN=['C','D','J','S','R','T'];for(const x of PN)$('b'+x).onclick=()=>{const o=$('p'+x).hidden;for(const y of PN){$('p'+y).hidden=!(o&&y===x);$('b'+y).setAttribute('aria-expanded',o&&y===x)}};
+$('full').onclick=()=>{full=!full;$('full').textContent=full?'Show the simple plan':'Show every step';$('full').setAttribute('aria-pressed',full);state()};
+$('all').onclick=()=>{all=!all;$('all').textContent=all?'Show less':'Show all 114 surahs';$('all').setAttribute('aria-pressed',all);state()};
+// One screen at a time
+const VW=['home','setup','day','listen'],view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:'home';for(const x of VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',view);view();
+// Place search
+const CITY=`Makkah|Saudi Arabia|21.4225|39.8262|Asia/Riyadh;Madinah|Saudi Arabia|24.4686|39.6142|Asia/Riyadh;Istanbul|Türkiye|41.0138|28.9497|Europe/Istanbul;London|United Kingdom|51.5085|-0.1257|Europe/London;Birmingham|United Kingdom|52.4814|-1.8998|Europe/London;Manchester|United Kingdom|53.4809|-2.2374|Europe/London;Bolton|United Kingdom|53.578|-2.429|Europe/London;Karachi|Pakistan|24.8608|67.0104|Asia/Karachi;Lahore|Pakistan|31.558|74.3507|Asia/Karachi;Dhaka|Bangladesh|23.7104|90.4074|Asia/Dhaka;Delhi|India|28.6519|77.2315|Asia/Kolkata;Jakarta|Indonesia|-6.2146|106.8451|Asia/Jakarta;Singapore|Singapore|1.2897|103.8501|Asia/Singapore;Kuala Lumpur|Malaysia|3.1412|101.6865|Asia/Kuala_Lumpur;Cairo|Egypt|30.0626|31.2497|Africa/Cairo;Lagos|Nigeria|6.4541|3.3947|Africa/Lagos;Johannesburg|South Africa|-26.2023|28.0436|Africa/Johannesburg;Casablanca|Morocco|33.5883|-7.6114|Africa/Casablanca;Dubai|United Arab Emirates|25.0772|55.3093|Asia/Dubai;Toronto|Canada|43.7064|-79.3986|America/Toronto;New York|United States|40.7143|-74.006|America/New_York;Chicago|United States|41.85|-87.65|America/Chicago;Los Angeles|United States|34.0522|-118.2437|America/Los_Angeles;Paris|France|48.8534|2.3488|Europe/Paris;Berlin|Germany|52.5244|13.4105|Europe/Berlin;Sydney|Australia|-33.8678|151.2073|Australia/Sydney`.split(';').map(x=>{const[n,c,la,lo,tz]=x.split('|');return{n,f:n===c?n:`${n}, ${c}`,la:+la,lo:+lo,tz}});
+let qt=0,qn=0;
+const pick=p=>{S.place=p;S.own={};retime();save();render();$('cr').replaceChildren();$('cq').value='';$('cm').textContent=`Set to ${p.f}. Prayer times updated.`};
+const show=l=>$('cr').replaceChildren(...l.map(p=>{const b=document.createElement('button');b.textContent=p.f;b.onclick=()=>pick(p);return b}));
+$('cq').oninput=()=>{clearTimeout(qt);const q=$('cq').value.trim(),me=++qn;if(q.length<2){show([]);$('cm').textContent='';return}$('cm').textContent='Searching…';
+ qt=setTimeout(async()=>{let l=[],bad=false;try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name='+encodeURIComponent(q));if(!r.ok)throw 0;
+  l=((await r.json()).results||[]).filter(x=>x.timezone&&isFinite(x.latitude)&&isFinite(x.longitude)).map(x=>({n:x.name,f:[...new Set([x.name,x.admin1,x.country].filter(Boolean))].join(', '),la:x.latitude,lo:x.longitude,tz:x.timezone}))}catch(e){bad=true;l=CITY.filter(c=>c.f.toLowerCase().includes(q.toLowerCase()))}
+  if(me!==qn)return;show(l);$('cm').textContent=l.length?'Choose your place.':bad?'The search is not available. Try a large city nearby.':'No match. Check the spelling, or try a larger town nearby.'},350)};
+// Tracking
+$('tOn').onclick=()=>{S.track=!S.track;if(!S.track){sim=null;$('sim').value=''}save();state()};
+$('upto').innerHTML='<option value="">Choose a surah</option><option value="0">None yet</option>'+N.map((n,i)=>`<option value="${i+1}">${i+1}. ${n[1]}</option>`).join('');
+$('upto').onchange=e=>{if(e.target.value==='')return;const n=+e.target.value;S.done=Array.from({length:n},(_,i)=>i);S.cur=Math.min(n,113);S.pos=null;e.target.value='';save();state()};
+$('sim').onchange=e=>{sim=e.target.value?(tm(e.target.value)-R.z+1440)%1440:null;state()};$('simOff').onclick=()=>{sim=null;$('sim').value='';state()};
+$('fix').onclick=()=>{const[l,n]=cutBy;if(l==='Nap'){S.napL=Math.max(0,S.napL-n);$('napL').value=S.napL}else{const m=(tm(S.slB)-n+1440)%1440;S.slB=two(m/60|0)+':'+two(m%60);S.own.slA=S.own.slB=1}retime();save();render()};
+try{tzoff(S.place.tz,0)}catch(e){S.place=DEF.place}
+retime();render();setInterval(state,20000);ready();
+}</script></body></html>
