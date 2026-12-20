@@ -8,4 +8,4 @@ Free apps for Quran and salah, at https://sultans-shield.github.io/
 - quranwords: the 151 most used words in the Quran, with flashcards and quizzes. Word data from the Quranic Arabic Corpus (corpus.quran.com), via github.com/mustafa0x/quran-morphology
 - wudhureconnect: an illustrated Hanafi wudhu guide, with sources
 - salahreconnect: an illustrated Hanafi salah guide, with Witr and Dua Qunoot, with sources
-- flight-salah: prayer times on a flight
+- flight-salah: prayer times on a flight. sw.js keeps it working offline
