@@ -5,4 +5,5 @@ Free apps for Quran and salah, at https://sultans-shield.github.io/
 - khatm24: the whole Quran in 24 hours
 - khatm30days: the whole Quran in a month, with meaning
 - hifz365: a Quran memorisation planner
+- quranwords: the 151 most used words in the Quran, with flashcards and quizzes. Word data from the Quranic Arabic Corpus (corpus.quran.com), via github.com/mustafa0x/quran-morphology
 - flight-salah: prayer times on a flight

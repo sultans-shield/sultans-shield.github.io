@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuranWords</title>
+<meta name="claude:search" content="QuranWords, a Ramadan challenge to learn the 151 most used words in the Quran at five a day. Flashcards in five levels, a progress tracker and a quiz that opens up as each level is learned. Each word shows its meaning, how often it appears and a real verse with the word marked. A drawn mushaf page lights up as you learn. Deep plum and rose. Sister app to Khatm24, Khatm30days and Hifz365.">
+<meta name="description" content="Five words a day this Ramadan. Learn the 151 most used words in the Quran, about 62% of all its words.">
+<link rel="canonical" href="https://sultans-shield.github.io/quranwords/"><meta property="og:url" content="https://sultans-shield.github.io/quranwords/"><meta property="og:title" content="QuranWords"><meta property="og:description" content="Five words a day this Ramadan. Learn the 151 most used words in the Quran.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6f8,#1d101c);--card:light-dark(#fff,#2c1a2a);--ink:light-dark(#34192f,#f5e9f0);--soft:light-dark(#70566a,#c9aebf);--line:light-dark(#eadde5,#4a3045);--deep:#4b2346;--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3,.big{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}h2{font-size:34px}h3{font-size:22px;margin:34px 0 8px}.big{font-size:30px}
+.v{max-width:620px;margin:auto;padding:36px 20px 40px}.s{color:var(--soft);font-size:15px}a{color:var(--rose)}p{margin:8px 0 0}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input:not([type=checkbox]),textarea{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}.p{background:var(--rosebg);border-color:var(--rosebg);color:#fff;font-weight:700}:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+label{display:grid;gap:4px;font-size:15px;color:var(--soft)}label select,label input{width:100%;color:var(--ink)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--rosebg);margin:0}
+summary{cursor:pointer;min-height:48px;padding:12px 0;color:var(--soft)}
+.wide{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;text-decoration:none;margin-top:20px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}.bar b{display:block;height:100%;background:var(--rosebg)}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 12px}.chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
+
+.ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro",serif;line-height:1.6}.ay{font-family:"Amiri Quran",Amiri,"Noto Naskh Arabic","Geeza Pro",serif;line-height:2.2;font-size:27px}.ay mark{background:none;color:light-dark(#b8264f,#ff8fa9)}
+.seg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}.seg5 button{padding:6px 2px;line-height:1.2}.seg5 small{display:block;font-size:13px;font-weight:400;opacity:.85}.seg5 [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.sb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.snd{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.snd svg{width:18px;height:18px;fill:currentColor}
+</style></head><body>
+<style>
+#home{background:var(--deep);color:#fbf3f8;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);text-align:center}#home .v{padding-top:28px;display:grid;justify-items:center}
+h1{font-size:46px}#home p{max-width:34ch}#home .s,#home footer{color:#dcc3d4}#page{width:100%;max-width:300px;margin:18px 0 8px;display:block}
+#verdict{font-size:19px}.go2{display:grid;gap:10px;width:100%;max-width:320px;margin-top:16px}.go2 a{display:grid;place-items:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;border:1px solid #93698a}.go2 a:first-child{background:#fff;color:#b8264f;border-color:#fff}
+#why{margin-top:30px;padding-top:4px;border-top:1px solid #74476b}#why h3{margin-top:22px}#home footer{margin-top:22px;font-size:14px}#home footer a{color:#fff;display:inline-block;padding:8px 0}
+</style>
+<section id="home"><div class="v"><h1>QuranWords</h1><p>Five words a day. One Ramadan.</p>
+<svg id="page" viewBox="0 0 300 372" role="img" aria-label="A page of the Quran that lights up as you learn"></svg>
+<p id="verdict"></p><p class="s" id="hs"></p><div class="go2"><a id="g1" href="#learn"></a><a id="g2" href="#progress"></a></div>
+<div id="why"><h3>The Ramadan challenge</h3><p>We recite the Quran in every prayer, but many of us don't know the words we are saying.</p><p>Just 151 words, in their different forms, make up about 62% of the Quran. At five a day, you can learn them in one Ramadan and start to recognise them in your salah.</p></div>
+<footer>Made by Sultan's Shield<br><a href="../">More free apps</a></footer></div></section>
+
+<style>
+#card{text-align:center;margin-top:16px;padding:14px 18px 16px}#card .w{font-size:62px;line-height:1.35}#card .m{font-size:26px;font-weight:700;line-height:1.25;margin-top:4px}#card .vs{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}#card .vs p{margin-top:2px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two button,.one{min-height:58px;border-radius:14px}.one{width:100%;margin-top:14px}.tip{background:light-dark(#fbe7ed,#4a2036);border-radius:10px;padding:10px 12px;font-size:15px}
+#lm,#qm{color:var(--rose);min-height:1.5em;font-size:15px;text-align:center}
+</style>
+<section id="learn" hidden><div class="v"><h2>Learn</h2><div class="seg5" id="lv" role="group" aria-label="Level"></div><p class="s" id="lp" style="text-align:center;margin-top:12px"></p><div id="card" class="card"></div><div id="act"></div><p id="lm" role="status"></p><p class="note" id="pre" hidden>This is a preview, so sound is off here. It will play once the app is live.</p></div></section>
+
+<style>
+.note{background:var(--rosebg);color:#fff;border-radius:12px;padding:12px 16px}.qs{display:grid;gap:10px;margin-top:16px}.qs button{min-height:58px;text-align:start;font-size:18px;line-height:1.3}.qs button.ar{font-size:30px;text-align:center;padding:2px}.qs .y{background:#176b4d;border-color:#176b4d;color:#fff}.qs .n{background:#a32448;border-color:#a32448;color:#fff}#qq{text-align:center;margin-top:16px}#qq .w{font-size:60px;line-height:1.5}.miss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.miss .ar{font-size:28px;min-width:80px;text-align:center}
+</style>
+<section id="quiz" hidden><div class="v"><h2>Quiz</h2><div id="qz"></div><p id="qm" role="status"></p></div></section>
+
+<style>
+#find{width:100%;margin-top:16px}.it{border-bottom:1px solid var(--line)}.it summary{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none;color:var(--ink);padding:6px 0}.it summary::-webkit-details-marker{display:none}.it .ar{font-size:30px;text-align:center}.it .k{width:12px;height:12px;border-radius:50%;background:var(--rosebg);display:inline-block;margin-inline-end:8px}.in{padding:0 0 18px;text-align:center}.pt{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.pt .ar{font-size:30px;text-align:center}
+</style>
+<section id="words" hidden><div class="v"><h2>All the words</h2><label style="margin-top:14px">Search<input id="find" type="search" placeholder="Arabic, English or sound" autocomplete="off" style="margin-top:0"></label><div id="list"></div>
+<div id="parts"><h3>Small parts that join on</h3><p class="s">These attach to the front of other words, so they are not in the 151. You will see them everywhere.</p><div id="pt"></div></div></div></section>
+
+<style>
+#tiles .lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:30px}#tiles .lh h3{margin:0}.tl{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}.tl button{font-size:22px;line-height:1.5;padding:2px 12px;min-width:52px;min-height:46px}.tl [aria-pressed=true]{background:var(--rosebg);border-color:var(--rosebg);color:#fff}.qg{display:grid;place-items:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;width:100%;margin-top:10px}
+#dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:14px;text-align:center;font-size:14px}#dots i{font-style:normal;padding:7px 0;border-radius:8px;border:1px solid var(--line)}#dots .f{background:var(--rosebg);border-color:var(--rosebg);color:#fff}#dots .t{outline:2px solid var(--rose);outline-offset:1px}#dots .x{color:var(--soft)}
+</style>
+<section id="progress" hidden><div class="v"><h2>My progress</h2><div class="card" style="margin-top:16px"><div class="big" id="pk"></div><div class="bar"><b id="pb"></b></div><p id="ps"></p></div>
+<div id="rdy"></div><h3>Ramadan challenge</h3><div class="card" id="pc"></div>
+<h3>Tick off your words</h3><p class="s">Words you remember in Learn are ticked for you. Tap any you already know.</p><div id="tiles"></div><a class="wide" style="border:1px solid var(--line);color:var(--ink)" href="#setup">Set up and backup</a></div></section>
+
+<style>.gap{display:grid;gap:16px;margin-top:18px}textarea{width:100%;min-height:84px;font-size:16px}.row{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:17px}</style>
+<section id="setup" hidden><div class="v"><a href="#progress">Back to progress</a><h2 style="margin-top:12px">Set up</h2>
+<h3>Ramadan challenge</h3><label class="row"><input type="checkbox" id="chon">Take the challenge</label><div class="gap" id="chs"><label>First day<input type="date" id="chd"></label><div class="chips"><button id="chr"></button><button id="cht">Start today</button></div><label>Length of the month<select id="chl"><option value="30">30 days, 5 words a day</option><option value="29">29 days, 5 or 6 words a day</option></select></label><p class="s" style="margin:-8px 0 0">The start of Ramadan depends on the moon, so change the date if yours differs.</p></div>
+<h3>Learning</h3><div class="gap"><label id="perl">New words a day, outside the challenge<select id="per"><option value="3">3 words</option><option value="5">5 words</option><option value="10">10 words</option><option value="15">15 words</option></select></label><p class="s" id="eta" style="margin:-8px 0 0"></p><label>Sheikh, for the verses<select id="who"><option value="0">Shuraim</option><option value="1">Sudais</option></select></label><label class="row"><input type="checkbox" id="lat">Show the sound in English letters</label></div>
+<h3>What the percentage means</h3><p>It is the share of words on the page that you would recognise. Following a whole verse takes grammar and context too, so keep reading a translation and tafsir.</p>
+<h3>How words were counted</h3><p>Forms of the same word are counted together, so "he said" and "they say" are both <i>qala</i>. Counts come from the <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>, in the version kept by <a href="https://github.com/mustafa0x/quran-morphology" target="_blank" rel="noopener">mustafa0x</a>. Other sources may differ slightly. Meanings and verse translations are our own short versions.</p>
+<h3>Backup</h3><p class="s">Your progress is saved only in this browser.</p><button id="cp" style="margin-top:10px">Copy my backup</button><textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here" style="margin-top:10px"></textarea><div class="chips" style="margin-top:8px"><button id="rs">Restore</button><button id="wipe">Clear everything</button></div><p class="s" id="bm" role="status"></p></div></section>
+<nav aria-label="Main"><div><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#learn"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h12v12"/></svg>Learn</a><a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Quiz</a><a href="#words"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Words</a><a href="#progress"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Progress</a></div></nav>
+<script>{
+const WD=[
+["مِن","min","from, of",3226,114,4,1,1,"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","From the evil of the whisperer who slips away.",4.166],
+["اللّٰه","Allah","Allah",2699,112,1,3,1,"قُلْ هُوَ ٱللَّهُ أَحَدٌ","Say: He is Allah, the One.",3.486],
+["مَا","ma","what; not",2565,109,2,3,1,"لَآ أَعْبُدُ مَا تَعْبُدُونَ","I do not worship what you worship.",3.154],
+["لَا","la","no, not",1742,88,11,1,1,"لَّا تَسْمَعُ فِيهَا لَٰغِيَةً","You will hear no idle talk there.",2.25],
+["فِي","fi","in",1701,97,1,3,1,"إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ","We sent it down in the Night of Decree.",2.163],
+["إِنّ","inna","indeed",1682,94,6,1,1,"إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا","Indeed, with hardship comes ease.",1.984],
+["قالَ","qala","to say",1618,113,1,1,1,"قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","Say: I seek refuge in the Lord of daybreak.",2.09],
+["الَّذِي","alladhi","who, which",1468,96,1,4,1,"ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ","Read, in the name of your Lord who created.",1.896],
+["عَلَى","'ala","on, upon",1445,83,35,1,1,"عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ","On couches, looking on.",1.866],
+["كانَ","kana","to be",1358,110,3,6,5,"إِنَّهُۥ كَانَ تَوَّابًۢا","He is always accepting of repentance.",1.754],
+["رَبّ","rabb","Lord",975,1,2,3,1,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ","All praise is for Allah, Lord of the worlds.",1.259],
+["مَن","man","who, whoever",871,91,9,3,1,"قَدْ أَفْلَحَ مَن زَكَّىٰهَا","Whoever purifies it has succeeded.",1.078],
+["إِلَى","ila","to, towards",742,94,8,1,1,"وَإِلَىٰ رَبِّكَ فَٱرْغَب","And turn to your Lord with longing.",0.958],
+["إِن","in","if",703,87,9,2,1,"فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ","So remind, if the reminder helps.",0.894],
+["إِلّا","illa","except",659,2,255,4,1,"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ","Allah: there is no god except Him.",0.851],
+["أَن","an","that, to",616,81,28,4,1,"لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ","For whoever of you wants to go straight.",0.737],
+["آمَنَ","amana","to believe",537,103,3,3,1,"إِلَّا ٱلَّذِينَ ءَامَنُوا۟","Except those who believe.",0.694],
+["ذَٰلِكَ","dhalika","that",524,2,2,1,1,"ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ فِيهِ","That is the Book, with no doubt in it.",0.675],
+["هُوَ","huwa","he, He",481,85,14,1,1,"وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ","And He is the Most Forgiving, the Most Loving.",0.621],
+["يَوْم","yawm","day",475,1,4,2,1,"مَٰلِكِ يَوْمِ ٱلدِّينِ","Master of the Day of Judgement.",0.613],
+["عَن","'an","about, from",465,107,5,3,1,"ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","Those who are careless about their prayer.",0.539],
+["أَرْض","ard","earth, land",461,88,20,2,1,"وَإِلَى ٱلْأَرْضِ كَيْفَ سُطِحَتْ","And at the earth, how it is spread out?",0.595],
+["هُمْ","hum","they",442,107,6,2,1,"ٱلَّذِينَ هُمْ يُرَآءُونَ","Those who only want to be seen.",0.571],
+["إِذا","idha","when",423,110,1,1,1,"إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","When the help of Allah comes, and the victory.",0.546],
+["قَد","qad","certainly, already",406,23,1,1,1,"قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ","The believers have certainly succeeded.",0.524],
+["قَوْم","qawm","people",383,71,2,2,1,"قَالَ يَٰقَوْمِ إِنِّى لَكُمْ نَذِيرٌ مُّبِينٌ","He said: My people, I am a clear warner to you.",0.495],
+["عَلِمَ","'alima","to know",382,96,5,5,1,"عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ","He taught man what he did not know.",0.493],
+["آيَة","ayah","sign, verse",382,79,20,2,1,"فَأَرَىٰهُ ٱلْءَايَةَ ٱلْكُبْرَىٰ","Then he showed him the great sign.",0.493],
+["أَنّ","anna","that",362,96,14,3,1,"أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ","Does he not know that Allah sees?",0.443],
+["كُلّ","kull","every, all",359,104,1,2,1,"وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ","Woe to every backbiter and fault-finder.",0.464],
+["لَم","lam","did not",348,112,3,1,1,"لَمْ يَلِدْ وَلَمْ يُولَدْ","He did not have a child, and He was not born.",0.448],
+["جَعَلَ","ja'ala","to make",340,78,9,1,1,"وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا","And We made your sleep for rest.",0.439],
+["ثُمّ","thumma","then",338,102,4,1,1,"ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ","Then no! You will come to know.",0.437],
+["رَسُول","rasul","messenger",332,48,29,2,1,"مُّحَمَّدٌ رَّسُولُ ٱللَّهِ","Muhammad is the Messenger of Allah.",0.429],
+["عَذاب","'adhab","punishment",322,88,24,3,1,"فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ","Then Allah will punish him with the greatest punishment.",0.416],
+["هَٰذَا","hadha","this",320,90,1,3,1,"لَآ أُقْسِمُ بِهَٰذَا ٱلْبَلَدِ","I swear by this city.",0.413],
+["سَماء","sama'","sky, heaven",310,88,18,2,1,"وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ","And at the sky, how it is raised?",0.4],
+["إِذ","idh","when (in the past)",309,79,16,1,1,"إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى","When his Lord called him in the sacred valley of Tuwa.",0.309],
+["نَفْس","nafs","soul, self",295,89,27,2,1,"يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ","O soul at peace.",0.381],
+["كَفَرَ","kafara","to disbelieve",289,84,22,3,1,"بَلِ ٱلَّذِينَ كَفَرُوا۟ يُكَذِّبُونَ","But those who disbelieve keep denying.",0.373],
+["شَيْء","shay'","thing",283,54,49,3,1,"إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍ","We created every thing in due measure.",0.365],
+["أَو","aw","or",280,96,12,1,1,"أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ","Or calls others to be mindful of Allah?",0.362],
+["جاءَ","ja'a","to come",278,17,81,2,1,"وَقُلْ جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَٰطِلُ","Say: the truth has come, and falsehood has gone.",0.359],
+["عَمِلَ","'amila","to do, work",276,99,7,2,1,"فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ","Whoever does an atom's weight of good will see it.",0.356],
+["آتَى","ata","to give",271,92,18,2,1,"ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ","Who gives his wealth to purify himself.",0.35],
+["رَأَى","ra'a","to see",271,107,1,1,1,"أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","Have you seen the one who denies the Judgement?",0.35],
+["بَيْن","bayna","between",266,55,20,1,1,"بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ","Between them is a barrier they do not cross.",0.344],
+["أَتَى","ata","to come, bring",264,88,1,2,1,"هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَٰشِيَةِ","Has the news of the Overwhelming Event come to you?",0.341],
+["كِتاب","kitab","book, record",260,84,7,4,1,"فَأَمَّا مَنْ أُوتِىَ كِتَٰبَهُۥ بِيَمِينِهِۦ","As for the one given his record in his right hand.",0.336],
+["حَقّ","haqq","truth, right",247,56,95,4,1,"إِنَّ هَٰذَا لَهُوَ حَقُّ ٱلْيَقِينِ","Indeed, this is the certain truth.",0.319],
+["قَبْل","qabl","before",242,37,71,3,1,"وَلَقَدْ ضَلَّ قَبْلَهُمْ أَكْثَرُ ٱلْأَوَّلِينَ","Most of the earlier peoples went astray before them.",0.313],
+["ناس","nas","people, mankind",241,114,1,4,1,"قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Say: I seek refuge in the Lord of mankind.",0.311],
+["شاءَ","sha'a","to will, wish",236,80,12,2,1,"فَمَن شَآءَ ذَكَرَهُۥ","So whoever wishes may remember it.",0.305],
+["أَيّ","ayy","which; O you (ya ayyuha)",215,82,6,1,1,"يَٰٓأَيُّهَا ٱلْإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ","O man, what has misled you about your generous Lord?",0.276],
+["أُولَٰئِكَ","ula'ika","those",206,98,7,6,6,"أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ","Those are the best of creation.",0.27],
+["مُؤْمِن","mu'min","believer",202,49,10,2,1,"إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌ","The believers are brothers.",0.261],
+["لَو","law","if, if only",201,102,5,2,1,"كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ","No! If only you knew for certain.",0.258],
+["بَعْد","ba'd","after",199,79,30,2,1,"وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ","And after that, He spread out the earth.",0.253],
+["عِند","'inda","with, at",197,3,19,3,1,"إِنَّ ٱلدِّينَ عِندَ ٱللَّهِ ٱلْإِسْلَٰمُ","The religion with Allah is Islam.",0.254],
+["خَلَقَ","khalaqa","to create",184,95,4,2,1,"لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ","We created man in the best form.",0.238],
+["أَنزَلَ","anzala","to send down",183,20,2,2,1,"مَآ أَنزَلْنَا عَلَيْكَ ٱلْقُرْءَانَ لِتَشْقَىٰٓ","We did not send the Quran down to you to bring you hardship.",0.236],
+["خَيْر","khayr","good, better",178,97,3,3,1,"لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ","The Night of Decree is better than a thousand months.",0.23],
+["كَذَّبَ","kadhdhaba","to deny, call a lie",176,83,11,2,1,"ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ","Those who deny the Day of Judgement.",0.227],
+["سَبِيل","sabil","way, path",176,76,3,3,1,"إِنَّا هَدَيْنَٰهُ ٱلسَّبِيلَ","We showed him the way.",0.227],
+["دَعا","da'a","to call, make dua",170,40,60,3,1,"وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ","Your Lord says: call on Me, and I will answer you.",0.22],
+["اتَّقَى","ittaqa","to be mindful of Allah",166,92,5,4,1,"فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ","As for the one who gives and is mindful of Allah.",0.214],
+["أَمْر","amr","command, matter",166,82,19,7,7,"وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ","The command that day belongs to Allah.",0.214],
+["لَمّا","lamma","when; not yet",165,68,26,1,1,"فَلَمَّا رَأَوْهَا قَالُوٓا۟ إِنَّا لَضَآلُّونَ","But when they saw it, they said: we must be lost.",0.213],
+["مَع","ma'a","with",164,2,153,9,7,"إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ","Indeed, Allah is with the patient.",0.212],
+["عَلِيم","'alim","All-Knowing",163,15,86,5,1,"إِنَّ رَبَّكَ هُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ","Your Lord is the Creator of all, the All-Knowing.",0.211],
+["بَعْض","ba'd","some",157,52,25,2,1,"وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍ يَتَسَآءَلُونَ","Some of them will turn to others, asking questions.",0.203],
+["كافِر","kafir","disbeliever",156,109,1,3,1,"قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ","Say: O disbelievers.",0.201],
+["ذُو","dhu","owner of, having",156,85,15,1,1,"ذُو ٱلْعَرْشِ ٱلْمَجِيدُ","Owner of the Throne, the Glorious.",0.201],
+["آخِر","akhir","last; the Hereafter",155,93,4,1,1,"وَلَلْءَاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ","And the Hereafter is better for you than what came first.",0.2],
+["غَيْر","ghayr","other than, not",147,1,7,5,5,"غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ","Not of those who earned anger.",0.19],
+["جَنَّة","jannah","garden, Paradise",147,88,10,2,1,"فِى جَنَّةٍ عَالِيَةٍ","In a high garden.",0.19],
+["إِلَٰه","ilah","god",147,114,3,1,1,"إِلَٰهِ ٱلنَّاسِ","The God of mankind.",0.19],
+["نار","nar","fire",145,101,11,1,1,"نَارٌ حَامِيَةٌۢ","A blazing fire.",0.187],
+["هَدَى","hada","to guide",144,1,6,1,1,"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Guide us to the straight path.",0.186],
+["دُون","dun","besides, less than",144,53,58,4,1,"لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ","No one besides Allah can uncover it.",0.186],
+["حَتَّى","hatta","until",142,97,5,3,1,"سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ","Peace it is, until the break of dawn.",0.183],
+["أَرادَ","arada","to want, intend",139,85,16,3,1,"فَعَّالٌ لِّمَا يُرِيدُ","Doer of whatever He wants.",0.18],
+["أَم","am","or (in a question)",137,52,35,1,1,"أَمْ خُلِقُوا۟ مِنْ غَيْرِ شَىْءٍ أَمْ هُمُ ٱلْخَٰلِقُونَ","Were they created from nothing, or are they the creators?",0.16],
+["مُوسَىٰ","Musa","Musa, peace be upon him",136,87,19,3,1,"صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ","The scriptures of Ibrahim and Musa.",0.176],
+["اتَّبَعَ","ittaba'a","to follow",136,75,18,3,1,"فَإِذَا قَرَأْنَٰهُ فَٱتَّبِعْ قُرْءَانَهُۥ","So when We have recited it, follow its recitation.",0.176],
+["أَنْتُمْ","antum","you (plural)",135,109,3,2,1,"وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ","And you do not worship what I worship.",0.174],
+["قَلْب","qalb","heart",132,13,28,11,7,"أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ","Truly, in the remembrance of Allah hearts find rest.",0.17],
+["عَبْد","'abd","servant",131,96,10,1,1,"عَبْدًا إِذَا صَلَّىٰٓ","A servant, when he prays?",0.169],
+["أَرْسَلَ","arsala","to send",130,105,3,1,1,"وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","And He sent against them birds in flocks.",0.168],
+["لَعَلّ","la'alla","so that, perhaps",129,3,132,4,1,"وَأَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ","Obey Allah and the Messenger, so that you may be shown mercy.",0.167],
+["ظالِم","zalim","wrongdoer",129,21,87,23,19,"سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ","Glory be to You! I was one of the wrongdoers.",0.167],
+["أَخَذَ","akhadha","to take, seize",127,2,255,9,8,"لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ","Neither drowsiness nor sleep takes hold of Him.",0.164],
+["بَل","bal","rather, but",127,87,16,1,1,"بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا","But you prefer the life of this world.",0.164],
+["أَهْل","ahl","family, people of",127,84,9,3,1,"وَيَنقَلِبُ إِلَىٰٓ أَهْلِهِۦ مَسْرُورًا","And he will return to his family, joyful.",0.164],
+["اتَّخَذَ","ittakhadha","to take, adopt",124,4,125,14,14,"وَٱتَّخَذَ ٱللَّهُ إِبْرَٰهِيمَ خَلِيلًا","And Allah took Ibrahim as a close friend.",0.16],
+["عَبَدَ","'abada","to worship",122,1,5,2,1,"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","You alone we worship, and You alone we ask for help.",0.158],
+["يَد","yad","hand",120,111,1,2,1,"تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ","May the hands of Abu Lahab perish, and may he perish.",0.155],
+["مُبِين","mubin","clear",119,36,17,5,1,"وَمَا عَلَيْنَآ إِلَّا ٱلْبَلَٰغُ ٱلْمُبِينُ","Our only duty is to deliver the message clearly.",0.154],
+["رَحِيم","rahim","Most Merciful",116,1,3,2,1,"ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","The Most Compassionate, the Most Merciful.",0.15],
+["دُنْيا","dunya","this world",115,79,38,3,1,"وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا","And preferred the life of this world.",0.149],
+["رَحْمَة","rahmah","mercy",114,21,107,4,1,"وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةً لِّلْعَٰلَمِينَ","We sent you only as a mercy to the worlds.",0.147],
+["ظَلَمَ","zalama","to do wrong",110,7,23,3,1,"قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا","They said: our Lord, we have wronged ourselves.",0.142],
+["عَظِيم","'azim","great, mighty",107,68,4,4,1,"وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ","And you are truly of great character.",0.138],
+["لَن","lan","will never",106,3,92,1,1,"لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ","You will never reach goodness until you give from what you love.",0.134],
+["سَأَلَ","sa'ala","to ask",106,102,8,2,1,"ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ","Then, that day, you will be asked about the blessings.",0.137],
+["وَجَدَ","wajada","to find",106,93,7,1,1,"وَوَجَدَكَ ضَآلًّا فَهَدَىٰ","And He found you lost, and guided you.",0.137],
+["عِلْم","'ilm","knowledge",105,20,114,17,14,"وَقُل رَّبِّ زِدْنِى عِلْمًا","And say: my Lord, increase me in knowledge.",0.136],
+["أَجْر","ajr","reward",105,68,3,3,1,"وَإِنَّ لَكَ لَأَجْرًا غَيْرَ مَمْنُونٍ","And you will have a reward that never ends.",0.136],
+["عَزِيز","'aziz","Almighty, mighty",101,26,9,4,1,"وَإِنَّ رَبَّكَ لَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ","Your Lord is the Almighty, the Most Merciful.",0.13],
+["أَخْرَجَ","akhraja","to bring out",99,99,2,1,1,"وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا","And the earth brings out its burdens.",0.128],
+["حَكِيم","hakim","All-Wise, wise",97,64,18,5,1,"عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ ٱلْعَزِيزُ ٱلْحَكِيمُ","Knower of the unseen and the seen, the Almighty, the All-Wise.",0.125],
+["أَكَلَ","akala","to eat",93,77,43,1,1,"كُلُوا۟ وَٱشْرَبُوا۟ هَنِيٓـًٔۢا بِمَا كُنتُمْ تَعْمَلُونَ","Eat and drink happily, for what you used to do.",0.12],
+["هَل","hal","(asks a yes or no question)",93,55,60,1,1,"هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ","Is the reward for good anything but good?",0.12],
+["دِين","din","religion; judgement",92,109,6,2,1,"لَكُمْ دِينُكُمْ وَلِىَ دِينِ","You have your religion, and I have mine.",0.119],
+["قَوْل","qawl","speech, word",92,36,58,2,1,"سَلَٰمٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ","\"Peace\", a word from a Merciful Lord.",0.119],
+["غَفُور","ghafur","Most Forgiving",91,15,49,5,1,"نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ","Tell My servants that I am the Most Forgiving, the Most Merciful.",0.118],
+["لَيْسَ","laysa","is not",89,95,8,1,1,"أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ","Is Allah not the wisest of judges?",0.115],
+["شَيْطان","shaytan","devil, Shaytan",88,35,6,2,1,"إِنَّ ٱلشَّيْطَٰنَ لَكُمْ عَدُوٌّ","Indeed, Shaytan is an enemy to you.",0.114],
+["مَثَل","mathal","example",88,36,78,3,1,"وَضَرَبَ لَنَا مَثَلًا وَنَسِىَ خَلْقَهُۥ","He gives Us an example, and forgets his own creation.",0.114],
+["فَعَلَ","fa'ala","to do, act",88,105,1,4,1,"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ","Have you not seen what your Lord did with the people of the elephant?",0.114],
+["مَلَك","malak","angel",88,97,4,2,1,"تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا","The angels and the Spirit come down in it.",0.114],
+["نَظَرَ","nazara","to look",87,80,24,1,1,"فَلْيَنظُرِ ٱلْإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ","So let man look at his food.",0.112],
+["نَحْنُ","nahnu","we",86,56,57,1,1,"نَحْنُ خَلَقْنَٰكُمْ","We created you.",0.111],
+["وَلِيّ","waliyy","protector, ally",86,2,257,2,1,"ٱللَّهُ وَلِىُّ ٱلَّذِينَ ءَامَنُوا۟","Allah is the protector of those who believe.",0.111],
+["مال","mal","wealth",86,89,20,2,1,"وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا","And you love wealth with a deep love.",0.111],
+["هُدًى","huda","guidance",85,2,2,6,6,"هُدًى لِّلْمُتَّقِينَ","Guidance for those mindful of Allah.",0.11],
+["ذَكَرَ","dhakara","to remember, mention",84,2,152,1,1,"فَٱذْكُرُونِىٓ أَذْكُرْكُمْ","So remember Me, and I will remember you.",0.108],
+["فَضْل","fadl","favour, bounty",84,62,4,2,1,"ذَٰلِكَ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ","That is the favour of Allah, which He gives to whoever He wills.",0.108],
+["لَيْل","layl","night",84,92,1,1,1,"وَٱلَّيْلِ إِذَا يَغْشَىٰ","By the night when it covers.",0.108],
+["صَلاة","salah","prayer",83,70,23,4,1,"ٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَآئِمُونَ","Those who are constant in their prayer.",0.107],
+["كَيْف","kayfa","how",83,88,17,5,1,"أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ","Do they not look at camels, how they are created?",0.107],
+["قَتَلَ","qatala","to kill",83,81,9,3,1,"بِأَىِّ ذَنۢبٍ قُتِلَتْ","For what sin she was killed.",0.107],
+["خافَ","khafa","to fear",83,55,46,2,1,"وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ","Whoever fears standing before their Lord will have two gardens.",0.107],
+["أَوَّل","awwal","first",82,57,3,2,1,"هُوَ ٱلْأَوَّلُ وَٱلْءَاخِرُ وَٱلظَّٰهِرُ وَٱلْبَاطِنُ","He is the First and the Last, the Evident and the Hidden.",0.106],
+["أَنْتَ","anta","you (one man)",81,88,21,3,1,"فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌ","So remind. You are only one who reminds.",0.105],
+["ابْن","ibn","son, child",80,31,17,1,1,"يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ","My dear son, establish prayer.",0.103],
+["أَكْثَر","akthar","most, more",80,2,243,25,24,"وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ","But most people are not thankful.",0.103],
+["رَجَعَ","raja'a","to return",79,89,28,1,1,"ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً","Return to your Lord, pleased and pleasing to Him.",0.102],
+["أَصْحاب","ashab","companions, people of",78,90,18,2,1,"أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلْمَيْمَنَةِ","Those are the people of the right.",0.101],
+["تَوَلَّى","tawalla","to turn away",78,92,16,3,1,"ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ","Who denied and turned away.",0.101],
+["سَمِعَ","sami'a","to hear",78,2,285,22,21,"وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا","They said: we hear and we obey.",0.101],
+["أَمَرَ","amara","to command",77,16,90,3,1,"إِنَّ ٱللَّهَ يَأْمُرُ بِٱلْعَدْلِ وَٱلْإِحْسَٰنِ","Indeed, Allah commands justice and doing good.",0.099],
+["جَهَنَّم","jahannam","Hell",77,78,21,2,1,"إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا","Indeed, Hell is lying in wait.",0.099],
+["زَوْج","zawj","spouse, pair",76,78,8,2,1,"وَخَلَقْنَٰكُمْ أَزْوَٰجًا","And We created you in pairs.",0.098],
+["دَخَلَ","dakhala","to enter",76,89,30,1,1,"وَٱدْخُلِى جَنَّتِى","And enter My garden.",0.098],
+["حَياة","hayah","life",76,89,24,4,1,"يَقُولُ يَٰلَيْتَنِى قَدَّمْتُ لِحَيَاتِى","He will say: I wish I had sent something ahead for my life.",0.098],
+["ذِكْر","dhikr","remembrance, mention",76,94,4,3,1,"وَرَفَعْنَا لَكَ ذِكْرَكَ","And We raised high your mention.",0.098],
+["مِثْل","mithl","like, similar to",75,42,11,15,14,"لَيْسَ كَمِثْلِهِۦ شَىْءٌ","There is nothing like Him.",0.097],
+["نَبِيّ","nabiyy","prophet",75,33,56,6,1,"إِنَّ ٱللَّهَ وَمَلَٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ","Indeed, Allah and His angels send blessings on the Prophet.",0.097],
+["لَوْلا","lawla","why not; if not for",75,56,62,5,5,"فَلَوْلَا تَذَكَّرُونَ","So why do you not reflect?",0.097],
+["أَخ","akh","brother",75,80,34,5,1,"يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ","The day a person will flee from their own brother.",0.097]];
+// Each word: Arabic, sound, meaning, times used, surah, verse, word position, first word shown, words shown, our translation, share of the Quran it adds.
+const $=i=>document.getElementById(i),KEY='quranwords',LV=[[0,25],[25,50],[50,75],[75,109],[109,151]],lvOf=i=>LV.findIndex(l=>i<l[1]),R=l=>Array.from({length:l[1]-l[0]},(_,k)=>l[0]+k);
+const PARTS=[['وَ','wa-','and','9,594'],['ٱلْ','al-','the','8,377'],['لِ','li-, la-','for, to; indeed','3,847'],['فَ','fa-','so, then','3,001'],['بِ','bi-','with, by, in','2,544']];
+// Words close enough in meaning or look to be unfair as wrong answers for each other.
+const SAME=["in idha law idh lamma lawla","inna anna an dhalika qad ula'ika hadha","la ma lam lan laysa ghayr dun illa","alladhi man ayy ma","aw am bal","ja'a ata","'alima 'alim 'ilm","amara amr","dhikr dhakara","huda hada","ahl qawm nas ashab","mathal mithl","fa'ala 'amila ja'ala","arsala anzala","akhadha ittakhadha","arada sha'a","kafir kafara kadhdhaba","mu'min amana","zalim zalama","'abd 'abada","nazara ra'a","'inda ma'a","qawl qala","rahmah rahim ghafur","hayah dunya","antum anta","hum huwa ula'ika","'an min ila 'ala fi","ba'd thumma akhir","'aziz 'azim hakim 'alim","malak mal malik"].map(x=>x.split(' '));
+const near=(a,b)=>{const x=WD[a][1],y=WD[b][1];return x===y||WD[a][2]===WD[b][2]||SAME.some(g=>g.includes(x)&&g.includes(y))};
+const TIP={57:"Looks like ba'd (some), which ends in ض. This one ends in د.",70:"Looks like ba'd (after), which ends in د. This one ends in ض.",87:"Same letters as 'abada, to worship. A servant is one who worships.",95:"Same letters as 'abd, servant. Only the vowels change.",13:"One small sound apart: in is if, an is that, inna is indeed.",15:"One small sound apart: an is that, in is if, anna is also that.",11:"Man is who. Min, with the same letters, is from.",0:"Min is from. Man, with the same letters, is who.",44:"Long a at the start: to give. With a short a, it is to come.",47:"Short a at the start: to come. With a long a, it is to give.",26:"From the same root: 'ilm is knowledge and 'alim is All-Knowing.",146:"From the same root as dhakara, to remember.",2:"The same word can mean what or not. The verse tells you which."};
+const toN=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5},toS=n=>new Date(n*864e5).toISOString().slice(0,10),fd=(n,o={weekday:'long',day:'numeric',month:'long'})=>new Date(n*864e5).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},STEP=[0,1,2,4,8,16,32];
+// b: word number -> [times remembered in a row, day it is next due]. Anything from 1 up counts as known.
+// ready: levels whose words have all been remembered at least once. hist: new words met on each day.
+const RAM=['2027-02-08','2028-01-28','2029-01-16','2030-01-06'],nextR=()=>RAM.find(d=>toN(d)+29>=today())||RAM.at(-1);
+const DEF={b:{},lv:0,per:'5',who:'0',lat:true,day:0,nw:0,best:{},ready:[],hist:{},on:false,start:nextR(),len:30};
+const clean=o=>{const r=structuredClone(DEF);for(const k in r)if(o&&o[k]!=null&&typeof o[k]===typeof r[k])r[k]=o[k];r.b=Object.fromEntries(Object.entries(r.b).filter(([k,v])=>WD[k]&&Array.isArray(v)&&v.every(Number.isFinite)).map(([k,v])=>[k,[Math.max(0,Math.min(6,v[0]|0)),v[1]|0]]));r.best=Object.fromEntries(Object.entries(r.best).filter(([,v])=>Number.isInteger(v)));if(!LV[r.lv])r.lv=0;r.ready=Array.isArray(r.ready)?r.ready.filter(x=>LV[x]):[];r.hist=Object.fromEntries(Object.entries(r.hist).filter(([k,v])=>/^\d+$/.test(k)&&Number.isInteger(v)));if(!/^\d{4}-\d\d-\d\d$/.test(r.start))r.start=DEF.start;if(r.len!==29)r.len=30;if(!['3','5','10','15'].includes(r.per))r.per='5';if(r.who!=='1')r.who='0';return r};
+let S=structuredClone(DEF);try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=clean(o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const known=i=>S.b[i]?.[0]>0,K=()=>WD.map((_,i)=>i).filter(known),share=l=>l.reduce((t,i)=>t+WD[i][10],0),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PASS=8,passed=n=>S.best[n]>=PASS,met=()=>Object.keys(S.b).length;
+const mark=()=>{LV.forEach((l,n)=>{if(!S.ready.includes(n)&&R(l).every(known))S.ready.push(n)})},toDo=()=>[0,1,2,3,4].filter(n=>S.ready.includes(n)&&!passed(n));
+// The challenge: five a day with the last word on day 30, or 151 shared over 29 days. If behind, what is left is spread over the days that remain.
+const tgt=d=>d<1?0:d>=S.len?151:S.len===30?5*d:Math.round(151*d/29),cday=()=>S.on?today()-toN(S.start)+1:0,live=()=>cday()>=1&&cday()<=S.len;
+const want=()=>{if(!live())return+S.per;const d=cday(),m=met()-(S.day===today()?S.nw:0);return m<tgt(d-1)?Math.ceil((151-m)/(S.len-d+1)):Math.max(0,tgt(d)-m)};
+const right=i=>{const b=Math.min(6,(S.b[i]?.[0]||0)+1);S.b[i]=[b,today()+STEP[b]];mark()},wrong=i=>{S.b[i]=[0,today()]};
+const ICO='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 010 8M18.500 5.500a9 9 0 010 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const verse=i=>{const w=WD[i];return`<p class="ay" dir="rtl" lang="ar">${w[8].split(' ').map((x,k)=>k+w[7]===w[6]?`<mark>${x}</mark>`:x).join(' ')}</p>`},full=i=>{const w=WD[i];return`${verse(i)}<p>${w[9]}</p><p class="s"><a href="https://quran.com/${w[4]}/${w[5]}" target="_blank" rel="noopener">Quran ${w[4]}:${w[5]}</a></p>`},snd=(i,v=1)=>`<div class="sb"><button class="snd" data-w="${i}">${ICO}Word</button>${v?`<button class="snd" data-v="${i}">${ICO}Verse</button>`:''}</div>`,lat=i=>S.lat?`<div class="s">${WD[i][1]}</div>`:'';
+// Home: a drawn mushaf page whose words light up in step with the share you know.
+const BL=(()=>{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,o=[];for(let l=0;l<15;l++){const n=7+(r()*3|0),w=Array.from({length:n},()=>.6+r()),t=w.reduce((a,b)=>a+b),u=220-(n-1)*6;let x=260;for(const q of w){const z=q/t*u;x-=z;o.push([x,40+l*20,z,r()]);x-=6}}return o})(),AREA=BL.reduce((t,b)=>t+b[2],0);
+const home=()=>{const k=K(),p=share(k);let need=p/100*AREA;const lit=new Set([...BL.keys()].sort((a,b)=>BL[a][3]-BL[b][3]).filter(i=>{if(need<BL[i][2]/2)return false;need-=BL[i][2];return true}));
+ $('page').innerHTML=`<rect x="6" y="6" width="288" height="360" rx="10" fill="#fff8f2"/><rect x="18" y="18" width="264" height="336" rx="5" fill="none" stroke="#c92f5a" stroke-width="2"/><rect x="24" y="24" width="252" height="324" rx="3" fill="none" stroke="#e7b9c7"/>`+BL.map((b,i)=>`<rect x="${b[0].toFixed(1)}" y="${b[1]}" width="${b[2].toFixed(1)}" height="9" rx="4.500" fill="${lit.has(i)?'#c92f5a':'#e8d9de'}"/>`).join('');
+ const c=cday(),st=toN(S.start),rd=toDo()[0],n=due().length;$('verdict').textContent=live()?`Day ${c} of ${S.len}. You know ${k.length} of 151 words.`:k.length?`You know ${k.length} of 151 words.`:'Learn the 151 most used words in the Quran.';
+ $('hs').textContent=k.length?`They make up about ${Math.max(1,Math.round(p))}% of the words in the Quran.`:S.on&&c<1?`The challenge starts on ${fd(st)}, ${st-today()} day${st-today()>1?'s':''} to go.`:'The page lights up as you learn.';
+ const a=$('g1'),b=$('g2');a.dataset.j='';if(rd!=null){a.textContent=`You are ready for the Level ${rd+1} quiz`;a.href='#quiz';b.textContent=live()?"Today's words":'Keep learning';b.href='#learn'}
+ else if(!S.on&&!k.length){a.textContent='Join the Ramadan challenge';a.dataset.j='1';a.href='#progress';b.textContent='Just start learning';b.href='#learn'}
+ else{const q=quota();a.textContent=live()&&q?`Today's ${q} new word${q>1?'s':''}`:n?`Review ${n} word${n>1?'s':''}`:S.on&&c<1?'Get a head start':'Keep learning';a.href='#learn';b.textContent='My progress';b.href='#progress'}};
+$('g1').addEventListener('click',()=>{if($('g1').dataset.j){S.on=true;save()}});
+const due=()=>Object.keys(S.b).map(Number).filter(i=>S.b[i][1]<=today());
+// Learn: reviews first, then new words shown in full, then each new word again from memory.
+let Q=[],open=false,more=0,reviewed=0;
+const quota=()=>{if(S.day!==today()){S.day=today();S.nw=0;more=0}return Math.max(0,want()+more-S.nw)};
+// New words come from the chosen level, then from the ones after it.
+const fill=()=>{open=false;const n=quota(),from=[...R([LV[S.lv][0],151]),...R([0,LV[S.lv][0]])],nw=from.filter(i=>!S.b[i]).slice(0,n);if(!R(LV[S.lv]).some(i=>!S.b[i])&&nw.length)S.lv=lvOf(nw[0]);Q=[...shuf(due()).map(i=>({i})),...nw.map(i=>({i,n:1}))]};
+const learn=()=>{[...$('lv').children].forEach((b,n)=>{const l=R(LV[n]),k=l.filter(known).length;b.setAttribute('aria-pressed',n===S.lv);b.innerHTML=`${n+1}<small>${k}/${l.length}</small>`;b.setAttribute('aria-label',`Level ${n+1}, ${k} of ${l.length} known`)});
+ const c=$('card'),a=$('act'),q=Q[0],left=151-met(),rd=toDo()[0],on=live();$('lp').textContent=q?`${Q.length} card${Q.length>1?'s':''} to go`:'';
+ if(!q){const mo=Math.min(5,left),lk=(t,h,p)=>`<a class="wide${p?' p':''}" style="margin-top:12px${p?'':';border:1px solid var(--line);color:var(--ink)'}" href="#${h}">${t}</a>`;c.innerHTML=`<div class="big">${!left?'All 151 words, masha Allah':on?`Day ${cday()} done`:'Done for today'}</div><p>${rd!=null?`You have learned every word in Level ${rd+1}. You are ready for the quiz.`:left?`You have met ${met()} of 151 words. Come back tomorrow for your reviews.`:'Reviews will keep them fresh.'}</p>`;a.innerHTML=(rd!=null?lk(`Take the Level ${rd+1} quiz`,'quiz',1):'')+(left?`<button class="${rd!=null?'':'p '}one" data-a="more">Learn ${mo} more now</button>`:'')+lk('See my progress','progress');return}
+ const i=q.i,w=WD[i],show=q.n||open;c.innerHTML=`<div class="s">${q.n?`New word, used ${w[3].toLocaleString('en-GB')} times`:'Do you remember this one?'}</div><div class="ar w" dir="rtl" lang="ar">${w[0]}</div>${lat(i)}${show?`<div class="m">${w[2]}</div>${TIP[i]?`<p class="tip">${TIP[i]}</p>`:''}<div class="vs">${full(i)}</div>`:''}${snd(i,show)}`;
+ a.innerHTML=q.n?'<button class="p one" data-a="seen">Got it, test me soon</button>':open?'<div class="two"><button data-a="no">Not yet</button><button class="p" data-a="yes">I knew it</button></div>':'<button class="p one" data-a="show">Show the meaning</button>'};
+$('lv').innerHTML='<button></button>'.repeat(5);$('lv').onclick=e=>{const b=e.target.closest('button');if(b){S.lv=[...$('lv').children].indexOf(b);save();fill();learn()}};
+$('act').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const q=Q[0];if(a==='show')open=true;else if(a==='more'){quota();more=S.nw-want()+Math.min(5,151-met());fill()}else{S.hist[today()]??=0;Q.shift();open=false;if(a==='seen'){S.b[q.i]=[0,today()];S.nw++;S.hist[today()]++;const k=Q.findIndex((x,n)=>n>2&&!x.n);k<0?Q.push({i:q.i}):Q.splice(Math.max(3,k),0,{i:q.i})}else if(a==='yes')right(q.i);else{wrong(q.i);Q.splice(Math.min(3,Q.length),0,{i:q.i})}}save();learn();if(a!=='show')scrollTo(0,0);$('act').querySelector('.p')?.focus({preventScroll:true})};
+// Quiz
+let Z=null,qs=null;const pool=()=>qs==='k'?K():R(LV[qs]);
+const menu=()=>{Z=null;const k=K().length;const rd=toDo()[0],nx=LV.findIndex((l,n)=>!S.ready.includes(n));$('qz').innerHTML=`<div class="card" style="margin-top:16px;text-align:center"><div class="big">${rd!=null?`You are ready for the Level ${rd+1} quiz`:nx<0?'All five levels passed, masha Allah':`Level ${nx+1} is next`}</div><p>${rd!=null?`Ten questions. Get ${PASS} or more to pass.`:nx<0?'Take any of them again to stay sharp.':`Learn ${R(LV[nx]).filter(i=>!known(i)).length} more word${R(LV[nx]).filter(i=>!known(i)).length>1?'s':''} to be ready for it.`}</p>${rd!=null?`<button class="p one" data-l="${rd}">Start the Level ${rd+1} quiz</button>`:''}</div><h3>All quizzes</h3><div class="qs">${LV.map((l,n)=>{const k=R(l).filter(known).length,r=S.ready.includes(n);return`<button data-l="${n}"><b>Level ${n+1}</b>${passed(n)?', passed':r?', ready':''}<br><span class="s">${r?`Words ${l[0]+1} to ${l[1]}`:`${k} of ${l[1]-l[0]} words learned. You can still try it`}${S.best[n]!=null?`. Best: ${S.best[n]} out of 10`:''}</span></button>`}).join('')}<button data-l="k" ${k<10?'disabled style="opacity:.55"':''}><b>Words I know</b><br><span class="s">${k<10?`Learn ${10-k} more to open this`:`${k} words${S.best.k!=null?`. Best: ${S.best.k} out of 10`:''}`}</span></button></div>`};
+const begin=()=>{Z={q:shuf(pool()).slice(0,10).map((i,n)=>{const t=n%3,o=[];for(const j of shuf(R(LV[lvOf(i)])))if(j!==i&&o.length<3&&!near(i,j)&&o.every(x=>!near(x,j)))o.push(j);return{i,t,o:shuf([i,...o])}}),n:0,s:0,miss:[],a:null};ask()};
+const ask=()=>{const q=Z.q[Z.n];if(!q){const b=S.best[qs];if(b==null||Z.s>b)S.best[qs]=Z.s;save();$('qz').innerHTML=`<div class="card" style="text-align:center;margin-top:16px"><div class="big">${Z.s} out of 10</div><p>${Z.s>=PASS?`${qs==='k'?'Well done':`Level ${qs+1} passed`}, masha Allah.${qs<4&&!S.ready.includes(qs+1)?` Next, learn the Level ${qs+2} words.`:''}`:`You need ${PASS} to pass. Look over the ones you missed and try again.`}</p></div>${Z.miss.length?'<h3>To look over</h3>'+Z.miss.map(i=>`<div class="miss"><span class="ar" dir="rtl" lang="ar">${WD[i][0]}</span><span><b>${WD[i][2]}</b>${lat(i)}</span></div>`).join(''):''}<button class="p one" data-z="again">Another ten</button><button class="one" data-z="menu">Choose a level</button>`;return}
+ const w=WD[q.i],d=Z.a!=null;$('qz').innerHTML=`<div class="bar"><b style="width:${Z.n*10}%"></b></div><p class="s">Question ${Z.n+1} of 10</p><div id="qq" class="card">${q.t===1?`<span class="s">Which word means</span><div class="big">${w[2]}</div>`:q.t===2?`<span class="s">What does the marked word mean?</span>${verse(q.i)}`:`<span class="s">What does this mean?</span><div class="ar w" dir="rtl" lang="ar">${w[0]}</div>${lat(q.i)}`}${d&&q.t!==1?`<p>${q.t===2?w[9]:''}</p>`:''}</div><div class="qs">${q.o.map(j=>`<button data-j="${j}" class="${q.t===1?'ar ':''}${d?j===q.i?'y':j===Z.a?'n':'':''}" ${q.t===1?'dir="rtl" lang="ar"':''} ${d?'disabled':''}>${WD[j][q.t===1?0:2]}</button>`).join('')}</div>${d?`<button class="p one" data-z="next">${Z.n===9?'See my score':'Next'}</button>`:''}`};
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{l,j,z}=b.dataset;if(l!=null){qs=l==='k'?'k':+l;begin();scrollTo(0,0)}else if(j!=null&&Z.a==null){Z.a=+j;const i=Z.q[Z.n].i;if(Z.a===i){Z.s++;$('qm').textContent='Correct.';if(S.b[i]&&(!known(i)||S.b[i][1]<=today()))right(i)}else{Z.miss.push(i);$('qm').textContent=`It is ${WD[i][0]}, ${WD[i][2]}.`;if(S.b[i])wrong(i)}save();ask();$('qz').querySelector('[data-z]')?.focus({preventScroll:true})}else if(z){$('qm').textContent='';if(z==='next'){Z.n++;Z.a=null;ask()}else if(z==='again')begin();else menu();scrollTo(0,0)}};
+// Progress: ticks, challenge days and which quiz is ready
+const flip=i=>{if(known(i)){delete S.b[i];S.ready=S.ready.filter(n=>n!==lvOf(i)||passed(n))}else S.b[i]=[3,today()+4];mark();save();Q=[]};
+const prog=()=>{const k=K(),p=share(k),rd=toDo()[0],d=cday(),st=toN(S.start),m=met(),end=st+S.len-1;$('pk').textContent=`${k.length} of 151 words`;$('pb').style.width=k.length/151*100+'%';$('ps').textContent=k.length?`You would recognise about ${Math.max(1,Math.round(p))}% of the words in the Quran.`:'Your first five words alone cover about 15% of the Quran.';
+ $('rdy').innerHTML=rd!=null?`<a class="wide p" href="#quiz">You are ready for the Level ${rd+1} quiz</a>`:'';
+ const g=m-tgt(live()&&m<tgt(d)?d-1:d),q=quota();$('pc').innerHTML=!S.on?'<p style="margin:0">Five words a day, all 151 by the end of Ramadan.</p><button class="p one" data-c="join">Join the challenge</button><button class="one" data-c="now">Start my 30 days today</button>':`<b style="font-size:19px">${d<1?`Starts in ${st-today()} day${st-today()>1?'s':''}`:d>S.len?m>=151?'Challenge complete, masha Allah':`${151-m} words left`:`Day ${d} of ${S.len}`}</b><p style="margin-top:4px">${d<1?`${fd(st)} to ${fd(end)}. Anything you learn before then is a head start.`:d>S.len?m>=151?'You met all 151 words.':'The month has ended, but carry on at your own pace.':g<0?q?`${-g} word${g<-1?'s':''} behind. The rest are spread over the days left, so today is ${q} words.`:'Today is done. You are catching up nicely.':m>=tgt(d)?g>0?`${g} word${g>1?'s':''} ahead. Keep going.`:'Today is done. See you tomorrow.':`On track, with ${q} new word${q>1?'s':''} to learn today.`}</p>${d>=1?`<div id="dots">${Array.from({length:S.len},(_,i)=>`<i class="${S.hist[st+i]!=null?'f':i+1>d?'x':''}${i+1===d?' t':''}">${i+1}</i>`).join('')}</div><p class="s">Filled days are days you learned or reviewed.</p>`:''}`;
+ $('tiles').innerHTML=LV.map((l,n)=>{const w=R(l),c=w.filter(known).length,r=S.ready.includes(n);return`<div class="lh"><h3>Level ${n+1}</h3><span class="s">${passed(n)?'Quiz passed':r?'Ready for the quiz':`${c} of ${w.length}`}</span></div><div class="bar"><b style="width:${c/w.length*100}%"></b></div><div class="tl">${w.map(i=>`<button class="ar" lang="ar" data-t="${i}" aria-pressed="${known(i)}" aria-label="${WD[i][1]}, ${WD[i][2]}">${WD[i][0]}</button>`).join('')}</div>${r&&!passed(n)?`<a class="qg p" href="#quiz" data-g="${n}">Take the Level ${n+1} quiz</a>`:''}`}).join('')};
+$('tiles').onclick=e=>{const t=e.target.dataset.t;if(t!=null){const y=scrollY;flip(+t);prog();scrollTo(0,y);$('tiles').querySelector(`[data-t="${t}"]`).focus({preventScroll:true})}};
+$('pc').onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.on=true;S.start=c==='now'?toS(today()):nextR();Q=[];save();prog()};
+// Word list
+const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640'’-]/g,'').replace(/[ٱأإآ]/g,'ا').toLowerCase();
+const list=()=>{const f=bare($('find').value.trim());let n=0;$('list').innerHTML=LV.map((l,v)=>{const r=R(l).filter(i=>!f||[WD[i][0],WD[i][1],WD[i][2]].some(x=>bare(x).includes(f)));n+=r.length;return r.length?`<h3>Level ${v+1}</h3>`+r.map(i=>`<details class="it" data-i="${i}"><summary><span class="ar" dir="rtl" lang="ar">${WD[i][0]}</span><span><b>${WD[i][2]}</b>${lat(i)}</span><span class="s">${known(i)?'<i class="k" title="Known"></i>':''}${WD[i][3].toLocaleString('en-GB')}</span></summary><div class="in"></div></details>`).join(''):''}).join('')||'<p>No words match that. Try a shorter search.</p>';$('parts').hidden=!!f};
+$('list').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.i)return;const i=+d.dataset.i,x=d.querySelector('.in');if(!x.innerHTML)x.innerHTML=(TIP[i]?`<p class="tip">${TIP[i]}</p>`:'')+full(i)+snd(i)+`<button data-m="${i}" style="margin-top:10px">${known(i)?'Mark as not known':'I already know this'}</button>`},true);
+$('list').onclick=e=>{const b=e.target.closest('[data-m]');if(b){const i=+b.dataset.m;flip(i);b.textContent=known(i)?'Mark as not known':'I already know this'}};$('find').oninput=list;
+$('pt').innerHTML=PARTS.map(p=>`<div class="pt"><span class="ar" dir="rtl" lang="ar">${p[0]}</span><span><b>${p[2]}</b><br><span class="s">${p[1]}</span></span><span class="s">${p[3]}</span></div>`).join('');
+// Sound
+const aud=new Audio(),EA=['Saood_ash-Shuraym_128kbps','Abdurrahmaan_As-Sudais_192kbps'],z=n=>String(n).padStart(3,'0');let shut=false;const say=t=>{$('lm').textContent=t};
+addEventListener('securitypolicyviolation',e=>{if(/everyayah|qurancdn/.test(e.blockedURI)){shut=true;$('pre').hidden=false;say('')}});aud.onerror=()=>{setTimeout(()=>{if(!shut)say('That sound did not load. Check your connection and try again.')},50)};
+addEventListener('click',e=>{const b=e.target.closest('[data-w],[data-v]');if(!b)return;say('');const i=+(b.dataset.w??b.dataset.v),w=WD[i];aud.src=b.dataset.w!=null?`https://audio.qurancdn.com/wbw/${z(w[4])}_${z(w[5])}_${z(w[6])}.mp3`:`https://everyayah.com/data/${EA[S.who]}/${z(w[4])}${z(w[5])}.mp3`;aud.play().catch(()=>{})});
+// Set up
+const setup=()=>{$('chon').checked=S.on;$('chs').hidden=!S.on;$('chd').value=S.start;$('chl').value=S.len;$('chr').textContent=`Ramadan, ${fd(toN(nextR()),{day:'numeric',month:'short',year:'numeric'})}`;$('per').value=S.per;$('who').value=S.who;$('lat').checked=S.lat;const n=151-Object.keys(S.b).length;$('eta').textContent=n?`At this pace you will meet all 151 in about ${Math.ceil(n/S.per)} days.`:'You have met all 151 words.'};
+const ch=f=>{f();save();setup();Q=[]};$('chon').onchange=e=>ch(()=>S.on=e.target.checked);$('chd').onchange=e=>{if(e.target.value)ch(()=>S.start=e.target.value)};$('chr').onclick=()=>ch(()=>S.start=nextR());$('cht').onclick=()=>ch(()=>S.start=toS(today()));$('chl').onchange=e=>ch(()=>S.len=+e.target.value);
+$('per').onchange=e=>{S.per=e.target.value;save();setup();fill()};$('who').onchange=e=>{S.who=e.target.value;save()};$('lat').onchange=e=>{S.lat=e.target.checked;save()};
+$('cp').onclick=async()=>{const t=JSON.stringify(S);$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bm').textContent='Copied. Keep it in your notes.'}catch(e){$('bk').select();$('bm').textContent='Select the text above and copy it.'}};
+$('rs').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o.b!=='object'||!o.per)throw 0;S=clean(o);$('bk').value='';save();setup();fill();$('bm').textContent='Restored.'}catch(e){$('bm').textContent='That is not a QuranWords backup. Paste the whole text.'}};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('wipe').textContent='Clear everything'},4000);$('wipe').textContent='Tap again to clear';return}clearTimeout(arm);arm=0;S=structuredClone(DEF);save();setup();fill();$('wipe').textContent='Clear everything';$('bm').textContent='Cleared.'};
+const VW={home,learn:()=>{if(!Q.length||S.day!==today())fill();learn()},quiz:()=>{if(!Z||!Z.q[Z.n])menu()},words:list,progress:prog,setup},view=()=>{const h=location.hash.slice(1),v=Object.hasOwn(VW,h)?h:'home';for(const x in VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+(v==='setup'?'progress':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');aud.pause();VW[v]();scrollTo(0,0)};
+addEventListener('hashchange',view);view();
+
+}</script></body></html>
