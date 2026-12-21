@@ -57,10 +57,10 @@ h1{font-size:46px}#home p{max-width:34ch}#home .s,#home footer{color:#b9cde0}#ri
 .task{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.task:first-child{border:0;padding-top:0}.task:last-child{padding-bottom:0}.task b{display:block;font-size:18px}.task.d b{opacity:.55}.task a{padding:12px 0 12px 10px}
 #days{display:grid;gap:0}.dy{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}.dy.t b{color:var(--rose)}.dy.x{opacity:.6}
 </style>
-<section id="plan" hidden><div class="v"><h2 id="ph"></h2><p class="s" id="pd"></p><div class="bar"><b id="pb"></b></div><p id="pst" role="status" style="margin-bottom:18px"></p>
+<section id="plan" hidden><div class="v"><div class="seg" id="by" role="group" aria-label="Show my reading by" style="margin:4px 0 14px"><button data-k="p">By page</button><button data-k="a">By ayah</button></div><h2 id="ph"></h2><p class="s" id="pd"></p><div class="bar"><b id="pb"></b></div><p id="pst" role="status" style="margin-bottom:18px"></p>
 <div class="card" id="tasks"></div><button class="wide p" id="begin">Start today</button>
 <div id="mini"></div>
-<h3>I'm on a different page</h3><div class="seg"><label>Last page I finished<input id="pg" type="number" inputmode="numeric" min="0" max="604"></label><button id="setpg" style="align-self:end">Update</button></div>
+<h3 id="dh">I'm on a different page</h3><div class="seg" id="gp"><label>Last page I finished<input id="pg" type="number" inputmode="numeric" min="0" max="604"></label><button id="setpg" style="align-self:end">Update</button></div><div id="ga" hidden><div class="seg"><label>Surah<select id="as"></select></label><label>Last ayah I finished<input id="aa" type="number" inputmode="numeric" min="1"></label></div><button id="seta" class="wide" style="margin-top:8px">Update</button></div>
 <h3>The whole month</h3><div id="days"></div></div></section>
 
 <style>
@@ -134,9 +134,9 @@ const RAM=['2027-02-08','2028-01-28','2029-01-16','2030-01-06'],nextR=()=>RAM.fi
 const LEN=[[30,'30 days','A juz a day, the classic way. Around 20 pages.'],[29,'29 days','21 pages a day. Safe if the moon is seen early.'],[27,'27 days','23 pages a day, to finish by the 27th.'],[20,'20 days','31 pages a day, leaving the last ten nights free.'],[60,'60 days','10 pages a day. A gentler pace, outside Ramadan.']];
 const LV=[['n','Arabic only','Just the recitation.'],['p','Arabic, with a passage a day','One short passage with its meaning. About 10 extra minutes.'],['f','Arabic, and the full translation','Read every page in both.'],['t','Translation only','If you do not read Arabic yet, or want a month of meaning.']];
 const SL=['Before Fajr','After Fajr','After Zuhr','After Asr','After Maghrib','After Isha'];
-const DEF={on:false,start:nextR(),len:30,lvl:'p',slots:[1,2,3,4,5],pace:'2',log:{},ok:[],note:{},tab:'T',lang:'a',who:'0',v:'1',ve:'1'};
+const DEF={on:false,start:nextR(),len:30,lvl:'p',slots:[1,2,3,4,5],pace:'2',log:{},ok:[],note:{},tab:'T',by:'p',lang:'a',who:'0',v:'1',ve:'1'};
 const num=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
-const clean=o=>{const r=structuredClone(DEF);for(const k in r)if(o&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k])&&o[k]!==null)r[k]=o[k];const D8=/^\d{4}-\d\d-\d\d$/;if(!D8.test(r.start))r.start=DEF.start;if(!LEN.some(x=>x[0]===r.len))r.len=30;if(!LV.some(x=>x[0]===r.lvl))r.lvl='p';r.slots=[...new Set(r.slots.filter(x=>num(x,0,5)))].sort();if(!r.slots.length)r.slots=[1];
+const clean=o=>{const r=structuredClone(DEF);for(const k in r)if(o&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k])&&o[k]!==null)r[k]=o[k];const D8=/^\d{4}-\d\d-\d\d$/;if(!D8.test(r.start))r.start=DEF.start;if(!LEN.some(x=>x[0]===r.len))r.len=30;if(!LV.some(x=>x[0]===r.lvl))r.lvl='p';r.slots=[...new Set(r.slots.filter(x=>num(x,0,5)))].sort();if(!r.slots.length)r.slots=[1];if(!['p','a'].includes(r.by))r.by='p';
  r.log=Object.fromEntries(Object.entries(r.log).filter(([k,v])=>D8.test(k)&&num(v,0,604)));r.ok=r.ok.filter(x=>num(x,1,30));r.note=Object.fromEntries(Object.entries(r.note).filter(([k,v])=>num(+k,1,30)&&typeof v==='string'));return r};
 let S=structuredClone(DEF);try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=clean(o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -144,7 +144,9 @@ const mins=m=>{m=Math.max(5,Math.round(m/5)*5);return m<60?`${m} min`:`${m/60|0}
 const cost=p=>S.lvl==='t'?p*1.5:p*S.pace+(S.lvl==='f'?p*1.5:S.lvl==='p'?10:0);
 // Planned page at the end of day d. Thirty days follows the juz exactly; other lengths share pages evenly.
 const goal=d=>d<1?0:d>=S.len?604:S.len===30?jEnd(d):Math.round(604*d/S.len);
-const pgs=(a,b)=>a===b?`Page ${a}`:`Pages ${a} to ${b}`,jl=(a,b)=>{const x=juzOf(a),y=juzOf(b);return x===y?`Juz ${x}`:`Juz ${x} to ${y}`};
+const nx=(s,v)=>v<AY[s-1]?[s,v+1]:[s+1,1],endV=b=>{if(b>=604)return[114,6];let[s,v]=pg[b];return v>1?[s,v-1]:[s-1,AY[s-2]]},
+ ayr=(a,b)=>{const[s,v]=pg[a-1],[t,w]=endV(b);return s===t?(v===w?`${NM[s-1]} ${v}`:`${NM[s-1]} ${v} to ${w}`):`${NM[s-1]} ${v} to ${NM[t-1]} ${w}`},
+ pgs=(a,b)=>S.by==='a'?ayr(a,b):a===b?`Page ${a}`:`Pages ${a} to ${b}`,pn=(a,b)=>a===b?`Page ${a}`:`Pages ${a} to ${b}`,lc=t=>S.by==='a'?t:t.toLowerCase(),rd=a=>S.by==='a'?`https://quran.com/${pg[a-1][0]}:${pg[a-1][1]}`:`https://quran.com/page/${a}`,jl=(a,b)=>{const x=juzOf(a),y=juzOf(b);return x===y?`Juz ${x}`:`Juz ${x} to ${y}`};
 let P={},mi=1;
 const calc=()=>{const t=today(),T=toS(t),st=toN(S.start),day=t-st+1,ks=Object.keys(S.log).filter(k=>k<T).sort(),was=ks.length?S.log[ks.at(-1)]:0,at=S.log[T]??was,live=S.on&&day>=1,over=day>S.len;
  const d=live?Math.min(day,S.len):1,left=S.len-d+1;
@@ -161,7 +163,7 @@ const ring=()=>{let g='';for(let j=1;j<=30;j++){const a=JP[j-1],b=jEnd(j),f=Math
   g+=`<text x="${(200+128*Math.cos(q)).toFixed(1)}" y="${(200+128*Math.sin(q)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" opacity=".85">${j}</text>`}
  const A=P.live||P.at?`${P.at}`:`${S.len} days`,B=P.live||P.at?'of 604 pages':S.on?`${P.st-P.t} to go`:'604 pages';$('ring').innerHTML=g+`<text x="200" y="196" text-anchor="middle" font-size="40" font-weight="700">${A}</text><text x="200" y="224" text-anchor="middle" font-size="16">${B}</text>`};
 const render=()=>{calc();ring();const{t,T,st,day,at,to,live,over}=P,end=st+S.len-1,done=at>=604,wait=S.on&&day<1,n=to-P.was;
- $('verdict').textContent=done?'You have finished the Quran, alhamdulillah.':live?at>=to?`Today's reading is done.`:`Today: ${pgs(at+1,to).toLowerCase()}`:`From ${fd(st)} to ${fd(end)}.`;
+ $('verdict').textContent=done?'You have finished the Quran, alhamdulillah.':live?at>=to?`Today's reading is done.`:`Today: ${lc(pgs(at+1,to))}`:`From ${fd(st)} to ${fd(end)}.`;
  $('hs').textContent=live?done?'May Allah accept it from you.':`Day ${Math.min(day,S.len)} of ${S.len}. Each moon is a juz.`:'Each moon is a juz. They fill as you read.';
  $('g1').textContent=live?"Today's reading":'See my plan';$('g2').textContent=live?"Today's passage":'Set up my month';$('g2').href=live?'#meaning':'#setup';
  $('fit').textContent=`About ${Math.ceil(604/S.len)} pages and ${mins(cost(604/S.len))} a day, finishing on ${fd(end,{weekday:'long',day:'numeric',month:'long'})}.`;
@@ -169,10 +171,11 @@ const render=()=>{calc();ring();const{t,T,st,day,at,to,live,over}=P,end=st+S.len
  for(const k of['pace','lang','who','v','ve'])$(k).value=S[k];for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.k===S.len);for(const b of $('lvl').children)b.setAttribute('aria-pressed',b.dataset.k===S.lvl);[...$('slots').children].forEach((b,i)=>b.setAttribute('aria-pressed',S.slots.includes(i)));
  $('ph').textContent=live?over?'Today':`Day ${day}`:'My plan';$('pd').textContent=live?fd(t,{weekday:'long',day:'numeric',month:'long'})+(n?`. ${jl(P.was+1,to)}, ${n} pages, ${mins(cost(n))}`:''):wait?`Your reading starts on ${fd(st,{weekday:'long',day:'numeric',month:'long'})}. Here is day 1.`:'Here is what day 1 looks like.';
  $('pb').style.width=at/604*100+'%';const g=P.gap;$('pst').textContent=!live?'':done?'All 604 pages read.':over?`${604-at} pages left. Your planned days have passed, so carry on at your own pace.`:g<0?`${-g} pages behind. What's left is spread over your last ${P.left} days, so there is no need to rush.`:g>0&&at>to?`${g} pages ahead.`:'On track.';
- $('tasks').innerHTML=P.parts.map((x,i)=>`<div class="task${at>=x.b?' d':''}"><input type="checkbox" id="k${i}" data-i="${i}" ${at>=x.b?'checked':''} ${live?'':'disabled'} aria-label="${SL[x.s]}, ${pgs(x.a,x.b)}"><div><span class="s">${SL[x.s]}</span><b>${pgs(x.a,x.b)}</b></div><a href="https://quran.com/page/${x.a}" target="_blank" rel="noopener">Read</a></div>`).join('')||(done?'<b>Finished.</b> Choose a new start date in Set up to begin again.':'<b>Nothing left for today.</b>');
+ $('tasks').innerHTML=P.parts.map((x,i)=>`<div class="task${at>=x.b?' d':''}"><input type="checkbox" id="k${i}" data-i="${i}" ${at>=x.b?'checked':''} ${live?'':'disabled'} aria-label="${SL[x.s]}, ${pgs(x.a,x.b)}"><div><span class="s">${SL[x.s]}</span><b>${pgs(x.a,x.b)}</b></div><a href="${rd(x.a)}" target="_blank" rel="noopener">Read</a></div>`).join('')||(done?'<b>Finished.</b> Choose a new start date in Set up to begin again.':'<b>Nothing left for today.</b>');
  $('begin').hidden=live;const mm=M[P.j-1];$('mini').innerHTML=S.lvl==='n'?'':`<h3>Today's passage</h3><a class="card" href="#meaning" style="display:block;text-decoration:none;color:inherit"><b style="font-size:19px">${mm[3]}</b><br><span class="s">${ref(mm)}${S.ok.includes(P.j)?', done':''}</span></a>`;
- if(document.activeElement!==$('pg'))$('pg').value=at;
- $('days').innerHTML=Array.from({length:S.len},(_,i)=>{const d=i+1,k=toS(st+i),past=live&&d<P.d,[a,b]=span(d),r=past?S.log[k]!=null:false;return`<div class="dy${live&&d===P.d&&!over?' t':past?' x':''}"><span class="s">${fd(st+i)}</span><span><b>${b>=a?pgs(a,b):'Rest'}</b><br><span class="s">${b>=a?jl(a,b):'Already read'}</span></span><span class="s">${r?'Read':live&&d===P.d&&!over?'Today':''}</span></div>`}).join('');
+ if(document.activeElement!==$('pg'))$('pg').value=at;for(const b of $('by').children)b.setAttribute('aria-pressed',b.dataset.k===S.by);const A=S.by==='a';$('gp').hidden=A;$('ga').hidden=!A;$('dh').textContent=A?"I'm somewhere else":"I'm on a different page";
+ if(A&&!$('ga').contains(document.activeElement)){const[u,w]=at?endV(at):[1,0];$('as').value=u;$('aa').value=w||'';$('aa').max=AY[u-1]}
+ $('days').innerHTML=Array.from({length:S.len},(_,i)=>{const d=i+1,k=toS(st+i),past=live&&d<P.d,[a,b]=span(d),r=past?S.log[k]!=null:false;return`<div class="dy${live&&d===P.d&&!over?' t':past?' x':''}"><span class="s">${fd(st+i)}</span><span><b>${b>=a?pgs(a,b):'Rest'}</b><br><span class="s">${b>=a?(S.by==='a'?pn(a,b)+', '+jl(a,b).toLowerCase():jl(a,b)):'Already read'}</span></span><span class="s">${r?'Read':live&&d===P.d&&!over?'Today':''}</span></div>`}).join('');
  mean();lst()};
 const ref=m=>`${NM[m[0]-1]} ${m[1]}${m[2]>m[1]?` to ${m[2]}`:''}`;
 const mean=()=>{const m=M[mi-1],r=`${m[0]}/${m[1]}${m[2]>m[1]?'-'+m[2]:''}`;$('mj').textContent=`Juz ${mi}${mi===P.j&&P.live?', today':''}`;$('mr').textContent=ref(m);$('mt').textContent=m[3];$('mx').textContent=m[4];$('mq').textContent=m[5];$('ml').href='https://quran.com/'+r;$('mf').href=`https://quran.com/${m[0]}:${m[1]}/tafsirs/en-tafisr-ibn-kathir`;if(document.activeElement!==$('note'))$('note').value=S.note[mi]||'';$('mok').checked=S.ok.includes(mi);
@@ -180,6 +183,10 @@ const mean=()=>{const m=M[mi-1],r=`${m[0]}/${m[1]}${m[2]>m[1]?'-'+m[2]:''}`;$('m
 const go=()=>{save();render()};
 $('tasks').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const x=P.parts[i],id=e.target.id;S.log[P.T]=e.target.checked?x.b:x.a-1;if(S.log[P.T]===P.was)delete S.log[P.T];go();$(id)?.focus()};
 $('begin').onclick=()=>{S.on=true;S.start=toS(today());S.log={};go();scrollTo(0,0)};
+$('by').onclick=e=>{const b=e.target.closest('button');if(b){S.by=b.dataset.k;go()}};
+$('as').innerHTML=NM.map((x,i)=>`<option value="${i+1}">${i+1}. ${x}</option>`).join('');$('as').onchange=()=>{$('aa').max=AY[$('as').value-1];$('aa').value=''};
+const setTo=v=>{if(!P.live){S.on=true;S.start=toS(today())}for(const k in S.log)if(S.log[k]>v)S.log[k]=v;S.log[P.T]=v;go()};
+$('seta').onclick=()=>{const s=+$('as').value,a=Math.round(+$('aa').value);if(!(a>=1&&a<=AY[s-1])){$('pst').textContent=`Enter an ayah from 1 to ${AY[s-1]}.`;return}const[t,w]=nx(s,a);$('aa').blur();setTo(t>114?604:pageOf(t,w)-1)};
 $('setpg').onclick=()=>{const v=Math.round(+$('pg').value);if($('pg').value===''||!(v>=0&&v<=604)){$('pst').textContent='Enter a page from 0 to 604.';return}if(!P.live){S.on=true;S.start=toS(today())}for(const k in S.log)if(S.log[k]>v)S.log[k]=v;S.log[P.T]=v;$('pg').blur();go()};
 const reS=v=>{S.start=v;S.on=true;S.log=Object.fromEntries(Object.entries(S.log).filter(([k])=>k>=v));go()};
 $('start').onchange=e=>{if(e.target.value)reS(e.target.value)};$('ram').onclick=()=>reS(nextR());$('now').onclick=()=>reS(toS(today()));
