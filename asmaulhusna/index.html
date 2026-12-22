@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Asma-ul-Husna"><meta name="mobile-web-app-capable" content="yes">
+<title>Al-Asma-ul-Husna</title>
+<meta name="description" content="Learn, memorise and track the 99 Names of Allah, with daily practice, quizzes and a nasheed.">
+<link rel="canonical" href="https://sultans-shield.github.io/asmaulhusna/"><meta property="og:url" content="https://sultans-shield.github.io/asmaulhusna/"><meta property="og:title" content="Al-Asma-ul-Husna"><meta property="og:description" content="Learn, memorise and track the 99 Names of Allah.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0b1428);--card:light-dark(#fff,#14213d);--ink:light-dark(#14203a,#eef1f8);--soft:light-dark(#566079,#aab4cc);--line:light-dark(#dfe3ec,#2a3a5e);--deep:#0f1d3a;--gold:light-dark(#9a7420,#e2c06a);--goldbg:#d9b45a;--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a;--ok:light-dark(#2f7a4f,#6fd39a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}h1{font-size:38px}h2{font-size:34px}h3{font-size:22px;margin:30px 0 8px}
+.v{max-width:620px;margin:auto;padding:36px 20px 40px}.s{color:var(--soft);font-size:15px}a{color:var(--rose)}p{margin:8px 0 0}
+button,select,input{font:inherit;color:inherit}button,select,input{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}.p{background:var(--rosebg);border-color:var(--rosebg);color:#fff;font-weight:700}:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+.wide{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;margin-top:14px}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px;margin-top:14px}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro",serif;direction:rtl}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg button{min-height:40px;padding:6px 12px;font-size:15px}.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.note{margin-top:14px;padding:14px 16px;border-radius:14px;background:light-dark(#eef1f7,#1a2a4c);font-size:15px}.note b{display:block}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
+/* Home */
+#home{background:var(--deep);color:#eef1f8;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);text-align:center;display:flex;flex-direction:column}
+#home .v{width:100%;flex:1;align-content:start;padding-top:28px;display:grid;justify-items:center}#home .s{color:#c3cde4}
+.ttl{font-size:44px;line-height:1.5;color:#e2c06a;margin:6px 0 0}
+.nod{width:100%;max-width:420px;margin-top:22px;padding:18px;border-radius:18px;border:1px solid #33456f;background:rgba(255,255,255,.04)}.nod .ar{font-size:46px;line-height:1.5;color:#fff}.nod b{display:block;font-size:20px}.nod span{color:#c3cde4}
+.ring{position:relative;width:180px;height:180px;margin-top:24px}.ring svg{width:100%;height:100%}.ring div{position:absolute;inset:0;display:grid;place-content:center}.ring b{font-size:40px;color:#fff;line-height:1}.ring span{font-size:14px;color:#c3cde4}
+.go2{display:grid;gap:10px;width:100%;max-width:320px;margin-top:20px}.go2 a{display:grid;place-items:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;border:1px solid #6a7aa3}.go2 a:first-child{background:#fff;color:#b8264f;border-color:#fff}
+.hq{max-width:420px;margin-top:24px;font-style:italic;color:#dfe5f3}.hq a{color:inherit}
+#home details.srcs{margin:26px auto 0;max-width:calc(36ch + 40px);width:100%;padding:0 20px;text-align:left;font-size:15px;line-height:1.45}#home details.srcs summary{cursor:pointer;min-height:44px;padding:10px 0;text-align:center;opacity:.85}details.srcs dl{margin:6px 0 0}details.srcs dt{font-weight:700}details.srcs dd{margin:0 0 10px;opacity:.9}details.srcs a{color:inherit}
+#home footer{margin-top:28px;border-top:2px solid #fff;background:rgba(0,0,0,.22);padding:20px;font-size:17px}#home footer div{max-width:580px;margin:auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left}#home footer svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#home footer p{margin:0;font-size:15px;line-height:1.3;color:#c3cde4}#home footer b{display:block;font-size:21px;color:#fff;font-family:inherit}#home footer .mo{display:inline-block;padding:6px 0;color:#fff;text-decoration:underline}#home footer a:not(.mo){display:grid;place-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#fff;color:#b8264f;font-weight:700;font-size:17px;text-decoration:none}
+/* Names */
+#q{width:100%;margin-top:14px}
+.nm{border-bottom:1px solid var(--line)}.nm>button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:64px;padding:10px 0;border:0;border-radius:0;background:none;text-align:left}
+.nm .no{font-size:14px;color:var(--soft);text-align:center}.nm .tx b{display:block;font-size:18px}.nm .tx span{font-size:15px;color:var(--soft)}.nm .ar{font-size:28px;line-height:1.4}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle;border:2px solid var(--line)}.dot.l{border-color:var(--gold)}.dot.m{background:var(--gold);border-color:var(--gold)}
+.nx{padding:0 0 16px 44px}.nx p{margin:6px 0 0}.nx .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.nx .row button{min-height:42px;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:10px;background:light-dark(#f3ead4,#3a3019);color:var(--gold);margin-left:6px}
+/* Memorise */
+.fc{border-radius:20px;background:var(--deep);color:#eef1f8;padding:26px 20px;text-align:center;margin-top:14px;min-height:300px;display:grid;align-content:center;gap:6px}.fc .ar{font-size:54px;line-height:1.5;color:#fff}.fc b{font-size:22px}.fc .mn{font-size:20px;color:#e2c06a}.fc .s{color:#c3cde4}.fc .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#e2c06a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.op{display:grid;gap:8px;margin-top:12px}.op button{text-align:left;min-height:54px}.op .ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}.op .no{background:var(--rosebg);border-color:var(--rosebg);color:#fff}
+.ol{list-style:none;padding:0;margin:12px 0 0}.ol li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ol li .ar{font-size:24px}.ol li.h .tx,.ol li.h .ar{filter:blur(7px);user-select:none}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.bar b{display:block;height:100%;background:var(--goldbg)}
+/* Progress */
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:12px}.grid button{min-height:36px;padding:0;border-radius:8px;font-size:13px;color:var(--soft)}.grid .l{border:2px solid var(--goldbg);color:var(--ink)}.grid .m{background:var(--goldbg);border-color:var(--goldbg);color:#14203a;font-weight:700}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.sts div{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px}.sts b{display:block;font-size:26px;color:var(--gold);font-family:"Reem Kufi",sans-serif}.sts span{font-size:14px;color:var(--soft)}
+/* Nasheed */
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-top:14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{min-height:40px;padding:4px 10px;font-size:15px}.chips .ar{font-size:18px;margin-left:4px}
+.xn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.xn .ar{font-size:24px}.xn span{font-size:15px;color:var(--soft);grid-column:1/-1}
+/* shared top bar and share sheet */
+a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:15px;font-weight:700;color:inherit;opacity:.8;text-decoration:none}a.allapps svg,.shr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 4px;width:100%;justify-self:stretch}#home .tb{color:#fff}
+.shr{display:inline-flex;align-items:center;gap:6px;min-height:44px;width:auto;padding:0 12px;border-radius:22px;border:1px solid currentColor;background:none;color:inherit;font-size:15px;font-weight:700;opacity:.85}
+#shm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end}#shm>div{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:auto}#shm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}#shm .g a,#shm .g button{display:grid;place-items:center;min-height:56px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:none}
+</style></head><body>
+
+<section id="home"><div class="v"><p class="ar ttl" lang="ar">اَلْأَسْمَاءُ الْحُسْنَىٰ</p><h1>Al-Asma-ul-Husna</h1><p>The 99 Most Beautiful Names of Allah</p>
+<div class="nod"><span class="s">Name of the day</span><p class="ar" lang="ar" id="dA"></p><b id="dT"></b><span id="dM"></span></div>
+<div class="ring"><svg viewBox="0 0 180 180" id="ring" aria-hidden="true"></svg><div><b id="rN">0</b><span>of 99 memorised</span></div></div>
+<p class="s" id="hS"></p>
+<div class="go2"><a href="#learn" id="hGo">Start today's names</a><a href="#nasheed">Listen to the nasheed</a></div>
+<div class="hq" style="font-style:normal"><p class="ar" lang="ar" style="font-size:26px;line-height:1.8;color:#fff;margin:0">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ</p><p style="margin:2px 0 0"><i>"Allah: there is no god but Him. His are the most beautiful names."</i> <a href="https://quran.com/20/8" target="_blank" rel="noopener">Taha 20:8</a></p>
+<p class="ar" lang="ar" style="font-size:26px;line-height:1.8;color:#fff;margin:14px 0 0">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا</p><p style="margin:2px 0 0"><i>"To Allah belong the most beautiful names, so call on Him by them."</i> <a href="https://quran.com/7/180" target="_blank" rel="noopener">al-A'raf 7:180</a></p></div>
+<p class="hq">"Allah has ninety-nine Names, one hundred less one; whoever memorises them will enter Paradise." <a href="https://sunnah.com/bukhari:7392" target="_blank" rel="noopener">Sahih al-Bukhari 7392</a></p>
+<details class="srcs"><summary>Sources</summary><dl>
+<dt>"His are the most beautiful names"</dt><dd>Quran, <a href="https://quran.com/20/8" target="_blank" rel="noopener">Taha 20:8</a> and <a href="https://quran.com/7/180" target="_blank" rel="noopener">al-A'raf 7:180</a></dd><dt>The 99 Names and their virtue</dt><dd><a href="https://sunnah.com/bukhari:7392" target="_blank" rel="noopener">Sahih al-Bukhari 7392</a> and <a href="https://sunnah.com/muslim:2677a" target="_blank" rel="noopener">Sahih Muslim 2677</a></dd>
+<dt>The list of names used here</dt><dd><a href="https://sunnah.com/tirmidhi:3507" target="_blank" rel="noopener">Jami' at-Tirmidhi 3507</a>, graded weak; the list is thought to be added by a narrator (<a href="https://sunnah.com/bulugh:1382" target="_blank" rel="noopener">Bulugh al-Maram 1382</a>)</dd>
+<dt>Where each name appears</dt><dd>The Quran, linked on each name, at <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a></dd>
+<dt>Nasheed</dt><dd>"99 Names of Allah" by Kamal Uddin, from the album In the Name of Allah (2005)</dd></dl></details>
+</div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
+
+<section id="names" hidden><div class="v"><h2>The 99 Names</h2>
+<p class="s">In the well-known order from <a href="https://sunnah.com/tirmidhi:3507" target="_blank" rel="noopener">Tirmidhi 3507</a>. Scholars grade that list as weak and added by a narrator, but the names themselves come from the Quran and Sunnah, so each one shows where it appears. Tap a name to open it.</p>
+<input id="q" type="search" placeholder="Search a name or meaning" aria-label="Search the names">
+<div class="seg" id="flt" role="group" aria-label="Show"><button data-f="a" aria-pressed="true">All</button><button data-f="n">New</button><button data-f="l">Learning</button><button data-f="m">Memorised</button><button data-f="s">In the nasheed</button></div>
+<div id="nl"></div></div></section>
+
+<section id="learn" hidden><div class="v"><h2>Memorise</h2>
+<div class="seg" id="mode" role="group" aria-label="Practice"><button data-m="t" aria-pressed="true">Today</button><button data-m="q">Quiz</button><button data-m="o">In order</button></div>
+<div id="mT"><p class="s" id="tS"></p><div id="tC"></div>
+<label class="s" style="display:grid;gap:4px;margin-top:18px">New names each day<select id="pace"><option value="1">1 a day, 99 days</option><option value="3">3 a day, 33 days</option><option value="5">5 a day, 20 days</option></select></label></div>
+<div id="mQ" hidden><div id="qC"></div></div>
+<div id="mO" hidden><p class="s">Recite them in order, eleven at a time. Say the next one, then tap to check.</p><div class="seg" id="grp" role="group" aria-label="Group"></div><ol class="ol" id="ol"></ol><div class="two"><button id="oH">Hide all</button><button class="p" id="oN">Reveal next</button></div></div>
+</div></section>
+
+<section id="progress" hidden><div class="v"><h2>Progress</h2>
+<div class="sts"><div><b id="p1"></b><span>memorised</span></div><div><b id="p2"></b><span>learning</span></div><div><b id="p3"></b><span>due for review today</span></div><div><b id="p4"></b><span>day streak</span></div></div>
+<h3>All 99</h3><p class="s">Gold: memorised. Outlined: learning. Tap a number to open the name.</p><div class="grid" id="grid"></div>
+<div class="card"><b>Quizzes</b><p class="s" id="pq"></p></div>
+<button class="wide" id="clr">Clear my progress</button><p class="s">Your progress stays on this phone. Nothing is sent anywhere.</p>
+</div></section>
+
+<section id="nasheed" hidden><div class="v"><h2>Nasheed</h2><p><b>99 Names of Allah</b> by Kamal Uddin, from the album <i>In the Name of Allah</i> (2005).</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/-hPYDUaclsQ" title="99 Names of Allah by Kamal Uddin" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="s">A lyric video on YouTube. <a href="https://www.youtube.com/watch?v=-hPYDUaclsQ" target="_blank" rel="noopener">Open in YouTube</a> · <a href="https://genius.com/Kamal-uddin-99-names-of-allah-lyrics" target="_blank" rel="noopener">Read the lyrics on Genius</a></p>
+<h3>Names in this nasheed</h3><p class="s">These names from the list are sung in the nasheed. Tap one to open it.</p><div class="chips" id="sg"></div>
+<h3>More names he sings</h3><p class="s">The nasheed also uses these names from the Quran and Sunnah, which are not in the Tirmidhi list.</p><div id="xn"></div>
+</div></section>
+
+<nav aria-label="Main"><div>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a href="#names"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Names</a>
+<a href="#learn"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h14v14"/></svg>Memorise</a>
+<a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+<a href="#nasheed"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Nasheed</a>
+</div></nav>
+
+<script>{
+const D={"T":[["الرَّحْمٰنُ","Ar-Rahman","The Most Merciful","59:22","",1],["الرَّحِيمُ","Ar-Rahim","The Especially Merciful","59:22","",1],["الْمَلِكُ","Al-Malik","The King","59:23","",1],["الْقُدُّوسُ","Al-Quddus","The Most Pure","59:23","",1],["السَّلَامُ","As-Salam","The Source of Peace","59:23","",1],["الْمُؤْمِنُ","Al-Mu'min","The Giver of Security","59:23","",1],["الْمُهَيْمِنُ","Al-Muhaymin","The Watchful Guardian","59:23","",1],["الْعَزِيزُ","Al-'Aziz","The Almighty","59:23","",1],["الْجَبَّارُ","Al-Jabbar","The Compeller, who mends what is broken","59:23","",1],["الْمُتَكَبِّرُ","Al-Mutakabbir","The Supreme in Greatness","59:23","",1],["الْخَالِقُ","Al-Khaliq","The Creator","59:24","",1],["الْبَارِئُ","Al-Bari'","The Maker from nothing","59:24","",1],["الْمُصَوِّرُ","Al-Musawwir","The Shaper of forms","59:24","",1],["الْغَفَّارُ","Al-Ghaffar","The Ever-Forgiving","20:82","",1],["الْقَهَّارُ","Al-Qahhar","The All-Subduing","13:16","",1],["الْوَهَّابُ","Al-Wahhab","The Giver of Gifts","3:8","",1],["الرَّزَّاقُ","Ar-Razzaq","The Provider","51:58","",1],["الْفَتَّاحُ","Al-Fattah","The Opener, the Judge","34:26","",1],["الْعَلِيمُ","Al-'Alim","The All-Knowing","2:32","",1],["الْقَابِضُ","Al-Qabid","The Withholder","2:245","v",0],["الْبَاسِطُ","Al-Basit","The Extender","2:245","v",0],["الْخَافِضُ","Al-Khafid","The Abaser","","",0],["الرَّافِعُ","Ar-Rafi'","The Exalter","3:55","v",0],["الْمُعِزُّ","Al-Mu'izz","The Giver of Honour","3:26","v",0],["الْمُذِلُّ","Al-Mudhill","The Humiliator","3:26","v",0],["السَّمِيعُ","As-Sami'","The All-Hearing","2:127","",1],["الْبَصِيرُ","Al-Basir","The All-Seeing","17:1","",1],["الْحَكَمُ","Al-Hakam","The Judge","6:114","",0],["الْعَدْلُ","Al-'Adl","The Utterly Just","","",0],["اللَّطِيفُ","Al-Latif","The Subtle, the Kind","67:14","",1],["الْخَبِيرُ","Al-Khabir","The All-Aware","67:14","",1],["الْحَلِيمُ","Al-Halim","The Forbearing","2:235","",1],["الْعَظِيمُ","Al-'Azim","The Magnificent","2:255","",1],["الْغَفُورُ","Al-Ghafur","The All-Forgiving","2:173","",1],["الشَّكُورُ","Ash-Shakur","The Appreciative","35:30","",1],["الْعَلِيُّ","Al-'Aliyy","The Most High","2:255","",1],["الْكَبِيرُ","Al-Kabir","The Most Great","22:62","",1],["الْحَفِيظُ","Al-Hafiz","The Preserver","11:57","",1],["الْمُقِيتُ","Al-Muqit","The Sustainer","4:85","",1],["الْحَسِيبُ","Al-Hasib","The Reckoner, the Sufficient","4:6","",1],["الْجَلِيلُ","Al-Jalil","The Majestic","","",1],["الْكَرِيمُ","Al-Karim","The Most Generous","27:40","",1],["الرَّقِيبُ","Ar-Raqib","The Watchful","4:1","",1],["الْمُجِيبُ","Al-Mujib","The Answerer of prayers","11:61","",1],["الْوَاسِعُ","Al-Wasi'","The All-Encompassing","2:115","",1],["الْحَكِيمُ","Al-Hakim","The All-Wise","2:32","",1],["الْوَدُودُ","Al-Wadud","The Most Loving","85:14","",1],["الْمَجِيدُ","Al-Majid","The All-Glorious","11:73","",1],["الْبَاعِثُ","Al-Ba'ith","The Resurrector","22:7","v",1],["الشَّهِيدُ","Ash-Shahid","The Witness","4:79","",1],["الْحَقُّ","Al-Haqq","The Truth","22:6","",1],["الْوَكِيلُ","Al-Wakil","The Trustee","4:81","",1],["الْقَوِيُّ","Al-Qawiyy","The All-Strong","22:74","",1],["الْمَتِينُ","Al-Matin","The Firm","51:58","",1],["الْوَلِيُّ","Al-Waliyy","The Protecting Friend","42:9","",1],["الْحَمِيدُ","Al-Hamid","The Praiseworthy","31:26","",1],["الْمُحْصِي","Al-Muhsi","The One who counts all","72:28","v",0],["الْمُبْدِئُ","Al-Mubdi'","The Originator","85:13","v",0],["الْمُعِيدُ","Al-Mu'id","The Restorer","85:13","v",0],["الْمُحْيِي","Al-Muhyi","The Giver of Life","30:50","",1],["الْمُمِيتُ","Al-Mumit","The Bringer of Death","15:23","v",1],["الْحَيُّ","Al-Hayy","The Ever-Living","2:255","",1],["الْقَيُّومُ","Al-Qayyum","The Self-Sustaining","2:255","",1],["الْوَاجِدُ","Al-Wajid","The One who lacks nothing","","",0],["الْمَاجِدُ","Al-Majid","The Noble","","",0],["الْوَاحِدُ","Al-Wahid","The One","13:16","",1],["الْأَحَدُ","Al-Ahad","The One and Only","112:1","",1],["الصَّمَدُ","As-Samad","The Eternal Refuge","112:2","",1],["الْقَادِرُ","Al-Qadir","The All-Able","6:65","",1],["الْمُقْتَدِرُ","Al-Muqtadir","The All-Powerful","54:42","",1],["الْمُقَدِّمُ","Al-Muqaddim","The One who brings forward","","s",0],["الْمُؤَخِّرُ","Al-Mu'akhkhir","The One who delays","","s",0],["الْأَوَّلُ","Al-Awwal","The First","57:3","",1],["الْآخِرُ","Al-Akhir","The Last","57:3","",1],["الظَّاهِرُ","Az-Zahir","The Manifest","57:3","",1],["الْبَاطِنُ","Al-Batin","The Hidden","57:3","",1],["الْوَالِي","Al-Wali","The Governor","13:11","",1],["الْمُتَعَالِي","Al-Muta'ali","The Most Exalted","13:9","",1],["الْبَرُّ","Al-Barr","The Source of Goodness","52:28","",1],["التَّوَّابُ","At-Tawwab","The Accepter of Repentance","2:37","",1],["الْمُنْتَقِمُ","Al-Muntaqim","The Avenger","3:4","v",0],["الْعَفُوُّ","Al-'Afuww","The Pardoner","4:43","",1],["الرَّءُوفُ","Ar-Ra'uf","The Most Kind","2:143","",1],["مَالِكُ الْمُلْكِ","Malik al-Mulk","Owner of All Sovereignty","3:26","",0],["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhul-Jalali wal-Ikram","Lord of Majesty and Honour","55:27","",0],["الْمُقْسِطُ","Al-Muqsit","The Equitable","","",0],["الْجَامِعُ","Al-Jami'","The Gatherer","3:9","",1],["الْغَنِيُّ","Al-Ghaniyy","The Self-Sufficient","31:26","",1],["الْمُغْنِي","Al-Mughni","The Enricher","9:28","v",0],["الْمَانِعُ","Al-Mani'","The Preventer of harm","","",0],["الضَّارُّ","Ad-Darr","The One who allows harm, as a test","","",0],["النَّافِعُ","An-Nafi'","The Giver of Benefit","","",0],["النُّورُ","An-Nur","The Light","24:35","",1],["الْهَادِي","Al-Hadi","The Guide","22:54","",1],["الْبَدِيعُ","Al-Badi'","The Incomparable Originator","2:117","",1],["الْبَاقِي","Al-Baqi","The Everlasting","55:27","v",1],["الْوَارِثُ","Al-Warith","The Inheritor","15:23","",1],["الرَّشِيدُ","Ar-Rashid","The Guide to the right path","","",0],["الصَّبُورُ","As-Sabur","The Most Patient","","",0]],"X":[["الْقَرِيبُ","Al-Qarib","The Near","11:61"],["الْأَكْرَمُ","Al-Akram","The Most Generous","96:3"],["الشَّاكِرُ","Ash-Shakir","The Grateful","2:158"],["الرَّبُّ","Ar-Rabb","The Lord","1:2"],["الْمُبِينُ","Al-Mubin","The Clear Truth","24:25"],["الْقَدِيرُ","Al-Qadir","The Omnipotent","2:20"],["الْكَفِيلُ","Al-Kafil","The Guarantor","16:91"],["الْحَافِظُ","Al-Hafiz","The Guardian","12:64"],["الْمَلِيكُ","Al-Malik","The Sovereign","54:55"],["النَّصِيرُ","An-Nasir","The Helper","8:40"],["الْخَلَّاقُ","Al-Khallaq","The Ever-Creating","36:81"],["الْمَوْلَى","Al-Mawla","The Protector","8:40"],["الْعَلَّامُ","Al-'Allam","The Knower of all unseen","5:109"],["الْإِلٰهُ","Al-Ilah","The God","2:163"],["الْمُحِيطُ","Al-Muhit","The Encompassing","4:126"],["الْمَنَّانُ","Al-Mannan","The Bestower","s:abudawud:1495"],["الْحَفِيُّ","Al-Hafiyy","The Ever-Gracious","19:47"],["الْمُسْتَعَانُ","Al-Musta'an","The One whose help is sought","12:18"],["الْقَاهِرُ","Al-Qahir","The Irresistible","6:18"],["الْغَافِرُ","Al-Ghafir","The Forgiver","40:3"],["الْأَعْلَى","Al-A'la","The Most High","87:1"],["الْفَاطِرُ","Al-Fatir","The Originator of creation","35:1"],["رَفِيعُ الدَّرَجَاتِ","Rafi' ad-Darajat","Exalted in rank","40:15"],["الْغَالِبُ","Al-Ghalib","The Prevailing","12:21"],["الْكَافِي","Al-Kafi","The Sufficient","39:36"]]},T=D.T,X=D.X,$=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K='asmaulhusna',DEF={n:{},pace:3,nd:{d:0,c:0},days:[],qz:{n:0,ok:0,best:0}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K))||{})}catch(e){S={...DEF}}if(typeof S.n!=='object'||!S.n)S.n={};if(!Array.isArray(S.days))S.days=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const IV=[0,1,3,7,16,35],st=i=>{const x=S.n[i];return!x?'n':x.lv>=3?'m':'l'},due=i=>S.n[i]&&S.n[i].due<=day();
+const SURA='https://quran.com/',ref=t=>{const r=t[3],v=t[4];if(r.startsWith('s:'))return`From the Sunnah: <a href="https://sunnah.com/${r.slice(2)}" target="_blank" rel="noopener">${r.slice(2).replace('abudawud:','Sunan Abi Dawud ')}</a>`;
+ if(v==='s')return'From the Sunnah: the Prophet ﷺ said "You are al-Muqaddim and You are al-Mu\'akhkhir" (<a href="https://sunnah.com/bukhari:1120" target="_blank" rel="noopener">Sahih al-Bukhari 1120</a>)';
+ if(!r)return'Not found word for word in the Quran. It is in the Tirmidhi list, and scholars explain it from the Quran and Sunnah.';
+ const[a,b]=r.split(':');return`${v==='v'?'Its meaning is in the Quran as a verb':'In the Quran'}: <a href="${SURA}${a}/${b}" target="_blank" rel="noopener">${r}</a>`};
+const dotH=i=>`<i class="dot ${st(i)==='m'?'m':st(i)==='l'?'l':''}" aria-label="${{n:'New',l:'Learning',m:'Memorised'}[st(i)]}"></i>`;
+
+// Home
+const home=()=>{const k=day()%99,t=T[k];$('dA').textContent=t[0];$('dT').textContent=t[1];$('dM').textContent=t[2];
+ const m=T.filter((_,i)=>st(i)==='m').length;$('rN').textContent=m;
+ let g='';for(let i=0;i<99;i++){const a=(i/99)*2*Math.PI-Math.PI/2,x=90+78*Math.cos(a),y=90+78*Math.sin(a),s=st(i);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${s==='m'?'#e2c06a':s==='l'?'#8a7a4f':'#33456f'}"/>`}$('ring').innerHTML=g;
+ const dn=T.filter((_,i)=>due(i)).length,nw=newLeft();$('hS').textContent=dn||nw?`Today: ${nw} new ${nw===1?'name':'names'}${dn?` and ${dn} to review`:''}.`:Object.keys(S.n).length?'All done for today, alhamdulillah.':'Bismillah. Start with the first names today.';
+ $('hGo').textContent=Object.keys(S.n).length?'Continue today\'s names':'Start today\'s names'};
+
+// Names
+let flt='a',open=-1;
+const namesV=()=>{const q=$('q').value.trim().toLowerCase();
+ $('nl').innerHTML=T.map((t,i)=>{if(flt==='s'&&!t[5])return'';if('nlm'.includes(flt)&&st(i)!==flt)return'';if(q&&!(t[1].toLowerCase().includes(q)||t[2].toLowerCase().includes(q)||t[0].includes(q)||String(i+1)===q))return'';
+  return`<div class="nm" id="n${i}"><button data-i="${i}" aria-expanded="${open===i}"><span class="no">${i+1}</span><span class="tx"><b>${t[1]}${dotH(i)}</b><span>${t[2]}</span></span><span class="ar" lang="ar">${t[0]}</span></button>
+  ${open===i?`<div class="nx"><p>${ref(t)}</p>${t[5]?'<p><span class="tag">In the nasheed</span></p>':''}<div class="row"><button class="p" data-a="m" data-i="${i}">${st(i)==='m'?'Memorised ✓':'Mark as memorised'}</button>${S.n[i]?`<button data-a="r" data-i="${i}">Start again</button>`:''}</div></div>`:''}</div>`}).join('')||'<p class="s">No names match.</p>'};
+$('nl').onclick=e=>{const a=e.target.closest('[data-a]'),b=e.target.closest('button[data-i]');if(a){const i=+a.dataset.i;if(a.dataset.a==='m')S.n[i]={lv:3,due:day()+IV[3]};else delete S.n[i];mark();save();go();return}if(b){const i=+b.dataset.i;open=open===i?-1:i;namesV()}};
+$('q').oninput=namesV;$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;for(const x of $('flt').children)x.setAttribute('aria-pressed',x===b);namesV()};
+const openName=i=>{flt='a';$('q').value='';for(const x of $('flt').children)x.setAttribute('aria-pressed',x.dataset.f==='a');open=i;location.hash='#names';setTimeout(()=>{namesV();const el=$('n'+i);if(el)el.scrollIntoView({block:'center'})},30)};
+
+// Memorise: today's session (new names in order, plus reviews that are due)
+const newLeft=()=>{const d=day();if(S.nd.d!==d)return Math.min(S.pace,99-Object.keys(S.n).length);return Math.max(0,Math.min(S.pace-S.nd.c,99-Object.keys(S.n).length))};
+const nextNew=()=>{for(let i=0;i<99;i++)if(!S.n[i])return i;return-1};
+const mark=()=>{const d=day();if(!S.days.includes(d)){S.days.push(d);S.days=S.days.slice(-400)}};
+let rev=false;
+const queue=()=>{const r=T.map((_,i)=>i).filter(due).sort((a,b)=>S.n[a].due-S.n[b].due);const n=newLeft()?[nextNew()].filter(i=>i>=0):[];return{n,r}};
+const todayV=()=>{const{n,r}=queue(),nl=newLeft();$('pace').value=S.pace;
+ $('tS').textContent=nl||r.length?`${nl} new ${nl===1?'name':'names'} and ${r.length} to review today.`:'All done for today, alhamdulillah. Try the quiz, or practise in order.';
+ if(n.length){const i=n[0],t=T[i];rev=false;$('tC').innerHTML=`<div class="fc"><span class="k">New · ${i+1} of 99</span><p class="ar" lang="ar">${t[0]}</p><b>${t[1]}</b><span class="mn">${t[2]}</span><p class="s">${ref(t).replace(/<a /g,'<a style="color:#e2c06a" ')}</p></div><button class="wide p" id="lk">Got it. Next</button>`;
+  $('lk').onclick=()=>{const d=day();if(S.nd.d!==d)S.nd={d,c:0};S.nd.c++;S.n[i]={lv:1,due:d+1};mark();save();go()};return}
+ if(r.length){const i=r[0],t=T[i];$('tC').innerHTML=`<div class="fc"><span class="k">Review · ${i+1} of 99</span><p class="ar" lang="ar">${t[0]}</p><b>${t[1]}</b>${rev?`<span class="mn">${t[2]}</span>`:'<p class="s">What does it mean? Say it, then check.</p>'}</div>
+  ${rev?`<div class="two"><button id="ag">Not yet</button><button class="p" id="kn">I knew it</button></div>`:'<button class="wide p" id="sh">Show the meaning</button>'}`;
+  if(!rev){$('sh').onclick=()=>{rev=true;todayV()}}else{$('ag').onclick=()=>{S.n[i]={lv:1,due:day()+1};rev=false;mark();save();go()};$('kn').onclick=()=>{const lv=Math.min(5,S.n[i].lv+1);S.n[i]={lv,due:day()+IV[lv]};rev=false;mark();save();go()}}return}
+ const left=99-Object.keys(S.n).length;$('tC').innerHTML=`<div class="card"><b>${left?`${99-left} of 99 names started`:'All 99 names started, masha\'Allah'}</b><div class="bar"><b style="width:${(99-left)/99*100}%"></b></div><p class="s">${left?'Come back tomorrow for the next names.':'Keep reviewing until every dot is gold.'}</p></div>`};
+$('pace').onchange=e=>{S.pace=+e.target.value;save();go()};
+
+// Quiz: 10 questions from the names you have started (or the first 20)
+let Q=null;
+const pool=()=>{const s=Object.keys(S.n).map(Number);return s.length>=4?s:[...Array(20).keys()]};
+const newQuiz=()=>{const p=pool(),qs=[];for(let k=0;k<10;k++){const i=p[Math.floor(Math.random()*p.length)],dir=Math.random()<.5;const o=new Set([i]);while(o.size<4)o.add(Math.floor(Math.random()*99));qs.push({i,dir,o:[...o].sort(()=>Math.random()-.5)})}Q={qs,k:0,ok:0,a:-1}};
+const quizV=()=>{if(!Q)newQuiz();if(Q.k>=10){$('qC').innerHTML=`<div class="fc"><span class="k">Quiz done</span><b style="font-size:40px">${Q.ok} / 10</b><p class="s">${Q.ok===10?'Perfect, masha\'Allah.':Q.ok>=7?'Well done.':'Keep going, it gets easier.'}</p></div><button class="wide p" id="qa">Another quiz</button>`;$('qa').onclick=()=>{Q=null;quizV()};return}
+ const q=Q.qs[Q.k],t=T[q.i];
+ $('qC').innerHTML=`<p class="s">Question ${Q.k+1} of 10 · ${Q.ok} right</p><div class="fc" style="min-height:190px">${q.dir?`<p class="ar" lang="ar">${t[0]}</p><b>${t[1]}</b><span class="s">What does it mean?</span>`:`<span class="mn">${t[2]}</span><span class="s">Which name is this?</span>`}</div>
+ <div class="op">${q.o.map(j=>`<button data-j="${j}" class="${Q.a<0?'':j===q.i?'ok':j===Q.a?'no':''}" ${Q.a<0?'':'disabled'}>${q.dir?esc(T[j][2]):`<span class="ar" lang="ar" style="font-size:22px">${T[j][0]}</span> · ${T[j][1]}`}</button>`).join('')}</div>${Q.a<0?'':'<button class="wide p" id="qn">Next</button>'}`;
+ if(Q.a>=0)$('qn').onclick=()=>{Q.k++;Q.a=-1;quizV()}};
+$('qC').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||Q.a>=0)return;const j=+b.dataset.j,q=Q.qs[Q.k];Q.a=j;S.qz.n++;if(j===q.i){Q.ok++;S.qz.ok++}if(Q.k===9)S.qz.best=Math.max(S.qz.best,Q.ok+0);save();quizV()};
+
+// In order, eleven at a time
+let G=0,R=0;
+const orderV=()=>{$('grp').innerHTML=[...Array(9)].map((_,g)=>`<button data-g="${g}" aria-pressed="${g===G}">${g*11+1}–${g*11+11}</button>`).join('');
+ $('ol').innerHTML=T.slice(G*11,G*11+11).map((t,k)=>`<li class="${k<R?'':'h'}" data-k="${k}"><span class="s">${G*11+k+1}</span><span class="tx"><b>${t[1]}</b><br><span class="s">${t[2]}</span></span><span class="ar" lang="ar">${t[0]}</span></li>`).join('');$('oN').disabled=R>=11};
+$('grp').onclick=e=>{const b=e.target.closest('[data-g]');if(b){G=+b.dataset.g;R=0;orderV()}};$('oN').onclick=()=>{R=Math.min(11,R+1);orderV()};$('oH').onclick=()=>{R=0;orderV()};
+$('ol').onclick=e=>{const l=e.target.closest('li');if(l){R=Math.max(R,+l.dataset.k+1);orderV()}};
+let M='t';$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;M=b.dataset.m;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);$('mT').hidden=M!=='t';$('mQ').hidden=M!=='q';$('mO').hidden=M!=='o';if(M==='q')quizV();if(M==='o')orderV()};
+
+// Progress
+const streak=()=>{let d=day(),n=0;if(!S.days.includes(d))d--;while(S.days.includes(d)){n++;d--}return n};
+const progV=()=>{$('p1').textContent=T.filter((_,i)=>st(i)==='m').length;$('p2').textContent=T.filter((_,i)=>st(i)==='l').length;$('p3').textContent=T.filter((_,i)=>due(i)).length;$('p4').textContent=streak();
+ $('grid').innerHTML=T.map((t,i)=>`<button class="${st(i)==='m'?'m':st(i)==='l'?'l':''}" data-i="${i}" aria-label="${i+1}, ${t[1]}">${i+1}</button>`).join('');
+ $('pq').textContent=S.qz.n?`${S.qz.ok} of ${S.qz.n} answers right (${Math.round(S.qz.ok/S.qz.n*100)}%). Best quiz: ${S.qz.best} out of 10.`:'No quizzes yet. Try one on the Memorise tab.'};
+$('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openName(+b.dataset.i)};
+$('clr').onclick=()=>{if(confirm('Clear all your progress on this phone? This cannot be undone.')){S={...DEF,n:{},nd:{d:0,c:0},days:[],qz:{n:0,ok:0,best:0}};save();go()}};
+
+// Nasheed
+$('sg').innerHTML=T.map((t,i)=>t[5]?`<button data-i="${i}">${t[1]}<span class="ar" lang="ar">${t[0]}</span></button>`:'').join('');
+$('sg').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openName(+b.dataset.i)};
+$('xn').innerHTML=X.map(x=>`<div class="xn"><b>${x[1]}</b><span class="ar" lang="ar">${x[0]}</span><span>${x[2]} · ${ref([x[0],x[1],x[2],x[3],''])}</span></div>`).join('');
+
+const VW=['home','names','learn','progress','nasheed'];
+const go=()=>{home();namesV();todayV();progV();if(M==='q')quizV();if(M==='o')orderV()};
+const view=()=>{const v=VW.includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const x of VW)$(x).hidden=x!==v;
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);go();if(!(v==='names'&&open>=0))scrollTo(0,0)};
+addEventListener('hashchange',view);view();addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share Al-Asma-ul-Husna</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Learn and memorise the 99 Names of Allah, a few each day.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
+<script>{const U="https://sultans-shield.github.io/asmaulhusna/",T="Learn and memorise the 99 Names of Allah, a few each day. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
+const ap=[["WhatsApp","https://wa.me/?text="+e(T+" "+U)],["Telegram","https://t.me/share/url?url="+e(U)+"&text="+e(T)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(U)],["X","https://x.com/intent/post?text="+e(T)+"&url="+e(U)],["Email","mailto:?subject="+e("Al-Asma-ul-Husna")+"&body="+e(T+" "+U)]];
+document.getElementById("shg").innerHTML=ap.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button id="shc">Copy link</button>';
+document.getElementById("shc").onclick=async function(){try{await navigator.clipboard.writeText(U);this.textContent="Copied"}catch(x){prompt("Copy this link",U)}};
+document.getElementById("shx").onclick=()=>{m.hidden=true};m.onclick=x=>{if(x.target===m)m.hidden=true};
+const share=async()=>{if(navigator.share){try{await navigator.share({title:"Al-Asma-ul-Husna",text:T,url:U});return}catch(x){if(x.name==="AbortError")return}}document.getElementById("shc").textContent="Copy link";m.hidden=false};
+for(const s of document.querySelectorAll("body>section")){const v=s.querySelector(".v")||s,d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");d.className="tb";a.className="allapps";a.href="../";a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All apps';b.className="shr";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>Share';b.onclick=share;d.append(a,b);v.prepend(d)}}</script></body></html>

@@ -1,0 +1,14 @@
+{
+ "name": "Al-Asma-ul-Husna",
+ "short_name": "Asma-ul-Husna",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f1d3a",
+ "theme_color": "#0f1d3a",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
