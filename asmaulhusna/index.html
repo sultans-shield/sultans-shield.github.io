@@ -158,16 +158,20 @@ const todayV=()=>{const{n,r}=queue(),nl=newLeft();$('pace').value=S.pace;
  const left=99-Object.keys(S.n).length;$('tC').innerHTML=`<div class="card"><b>${left?`${99-left} of 99 names started`:'All 99 names started, masha\'Allah'}</b><div class="bar"><b style="width:${(99-left)/99*100}%"></b></div><p class="s">${left?'Come back tomorrow for the next names.':'Keep reviewing until every dot is gold.'}</p></div>`};
 $('pace').onchange=e=>{S.pace=+e.target.value;save();go()};
 
-// Quiz: 10 questions from the names you have started (or the first 20)
+// Quiz: 10 different names, never the same name twice in one quiz.
+// The names asked longest ago come first, so the next quiz moves on to others. With fewer than 20 started, it tops up with the next names in order, so two quizzes in a row never ask the same ten.
 let Q=null;
-const pool=()=>{const s=Object.keys(S.n).map(Number);return s.length>=4?s:[...Array(20).keys()]};
-const newQuiz=()=>{const p=pool(),qs=[];for(let k=0;k<10;k++){const i=p[Math.floor(Math.random()*p.length)],dir=Math.random()<.5;const o=new Set([i]);while(o.size<4)o.add(Math.floor(Math.random()*99));qs.push({i,dir,o:[...o].sort(()=>Math.random()-.5)})}Q={qs,k:0,ok:0,a:-1}};
-const quizV=()=>{if(!Q)newQuiz();if(Q.k>=10){$('qC').innerHTML=`<div class="fc"><span class="k">Quiz done</span><b style="font-size:40px">${Q.ok} / 10</b><p class="s">${Q.ok===10?'Perfect, masha\'Allah.':Q.ok>=7?'Well done.':'Keep going, it gets easier.'}</p></div><button class="wide p" id="qa">Another quiz</button>`;$('qa').onclick=()=>{Q=null;quizV()};return}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>{const st=Object.keys(S.n).map(Number);if(st.length>=20)return st;const r=[...st];for(let i=0;i<99&&r.length<20;i++)if(!r.includes(i))r.push(i);return r};
+const newQuiz=()=>{S.qa=S.qa||{};const p=shuf(pool()).sort((a,b)=>(S.qa[a]||0)-(S.qa[b]||0)),pick=shuf(p.slice(0,10)),n=(S.qz.r||0)+1;if(pick[0]===S.qz.l)pick.push(pick.shift());S.qz.l=pick[pick.length-1];S.qz.r=n;
+ const qs=pick.map((i,k)=>{S.qa[i]=n;const o=[i];for(const j of shuf([...Array(99).keys()]))if(o.length<4&&!o.includes(j)&&T[j][2]!==T[i][2]&&T[j][1]!==T[i][1])o.push(j);return{i,dir:k%2===0,o:shuf(o)}});
+ save();Q={qs,k:0,ok:0,a:-1}};
+const quizV=()=>{if(!Q)newQuiz();if(Q.k>=Q.qs.length){$('qC').innerHTML=`<div class="fc"><span class="k">Quiz done</span><b style="font-size:40px">${Q.ok} / 10</b><p class="s">${Q.ok===10?'Perfect, masha\'Allah.':Q.ok>=7?'Well done.':'Keep going, it gets easier.'}</p></div><button class="wide p" id="qa">Another quiz</button>`;$('qa').onclick=()=>{Q=null;quizV()};return}
  const q=Q.qs[Q.k],t=T[q.i];
- $('qC').innerHTML=`<p class="s">Question ${Q.k+1} of 10 · ${Q.ok} right</p><div class="fc" style="min-height:190px">${q.dir?`<p class="ar" lang="ar">${t[0]}</p><b>${t[1]}</b><span class="s">What does it mean?</span>`:`<span class="mn">${t[2]}</span><span class="s">Which name is this?</span>`}</div>
+ $('qC').innerHTML=`<p class="s">Question ${Q.k+1} of ${Q.qs.length} · ${Q.ok} right</p><div class="fc" style="min-height:190px">${q.dir?`<p class="ar" lang="ar">${t[0]}</p><b>${t[1]}</b><span class="s">What does it mean?</span>`:`<span class="mn">${t[2]}</span><span class="s">Which name is this?</span>`}</div>
  <div class="op">${q.o.map(j=>`<button data-j="${j}" class="${Q.a<0?'':j===q.i?'ok':j===Q.a?'no':''}" ${Q.a<0?'':'disabled'}>${q.dir?esc(T[j][2]):`<span class="ar" lang="ar" style="font-size:22px">${T[j][0]}</span> · ${T[j][1]}`}</button>`).join('')}</div>${Q.a<0?'':'<button class="wide p" id="qn">Next</button>'}`;
  if(Q.a>=0)$('qn').onclick=()=>{Q.k++;Q.a=-1;quizV()}};
-$('qC').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||Q.a>=0)return;const j=+b.dataset.j,q=Q.qs[Q.k];Q.a=j;S.qz.n++;if(j===q.i){Q.ok++;S.qz.ok++}if(Q.k===9)S.qz.best=Math.max(S.qz.best,Q.ok+0);save();quizV()};
+$('qC').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||Q.a>=0)return;const j=+b.dataset.j,q=Q.qs[Q.k];Q.a=j;S.qz.n++;if(j===q.i){Q.ok++;S.qz.ok++}if(Q.k===Q.qs.length-1)S.qz.best=Math.max(S.qz.best,Q.ok+0);save();quizV()};
 
 // In order, eleven at a time
 let G=0,R=0;
