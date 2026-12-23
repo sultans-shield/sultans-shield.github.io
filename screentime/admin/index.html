@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex,nofollow">
+<title>Usage dashboard · Sultan's Shield</title><meta name="description" content="Private.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#0c1413);--card:light-dark(#fff,#13201e);--ink:light-dark(#14211f,#eaf1ee);--soft:light-dark(#51615d,#a7b8b3);--line:light-dark(#d5ddda,#2c3b38);--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a;--ok:light-dark(#2f7a4f,#6fd39a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 20px 48px}h1,h2{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}h1{font-size:38px;margin-top:12px}h2{font-size:22px;margin:28px 0 6px}p{margin:10px 0 0}a{color:var(--rose)}
+.top{display:flex;align-items:center;min-height:44px}.top a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;color:inherit;opacity:.8;text-decoration:none}.top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lead{font-size:19px}.s{color:var(--soft);font-size:15px}.card{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:18px;margin-top:16px}
+.q{border-left:4px solid var(--rosebg);padding:4px 0 4px 14px;margin-top:16px}.q .ar{font-family:Amiri,serif;font-size:24px;direction:rtl;line-height:1.8;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips span{padding:6px 12px;border-radius:16px;border:1px solid var(--line);font-size:15px}
+.btn{display:grid;place-items:center;min-height:54px;border-radius:14px;background:var(--rosebg);color:#fff;font-weight:700;text-decoration:none;margin-top:16px;border:0;font:inherit;font-weight:700;width:100%;cursor:pointer}.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:12px}.split b{flex:1;background:#1f7a4d}.split b+b{background:#c92f5a}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.leg div{font-size:15px}.leg strong{display:block;font-size:28px;font-family:"Reem Kufi",sans-serif}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#1f7a4d;margin-right:6px}.leg div+div i{background:#c92f5a}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.sts div{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:14px}.sts strong{display:block;font-size:28px;font-family:"Reem Kufi",sans-serif;color:var(--rose)}.sts span{font-size:14px;color:var(--soft)}
+.bars{list-style:none;padding:0;margin:12px 0 0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}.bars li i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bars li i b{display:block;height:100%;background:var(--rosebg)}.bars span{color:var(--soft);font-size:15px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:130px;margin-top:14px}.wk div{display:grid;gap:4px;justify-items:center;align-content:end;height:100%;font-size:12px;color:var(--soft)}.wk b{width:100%;border-radius:6px 6px 2px 2px;background:var(--rosebg);min-height:2px}
+input{font:inherit;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%;margin-top:10px}
+:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+</style></head><body><main><nav class="top"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All apps</a></nav>
+
+<h1>Usage dashboard</h1><p class="s">Private. Anonymous counts from every app.</p>
+<div id="lg"><input id="k" type="password" placeholder="Admin key" aria-label="Admin key" autocomplete="current-password"><button class="btn" id="go">Show the numbers</button><p class="s" id="er"></p></div>
+<div id="dv" hidden><div class="chips" id="rg" role="group" aria-label="Period"></div>
+<div class="sts"><div><strong id="b1"></strong><span>phones that used the apps</span></div><div><strong id="b2"></strong><span>average daily screen time per phone, on days used</span></div><div><strong id="b3"></strong><span>phones today</span></div><div><strong id="b4"></strong><span>total time</span></div></div>
+<h2>Phones per day</h2><div class="wk" id="wk" style="grid-template-columns:repeat(var(--n),1fr);gap:2px"></div>
+<h2>By app</h2><ul class="bars" id="ba"></ul><button class="btn o" id="out">Forget the key on this phone</button></div>
+<script>{const NM={home:"Main page",khatm24:"Khatm24",khatm30days:"Khatm30days",hifz365:"Hifz365",quranwords:"QuranWords",wudhureconnect:"Wudhu Reconnect",salahreconnect:"Salah Reconnect",sahabahreconnect:"Sahabah Reconnect",asmaulhusna:"Al-Asma-ul-Husna",salahtracker:"SalahTracker","flight-salah":"Flight Salah",about:"About me",support:"Support this site",screentime:"Screen time"};
+const fm=s=>{s=Math.round(s/60);return s<60?s+" min":Math.floor(s/60)+" h "+(s%60)+" min"};const $=i=>document.getElementById(i),U="https://vnskkjjjfoyqpombwkub.supabase.co/rest/v1/rpc/ss_stats",P="sb_publishable_lkmLGgeHLhxHidp2r7gOLw_AP5bWIhv";let N=30;
+const get=async k=>{const r=await fetch(U,{method:"POST",headers:{apikey:P,Authorization:"Bearer "+P,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:N})});if(!r.ok)throw 0;return r.json()};
+const show=async()=>{let k="";try{k=localStorage.getItem("ss_admin")||""}catch(e){}if(!k)return;let j;try{j=await get(k)}catch(e){$("er").textContent="That key did not work.";try{localStorage.removeItem("ss_admin")}catch(e){}return}
+ $("lg").hidden=true;$("dv").hidden=false;$("rg").innerHTML=[7,30,90].map(n=>`<span role="button" tabindex="0" data-n="${n}" style="cursor:pointer;${n===N?"font-weight:700;border-color:currentColor":""}">${n} days</span>`).join("");
+ const t=j.total,today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),td=j.days.find(d=>d.day===today);
+ $("b1").textContent=t.devices;$("b2").textContent=fm(t.devdays?t.sec/t.devdays:0);$("b3").textContent=td?td.devices:0;$("b4").textContent=fm(t.sec);
+ const mx=Math.max(1,...j.days.map(d=>d.devices));$("wk").style.setProperty("--n",Math.max(j.days.length,1));$("wk").innerHTML=j.days.map(d=>`<div><b style="height:${d.devices/mx*100}%" title="${d.day}: ${d.devices} phones, ${fm(d.sec/d.devices)} each"></b></div>`).join("");
+ const am=Math.max(1,...j.apps.map(a=>a.sec));$("ba").innerHTML=j.apps.map(a=>`<li>${NM[a.app]||a.app}<span>${a.devices} phones · ${fm(a.sec/a.devdays)} a day each</span><i><b style="width:${a.sec/am*100}%"></b></i></li>`).join("")};
+$("go").onclick=()=>{try{localStorage.setItem("ss_admin",$("k").value.trim())}catch(e){}$("er").textContent="";show()};$("k").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("rg").onclick=e=>{const b=e.target.closest("[data-n]");if(b){N=+b.dataset.n;show()}};$("out").onclick=()=>{try{localStorage.removeItem("ss_admin")}catch(e){}location.reload()};show()}</script>
+</main></body></html>
