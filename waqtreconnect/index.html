@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Waqt"><meta name="mobile-web-app-capable" content="yes">
+<title>Waqt Reconnect</title>
+<meta name="description" content="Plan your day around salah, and reflect each evening: did you give Allah, yourself, your family and people their due?">
+<link rel="canonical" href="https://sultans-shield.github.io/waqtreconnect/"><meta property="og:url" content="https://sultans-shield.github.io/waqtreconnect/"><meta property="og:title" content="Waqt Reconnect"><meta property="og:description" content="Plan your day and give everyone their due.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf5f1,#1d120d);--card:light-dark(#fff,#2b1c15);--ink:light-dark(#35190e,#f7ece6);--soft:light-dark(#71523f,#d0b3a4);--line:light-dark(#ead9cf,#4d3529);--deep:#7a3418;--gold:light-dark(#9a4a22,#f0a47c);--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a;--ok:light-dark(#2f7a4f,#6fd39a);--r0:#2f7a4f;--r1:#a86a10;--r2:#c92f5a;--r3:#2f6fb0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Reem Kufi","Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}h1{font-size:44px}h2{font-size:34px}h3{font-size:22px;margin:30px 0 8px}
+.v{max-width:620px;margin:auto;padding:36px 20px 40px}.s{color:var(--soft);font-size:15px}a{color:var(--rose)}p{margin:8px 0 0}
+button,select,input{font:inherit;color:inherit}button,select,input:not([type=checkbox]){min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}.p{background:var(--rosebg);border-color:var(--rosebg);color:#fff;font-weight:700}:focus-visible{outline:3px solid var(--rosebg);outline-offset:2px}
+label{display:grid;gap:4px;font-size:15px;color:var(--soft)}label select,label input{width:100%;color:var(--ink)}
+.wide{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;margin-top:16px}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px;margin-top:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt{margin-top:12px}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro",serif;font-size:25px;line-height:1.9;margin:0;direction:rtl;text-align:right}
+.src{font-size:14px;color:var(--soft);margin-top:8px}.src a{color:inherit}
+.note{margin-top:14px;padding:14px 16px;border-radius:14px;background:light-dark(#f3ead4,#3a3019);font-size:15px}.note b{display:block}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.bar b{display:block;height:100%;background:var(--rosebg)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+nav a{font-size:13px}h1{font-size:38px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Home */
+#home{background:var(--deep);color:#fdf1ea;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);text-align:center;display:flex;flex-direction:column}
+#home .v{width:100%;flex:1;align-content:start;padding-top:28px;display:grid;justify-items:center}#home .s{color:#f1cdb9}
+.ttl{font-size:48px;line-height:1.4;color:#ffd2b5;margin:6px 0 0;text-align:center}
+.box{width:100%;max-width:440px;margin-top:18px;padding:18px;border-radius:18px;border:1px solid #a5614290;background:rgba(255,255,255,.07);text-align:left}.box .k{font-size:14px;font-weight:700;color:#ffd2b5}.box h3{margin:2px 0 0;font-size:24px;color:#fff}.box .s{margin-top:4px}
+.box .btn{display:grid;place-items:center;width:100%;min-height:52px;border-radius:14px;background:#fff;border:0;color:#b8264f;font-weight:700;margin-top:14px;text-decoration:none}.box .btn.o{background:none;border:1px solid #d79a7d;color:#fff}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.four div{text-align:center;font-size:13px;color:#f1cdb9}.four b{display:block;font-size:17px;color:#fff}.four i{display:block;height:6px;border-radius:3px;margin-bottom:6px}
+.hq{max-width:440px;margin-top:26px}.hq .ar{text-align:center;font-size:26px;color:#fff}.hq p+p{color:#f8dfd2}.hq a{color:#fff}
+#home details.srcs{margin:26px auto 0;max-width:calc(36ch + 40px);width:100%;padding:0 20px;text-align:left;font-size:15px;line-height:1.45}#home details.srcs summary{cursor:pointer;min-height:44px;padding:10px 0;text-align:center;opacity:.85}details.srcs dl{margin:6px 0 0}details.srcs dt{font-weight:700}details.srcs dd{margin:0 0 10px;opacity:.9}details.srcs a{color:inherit}
+#home footer{margin-top:28px;border-top:2px solid #fff;background:rgba(0,0,0,.22);padding:20px;font-size:17px}#home footer div{max-width:580px;margin:auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left}#home footer svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#home footer p{margin:0;font-size:15px;line-height:1.3;color:#f1cdb9}#home footer b{display:block;font-size:21px;color:#fff;font-family:inherit}#home footer .mo{display:inline-block;padding:6px 0;color:#fff;text-decoration:underline}#home footer a:not(.mo){display:grid;place-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#fff;color:#b8264f;font-weight:700;font-size:17px;text-decoration:none}
+
+a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:15px;font-weight:700;color:inherit;opacity:.8;text-decoration:none}a.allapps svg,.shr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 4px;width:100%;justify-self:stretch}#home .tb{color:#fff}
+.shr{display:inline-flex;align-items:center;gap:6px;min-height:44px;width:auto;padding:0 12px;border-radius:22px;border:1px solid currentColor;background:none;color:inherit;font-size:15px;font-weight:700;opacity:.85}
+#shm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end}#shm>div{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:auto}#shm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}#shm .g a,#shm .g button{display:grid;place-items:center;min-height:56px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:none}
+/* Plan */
+.day{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:12px}.day button{padding:0;font-size:22px}.day div{text-align:center}.day b{display:block;font-size:19px}
+.sum{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin-top:14px}.sum i{display:block;height:100%}.c0{background:var(--r0)}.c1{background:var(--r1)}.c2{background:var(--r2)}.c3{background:var(--r3)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14px;color:var(--soft)}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.tl{list-style:none;padding:0;margin:16px 0 0}.tl li{margin-top:8px}.it{display:grid;grid-template-columns:54px minmax(0,1fr) 52px;gap:10px;align-items:stretch}.it .tm{font-size:15px;font-weight:700;padding-top:12px;text-align:right}.it .tm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.it .bd{text-align:left;border-radius:14px;padding:10px 14px;border-left-width:6px;min-height:60px}.it .bd b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.it .bd span{font-size:14px;color:var(--soft)}.it .bd em{display:block;font-style:normal;font-size:14px;color:var(--rose)}
+.b0{border-left-color:var(--r0)!important}.b1{border-left-color:var(--r1)!important}.b2{border-left-color:var(--r2)!important}.b3{border-left-color:var(--r3)!important}
+.it .ck{padding:0;border:0;background:none;display:grid;place-items:center}.ck i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:2px solid var(--soft);font-style:normal;font-size:20px;font-weight:700;color:#fff}.ck[aria-pressed=true] i{background:#2f7a4f;border-color:#2f7a4f}.ck.e i{border-style:dashed;color:var(--soft)}
+.dn .bd b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
+.gap{display:block;width:calc(100% - 126px);margin-left:64px;min-height:44px;border:1px dashed var(--line);background:none;color:var(--soft);font-size:14px;text-align:left}
+.now{display:flex;align-items:center;gap:8px;color:var(--rose);font-size:14px;font-weight:700}.now::after{content:"";flex:1;height:2px;background:var(--rosebg)}
+.fab{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));margin-top:18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* Sheet */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:620px;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.45)}dialog form{padding:20px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}dialog h3{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd button{width:48px;padding:0;font-size:22px;border:0;background:none}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rt button{text-align:left;font-size:15px;line-height:1.25;border-left-width:6px;min-height:56px}.rt button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:44px;border-radius:22px;font-size:15px;padding:6px 14px}.ch button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.lb{font-size:15px;color:var(--soft);margin:0 0 6px}.lk{border:0;background:none;color:var(--rose);text-decoration:underline;padding:0;min-height:44px}
+/* Reflect */
+.q{padding:18px 0;border-bottom:1px solid var(--line)}.q .ar{font-size:28px;line-height:1.5}.q .ar::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-left:10px}.q>b{display:block;font-size:19px;line-height:1.35;margin-top:4px}.q .s{margin-top:4px}
+.an{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.an button{padding:6px}.an [aria-pressed=true]{color:#fff;font-weight:700}.an [data-v="2"][aria-pressed=true]{background:#2f7a4f;border-color:#2f7a4f}.an [data-v="1"][aria-pressed=true]{background:#a86a10;border-color:#a86a10}.an [data-v="0"][aria-pressed=true]{background:#71523f;border-color:#71523f}
+.tick{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;margin-top:10px;min-height:60px}.tick i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:2px solid var(--soft);font-style:normal;font-weight:700;color:transparent}.tick[aria-pressed=true] i{color:#fff;background:#2f7a4f;border-color:#2f7a4f}.tick span{font-size:15px;color:var(--soft)}.tick b{display:block;font-size:17px;color:var(--ink)}
+textarea{font:inherit;color:var(--ink);width:100%;min-height:92px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;resize:vertical}
+/* Progress and Why */
+.bar .c0{background:var(--r0)}.bar .c1{background:var(--r1)}.bar .c2{background:var(--r2)}.bar .c3{background:var(--r3)}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.sts div{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px}.sts b{display:block;font-size:26px;color:var(--gold);font-family:"Reem Kufi",sans-serif}.sts span{font-size:14px;color:var(--soft)}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:150px;margin-top:14px}.wk div{display:grid;grid-template-rows:1fr auto;gap:4px;font-size:13px;color:var(--soft);text-align:center}.wk p{margin:0;display:flex;align-items:end;border-radius:6px;background:light-dark(#f3e5dc,#3a271e);overflow:hidden}.wk p b{display:block;width:100%;background:var(--deep)}@media(prefers-color-scheme:dark){.wk p b{background:#f0a47c}}
+.rw{padding:12px 0;border-bottom:1px solid var(--line)}.rw div{display:flex;justify-content:space-between;gap:10px}.rw span{color:var(--soft);font-size:15px;text-align:right}.rw .bar{margin:8px 0 0}
+.why{padding:18px 0;border-bottom:1px solid var(--line)}.why h3{margin:0}.why .pg{font-size:14px;color:var(--gold);font-weight:700}
+</style></head><body>
+
+<section id="home"><div class="v"><p class="ar ttl" lang="ar">وَقْت</p><h1>Waqt Reconnect</h1><p>Plan your day. Give everyone their due.</p>
+<div class="box" id="hN"></div>
+<div class="box" id="hM"></div>
+<div class="hq"><p class="ar" lang="ar">فَأَعْطِ كُلَّ ذِي حَقٍّ حَقَّهُ</p><p>"So give everyone who has a right their right." Salman said this to Abu ad-Darda', and the Prophet ﷺ said: "Salman has spoken the truth." <a href="https://sunnah.com/bukhari:1968" target="_blank" rel="noopener">Bukhari 1968</a></p>
+<p>Looking after yourself and your family is itself a way of fulfilling the right of Allah, when it is done His way and for His sake.</p></div>
+<details class="srcs"><summary>Sources</summary><dl>
+<dt>The importance of a timetable</dt><dd>Mufti Muhammad Taqi Usmani, "Nizam al-Awqat ki Ahmiyyat", <a href="https://muftitaqiusmani.com/wp-content/uploads/urdu-books/Islah-e-Muashra/islahi_khutbaat_vol-16.pdf#page=60" target="_blank" rel="noopener">Islahi Khutbat vol. 16</a>, pages 59 to 77 (Urdu). The Why tab is our own English summary.</dd>
+<dt>The rights of Allah, yourself and your family</dt><dd><a href="https://sunnah.com/bukhari:1968" target="_blank" rel="noopener">Sahih al-Bukhari 1968</a></dd>
+<dt>Those entrusted to you</dt><dd><a href="https://sunnah.com/bukhari:893" target="_blank" rel="noopener">Sahih al-Bukhari 893</a>: each of you is a guardian, and responsible for those in your care.</dd>
+<dt>Intention turns family life into reward</dt><dd><a href="https://sunnah.com/bukhari:55" target="_blank" rel="noopener">Sahih al-Bukhari 55</a></dd>
+<dt>Health and free time</dt><dd><a href="https://sunnah.com/bukhari:6412" target="_blank" rel="noopener">Sahih al-Bukhari 6412</a></dd>
+<dt>Morning dua</dt><dd><a href="https://sunnah.com/muslim:2723b" target="_blank" rel="noopener">Sahih Muslim 2723</a></dd></dl></details>
+</div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
+
+<section id="plan" hidden><div class="v"><h2>Plan</h2>
+<div class="day"><button data-dd="-1" aria-label="Day before">‹</button><div><b class="dn1"></b><span class="s dn2"></span></div><button data-dd="1" aria-label="Day after">›</button></div>
+<div id="pS"></div><div id="pE"></div><ul class="tl" id="tl"></ul>
+<button class="wide p fab" id="add">+ Add to this day</button>
+<p style="text-align:center"><button class="lk" id="sb">My salah times</button></p></div></section>
+
+<section id="reflect" hidden><div class="v"><h2>Reflect</h2><p class="s">Before you sleep, look back over the day.</p>
+<div class="day"><button data-dd="-1" aria-label="Day before">‹</button><div><b class="dn1"></b><span class="s dn2"></span></div><button data-dd="1" aria-label="Day after">›</button></div>
+<div id="rf"></div></div></section>
+
+<section id="progress" hidden><div class="v"><h2>Progress</h2>
+<div class="seg mt" id="rg"><button data-n="7">7 days</button><button data-n="30">30 days</button></div>
+<div class="sts"><div><b id="g1"></b><span>of planned tasks done</span></div><div><b id="g2"></b><span id="g2s"></span></div><div><b id="g3"></b><span>evenings reflected</span></div><div><b id="g4"></b><span>reflection streak</span></div></div>
+<h3>Tasks done each day</h3><div class="wk" id="wk"></div>
+<h3>Where your time went</h3><p class="s">Time on tasks you ticked, by whose right it served.</p><div id="gb"></div>
+<h3>How you judged yourself</h3><p class="s">From your evening answers. Yes counts in full, partly counts as half.</p><div id="gr"></div>
+<div class="note"><b>Hours are only part of it</b>A short salah or ten minutes of real attention can weigh more than hours. Use this to spot what you keep missing, not to score yourself.</div>
+<p class="s">Your plan and answers stay on this phone. Only anonymous screen time is counted (<a href="/screentime/">details</a>).</p></div></section>
+
+<section id="why" hidden><div class="v"><h2>Why a timetable?</h2>
+<p class="s">From a talk by Mufti Muhammad Taqi Usmani, <a href="https://muftitaqiusmani.com/wp-content/uploads/urdu-books/Islah-e-Muashra/islahi_khutbaat_vol-16.pdf#page=60" target="_blank" rel="noopener">Islahi Khutbat vol. 16</a>. Summarised in our own words, with the book's page numbers.</p>
+<div id="wy"></div></div></section>
+
+<nav aria-label="Main"><div>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a href="#plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h5M8 17h8"/></svg>Plan</a>
+<a href="#reflect"><svg viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Reflect</a>
+<a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+<a href="#why"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Why</a>
+</div></nav>
+
+<dialog id="ds" aria-labelledby="dh"><form method="dialog" id="df"><div class="hd"><h3 id="dh"></h3><button type="button" data-x aria-label="Close">×</button></div>
+<div id="dI"><p class="lb">Quick ideas</p><div class="ch" id="dq"></div></div>
+<label>Task<input id="fn" maxlength="80" autocomplete="off" placeholder="What will you do?"></label>
+<div class="g2"><label>Starts<input id="fs" type="time" required></label><label>How long<select id="fu"></select></label></div>
+<div><p class="lb" id="rl">Whose right does it serve?</p><div class="rt" id="fr" role="group" aria-labelledby="rl"></div></div>
+<label id="fwl">Repeat<select id="fw"><option value="">Just this day</option><option value="d">Every day</option><option value="k">Monday to Friday</option><option value="w">Every week on this day</option></select></label>
+<div id="fd"></div><p class="s" id="fe" role="alert" style="color:var(--rose);margin:0"></p>
+<button class="wide p" style="margin:0" id="fo"></button><div id="fx" class="g2"></div><div id="fq" style="display:grid;gap:12px" hidden></div></form></dialog>
+
+<dialog id="dz" aria-labelledby="zh"><form method="dialog" id="zf"><div class="hd"><h3 id="zh">My salah times</h3><button type="button" data-x aria-label="Close">×</button></div>
+<p class="s" style="margin:0">Enter when you plan to pray, such as your masjid's jama'ah times. They are placed in every day first, so the rest of the day fits around them. Update them as the times change.</p>
+<div class="g2" id="zi"></div><button class="wide p" style="margin:0">Save salah times</button></form></dialog>
+
+<script>{
+const RT=[["The right of Allah","Allah","حَقُّ الرَّبِّ","Have I fulfilled the rights of Allah today?","Salah, Quran, dhikr, and staying away from what He forbade."],["The right of yourself","Yourself","حَقُّ النَّفْسِ","Have I given my body, mind and soul their due rights?","Sleep, food, movement, learning and rest."],["The right of your family","Family","حَقُّ الْأَهْلِ","Have I given my family the time, attention and affection they deserve?","Your spouse, children, parents and home."],["The rights of people","People","حُقُوقُ الْعِبَادِ","Have I fulfilled my responsibilities towards all those entrusted to me?","Work, neighbours, promises and anyone who relies on you."]];
+const SN=["Fajr","Zuhr","Asr","Maghrib","Isha"];
+const QK=[["Quran",20,0],["Morning adhkar",10,0],["Evening adhkar",10,0],["Dua",10,0],["Sleep",420,1],["Meal",30,1],["Exercise",30,1],["Study",45,1],["Family time",60,2],["Help with homework",30,2],["Call parents",15,2],["Housework",30,2],["Work",240,3],["Commute",45,3],["Visit someone",45,3],["Errands",45,3]];
+const WY=[
+["Time is a blessing people lose","61","The talk opens with a hadith: there are two blessings many people are cheated out of, health and free time.","bukhari:6412","Bukhari 6412"],
+["Write the whole day down","62","The best way to protect your time is a timetable, from waking up to going to sleep, and then to try to live by it."],
+["Work out what each thing needs","62","Look at your day and your needs, then give each thing its share: your own self, your household, your responsibilities, this life and the next. He suggests 6 to 8 hours for sleep, then set times for meals, family, worship, earning and learning."],
+["Expect not to feel like it","63 to 64","Once the plan is made, there will be a moment when your heart is not in it. That moment is the test. Decide that this time belongs to this task, whether you feel like it or not. The plot of Shaytan is weak, as Allah says in Surah an-Nisa 4:76."],
+["Sit down for it anyway","64 to 65","Even if the work does not seem to be getting finished, still give it its time. If you set a time for Quran and feel sleepy, open the Quran at that time regardless. After a few days it becomes a habit."],
+["No plan means no balance","66","Without a timetable we do whatever turns up. Things that deserve a lot of time get a little, and things that deserve a little get a lot."],
+["Begin with dua after Fajr","66 to 68","Before stepping into the day, thank Allah for another day of life and ask Him for its good, and for the ability to spend each moment as He is pleased with."],
+["Review it before you sleep","69","At night, look back. How far did you keep to what you intended in the morning, and where did you drift? Where you kept to it, thank Allah. Where you drifted, seek forgiveness and renew your resolve. Keep doing this all your life, with hope in His mercy."],
+["Live today as if it were the last","69 to 70","Ibn Umar said: in the morning, do not wait for the evening, and in the evening, do not wait for the morning. A scholar was asked what he would do if he knew he would die tomorrow. He said he would do what he does every day, because his timetable was already built that way.","bukhari:6416","Ibn Umar in Bukhari 6416"],
+["When something real comes up, change the plan","71 to 72","Keeping to the plan \"whatever happens\" means not dropping it out of laziness. If a genuine need arises, breaking it does no harm. Say you planned to read Quran, but someone at home falls ill and needs a doctor. Caring for them is your duty, so it comes before a voluntary act, and it earns its own reward. The time was not wasted."],
+["Laziness is not a reason","72","If you skip because you are sleepy or your heart is not in it, that is different. Push yourself, and spend the time on what you planned."],
+["Do a little rather than nothing","73","Mawlana Ashraf Ali Thanawi's own teacher came to visit during his writing time. He asked permission, went and wrote two or three lines so the habit would not be broken, then came back to sit with his teacher."],
+["Ask what this moment wants from you","74 to 76","Visitors kept interrupting his writing, and it troubled him. His teacher, Dr Abdul Hayy Arifi, asked who the book was for. If it was for Allah, then looking after a guest Allah had sent was worship too. Deen, he said, is doing what the moment asks of you, not insisting on your own plan."],
+["Do not be ruled by the rule","76 to 77","He tells a joke about a nawab whose timetable said he slept until six. He woke at five, watched a monkey carry off his things, and did nothing, because by the rules he was still asleep."],
+["One good thing can hide another","77","When one task fills your mind, you can miss what is due right now. A teacher may be busy preparing lessons while his family, who also have rights over him, wait for his time."]];
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K='waqtreconnect',iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date()),at=k=>new Date(k+'T12:00'),shift=(k,n)=>{const d=at(k);d.setDate(d.getDate()+n);return iso(d)};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!obj(S))S={};if(!obj(S.d))S.d={};if(!Array.isArray(S.rt))S.rt=[];if(!Array.isArray(S.sal)||S.sal.length!==5)S.sal=null;if(!Number.isFinite(S.id))S.id=1;
+for(const k in S.d){const x=S.d[k];if(!obj(x)||!Array.isArray(x.t))delete S.d[k];else{x.t=x.t.filter(t=>obj(t)&&Number.isFinite(t.s)&&Number.isFinite(t.u)&&t.r>=0&&t.r<4);if(!Array.isArray(x.g))x.g=[]}}
+S.rt=S.rt.filter(r=>obj(r)&&Number.isFinite(r.s)&&Number.isFinite(r.u)&&r.r>=0&&r.r<4);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let C=today(),LT=C,N=7;
+const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},mn=v=>{const a=/^(\d\d):(\d\d)/.exec(v||'');return a?+a[1]*60+ +a[2]:NaN},du=m=>{m=Math.round(m);return m<60?m+' min':(m/60|0)+' h'+(m%60?' '+m%60+' min':'')};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const fits=(r,k)=>{const w=at(k).getDay();return k>=r.f&&(!r.e||k<r.e)&&(r.w==='d'||(r.w==='k'&&w>0&&w<6)||(r.w==='w'&&w===r.y))};
+// A day's list. Repeating tasks are copied in once, from today onwards, so a change to one day stays on that day.
+const day=k=>{let x=S.d[k];if(k<today())return x||{t:[],g:[]};if(!x)x={t:[],g:[]};let n=0;for(const r of S.rt)if(fits(r,k)&&!x.g.includes(r.id)){x.t.push({id:S.id++,p:r.id,n:r.n,s:r.s,u:r.u,r:r.r,z:r.z,x:0});x.g.push(r.id);n++}if(n||S.d[k]){S.d[k]=x;if(n)save()}x.t.sort((a,b)=>a.s-b.s||a.id-b.id);return x};
+const own=k=>S.d[k]||(S.d[k]={t:[],g:[]});
+const stat=x=>{const c=x.t.filter(t=>t.x!==2),d=c.filter(t=>t.x===1);return{n:c.length,d:d.length,pm:c.reduce((a,t)=>a+t.u,0),dm:d.reduce((a,t)=>a+(t.a||t.u),0),by:[0,1,2,3].map(r=>d.filter(t=>t.r===r).reduce((a,t)=>a+(t.a||t.u),0)),pb:[0,1,2,3].map(r=>c.filter(t=>t.r===r).reduce((a,t)=>a+t.u,0))}};
+const refl=x=>Array.isArray(x.q)&&[0,1,2,3].every(i=>x.q[i]>=0&&x.q[i]!==null);
+const nm=k=>{const t=today();return k===t?'Today':k===shift(t,-1)?'Yesterday':k===shift(t,1)?'Tomorrow':at(k).toLocaleDateString('en-GB',{weekday:'long'})};
+// Home
+const home=()=>{const k=today(),x=day(k),s=stat(x),m=nowM(),h=new Date().getHours();let c=x.t.find(t=>!t.x&&t.s<=m&&m<t.s+t.u),nx=x.t.find(t=>!t.x&&t.s>m),a;
+ if(!x.t.length)a=`<p class="k">Today</p><h3>Nothing planned yet</h3><p class="s">Start with your salah times, then fit the day around them.</p>${S.sal?'':'<button class="btn" id="h1">Add my salah times</button>'}<a class="btn ${S.sal?'':'o'}" href="#plan">Plan my day</a>`;
+ else{const t=c||nx;a=`<p class="k">${c?'Now, until '+hm(c.s+c.u):nx?'Next, at '+hm(nx.s):'Today'}</p><h3>${t?esc(t.n):'Your plan is finished'}</h3><p class="s">${s.d} of ${s.n} done${c&&nx?' · then '+esc(nx.n)+' at '+hm(nx.s):''}</p><div class="four">${RT.map((r,i)=>`<div><i class="c${i}"></i><b>${du(s.by[i])}</b>${r[1]}</div>`).join('')}</div><a class="btn" href="#plan">Open today's plan</a>`}
+ $('hN').innerHTML=a;if($('h1'))$('h1').onclick=salah;
+ const ev=h>=18||h<4,rk=h<4?shift(k,-1):k,y=h<4?'yesterday':'today';
+ $('hM').innerHTML=ev?(refl(S.d[rk]||{})?`<p class="k">This evening</p><h3>You have reflected on ${y}</h3><p class="s">Alhamdulillah. Rest well.</p>`:`<p class="k">This evening</p><h3>Four questions before you sleep</h3><p class="s">Look back over the day, thank Allah, and renew your intention.</p><a class="btn" id="h3" href="#reflect">Reflect on ${y}</a>`):`<p class="k">After Fajr</p><h3>${x.m?'The day is begun with dua':'Begin the day with dua'}</h3><p class="ar" lang="ar" style="color:#fff">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ</p><p class="s">We have reached the morning, and all dominion belongs to Allah. My Lord, I ask You for the good of this day and the good of what follows it. The morning form of the dua in <a href="https://sunnah.com/muslim:2723b" target="_blank" rel="noopener" style="color:inherit">Sahih Muslim 2723</a></p><button class="btn ${x.m?'o':''}" id="h2" aria-pressed="${!!x.m}">${x.m?'Dua and intention made ✓':'I have made dua and set my intention'}</button>`;
+ if($('h3'))$('h3').onclick=()=>{C=rk};if($('h2'))$('h2').onclick=()=>{const o=own(k);o.m=o.m?0:1;save();home()}};
+// Plan
+const head=()=>{for(const e of document.querySelectorAll('.dn1'))e.textContent=nm(C);for(const e of document.querySelectorAll('.dn2'))e.textContent=at(C).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const prev=()=>{for(let i=1;i<15;i++){const x=S.d[shift(C,-i)];if(x&&x.t.some(t=>!t.p))return shift(C,-i)}return''};
+const plan=()=>{head();const x=day(C),s=stat(x),T=C===today(),m=nowM(),tot=s.pb.reduce((a,b)=>a+b,0);
+ $('pS').innerHTML=s.n?`<div class="sum" aria-hidden="true">${s.pb.map((v,i)=>v?`<i class="c${i}" style="width:${v/tot*100}%"></i>`:'').join('')}</div><div class="lg">${RT.map((r,i)=>`<span><i class="c${i}"></i>${r[1]} ${s.pb[i]?du(s.pb[i]):'none'}</span>`).join('')}</div><p><b>${s.d} of ${s.n} done</b> <span class="s">· ${du(s.pm)} planned</span></p>`:'';
+ const pv=x.t.some(t=>!t.p)?'':prev();
+ $('pE').innerHTML=(!S.sal&&C>=today()?`<div class="card"><b>Start with salah</b><p class="s">Add the times you pray and they will hold each day in place.</p><button class="wide p" id="e1">Add my salah times</button></div>`:'')+(pv?`<button class="wide" id="e2">Copy tasks from ${nm(pv)==='Yesterday'&&C===today()?'yesterday':at(pv).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</button>`:'')+(!x.t.length?`<p class="s" style="margin-top:16px">Nothing planned for this day yet. Think of all four: Allah, yourself, your family and people.</p>`:'');
+ if($('e1'))$('e1').onclick=salah;if($('e2'))$('e2').onclick=()=>{const o=own(C);for(const t of S.d[pv].t)if(!t.p)o.t.push({id:S.id++,n:t.n,s:t.s,u:t.u,r:t.r,x:0});save();go()};
+ let out='',end=null,mk=!T;const now=`<li class="now">Now ${hm(m)}</li>`;
+ x.t.forEach((t,i)=>{if(!mk&&t.s>m){out+=now;mk=true}
+  if(end!==null&&t.s-end>=15)out+=`<li><button class="gap" data-g="${end}" data-l="${t.s-end}" aria-label="Add something to ${du(t.s-end)} free">+ ${du(t.s-end)} free</button></li>`;
+  const cl=x.t.find((o,j)=>j<i&&o.x!==2&&t.x!==2&&o.s+o.u>t.s);
+  out+=`<li class="it ${t.x===1?'dn':''}"><div class="tm">${hm(t.s)}<small>${hm(t.s+t.u)}</small></div><button class="bd b${t.r}" data-e="${t.id}"><b>${esc(t.n)}</b><span>${t.x===2?'Something else came first':RT[t.r][1]+' · '+du(t.x===1&&t.a?t.a:t.u)+(t.p&&t.z===undefined?' · repeats':'')}</span>${cl?`<em>Overlaps with ${esc(cl.n)}</em>`:''}</button><button class="ck ${t.x===2?'e':''}" data-c="${t.id}" aria-pressed="${t.x===1}" aria-label="${esc(t.n)} done"><i>${t.x===1?'✓':t.x===2?'–':''}</i></button></li>`;end=Math.max(end===null?0:end,t.s+t.u)});
+ if(!mk&&x.t.length)out+=now;$('tl').innerHTML=out};
+$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=day(C);if(b.dataset.g)return sheet(null,+b.dataset.g%1440,+b.dataset.l);const t=x.t.find(t=>t.id===+(b.dataset.c||b.dataset.e));if(!t)return;if(b.dataset.c){t.x=t.x===1?0:1;if(!t.x)delete t.a;save();go();const f=$('tl').querySelector(`[data-c="${t.id}"]`);if(f)f.focus({preventScroll:true})}else sheet(t)};
+for(const b of document.querySelectorAll('[data-dd]'))b.onclick=()=>{C=shift(C,+b.dataset.dd);go()};
+// Add or change a task
+let E=null,fr=0;const DU=[5,10,15,20,30,45,60,75,90,120,150,180,240,300,360,420,480,540,600];
+const duo=(v,l)=>[...new Set([...DU,v])].filter(n=>n>0).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===v?'selected':''}>${du(n)}</option>`).join('');
+const rts=()=>{$('fr').innerHTML=RT.map((r,i)=>`<button type="button" class="b${i}" data-r="${i}" aria-pressed="${fr===i}">${r[0]}</button>`).join('')};
+const free=()=>{const x=day(C);let s=C===today()?Math.ceil(nowM()/15)*15:480;for(const t of x.t)if(t.s<=s&&t.s+t.u>s)s=t.s+t.u;return s%1440};
+const sheet=(t,s,l)=>{E=t;for(const e of $('df').children)e.hidden=e.id==='fq';fr=t?t.r:3;const z=t&&t.z!==undefined;$('dh').textContent=t?'Change task':'Add to '+nm(C).replace('Today','today').replace('Tomorrow','tomorrow').replace('Yesterday','yesterday');$('dI').hidden=!!t;$('dq').innerHTML=QK.map((q,i)=>`<button type="button" class="q${q[2]}" data-q="${i}">${q[0]}</button>`).join('');
+ $('fn').value=t?t.n:'';$('fn').disabled=z;$('fs').value=hm(t?t.s:s===undefined?free():s);$('fu').innerHTML=duo(t?t.u:Math.min(l||30,60));$('fr').parentNode.hidden=z;rts();$('fwl').hidden=!!t;$('fw').value='';$('fe').textContent='';
+ $('fd').innerHTML=t&&t.x===1?`<label>How long it really took<select id="fa">${duo(t.a||t.u)}</select></label>`:'';
+ $('fo').textContent=t?'Save':'Add to plan';
+ $('fx').innerHTML=t?`<button type="button" data-a="late">${t.x===2?'Put back in plan':'I could not do this'}</button><button type="button" data-a="next">Move to next day</button><button type="button" data-a="del">Remove</button>${t.p&&!z?'<button type="button" data-a="stop">Stop repeating</button>':''}`:'';
+ if(z)$('fx').innerHTML='<p class="s" style="grid-column:1/-1;margin:0">The five daily prayers stay in every plan. If you missed one, make it up as soon as you can. <a href="https://sultans-shield.github.io/salahtracker/" target="_blank" rel="noopener">SalahTracker</a> can keep count of Qada.</p>';
+ $('ds').showModal();$('ds').scrollTop=0;$('dh').tabIndex=-1;$('dh').focus()};
+$('dq').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QK[+b.dataset.q];$('fn').value=q[0];$('fu').innerHTML=duo(q[1]);fr=q[2];rts();for(const o of $('dq').children)o.setAttribute('aria-pressed',o===b)};
+$('fr').onclick=e=>{const b=e.target.closest('[data-r]');if(b){fr=+b.dataset.r;rts();$('fr').children[fr].focus()}};
+$('df').onsubmit=e=>{e.preventDefault();const n=$('fn').value.trim(),s=mn($('fs').value),u=+$('fu').value;if(!n){$('fe').textContent='Write what you will do, or tap a quick idea.';$('fn').focus();return}if(!Number.isFinite(s)){$('fe').textContent='Choose a start time.';return}
+ if(E){E.n=n;E.s=s;E.u=u;E.r=fr;if($('fa'))E.a=+$('fa').value}
+ else{const w=$('fw').value;if(w){const r={id:S.id++,n,s,u,r:fr,w,y:at(C).getDay(),f:C};S.rt.push(r);if(!fits(r,C)||C<today()){own(C).t.push({id:S.id++,p:r.id,n,s,u,r:fr,x:0});own(C).g.push(r.id)}for(const k in S.d)if(k>=C)day(k)}else own(C).t.push({id:S.id++,n,s,u,r:fr,x:0})}
+ save();$('ds').close();go()};
+$('fx').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!E)return;const a=b.dataset.a,o=own(C),t=E;
+ if(a==='late'){if(t.x!==2)return why2();t.x=0}else if(a==='del')o.t=o.t.filter(q=>q!==t);
+ else if(a==='next'){o.t=o.t.filter(q=>q!==t);const y=shift(C,1);day(y);own(y).t.push({id:S.id++,n:t.n,s:t.s,u:t.u,r:t.r,x:0})}
+ else if(a==='stop'){const r=S.rt.find(r=>r.id===t.p);if(r)r.e=C;S.rt=S.rt.filter(r=>!r.e||r.e>today());for(const k in S.d)if(k>C)S.d[k].t=S.d[k].t.filter(q=>q.p!==t.p||q.x);delete t.p}
+ save();$('ds').close();go()};
+// A real need may replace a task. Not feeling like it may not: shorten it instead.
+const why2=()=>{$('fx').innerHTML='';$('dh').textContent=E.n;for(const e of $('df').children)e.hidden=!e.classList.contains('hd')&&e.id!=='fq';$('fq').innerHTML=`<p style="margin:0"><b>What happened?</b></p><button type="button" class="wide" style="margin:0" data-b="need">Something real came up</button><button type="button" class="wide" style="margin:0" data-b="lazy">I did not feel like it</button>`;$('fq').querySelector('button').focus()};
+$('fq').onclick=e=>{const b=e.target.closest('button');if(!b||!E)return;const a=b.dataset.b,t=E,end=()=>{save();$('ds').close();go()};
+ if(a==='need'){fr=2;$('fq').innerHTML=`<p style="margin:0"><b>Then it was right to change the plan.</b> Meeting a real need has its own reward.</p><label>What came first? (optional)<input id="nn" maxlength="80" autocomplete="off" placeholder="Such as: took Mum to the doctor"></label><div><p class="lb" id="nl">Whose right did it serve?</p><div class="rt" id="nr" role="group" aria-labelledby="nl">${RT.map((r,i)=>`<button type="button" class="b${i}" data-n="${i}" aria-pressed="${i===fr}">${r[0]}</button>`).join('')}</div></div><button type="button" class="wide p" style="margin:0" data-b="ok">Save</button>`;$('nn').focus()}
+ else if(b.dataset.n){fr=+b.dataset.n;for(const o of $('nr').children)o.setAttribute('aria-pressed',o===b)}
+ else if(a==='ok'){const n=$('nn').value.trim();t.x=2;delete t.a;if(n)own(C).t.push({id:S.id++,n,s:t.s,u:t.u,r:fr,x:1});end()}
+ else if(a==='lazy'){$('fq').innerHTML=`<p style="margin:0"><b>That is the moment to push through.</b> Even a few minutes keeps the habit alive.</p>${t.u>5?'<button type="button" class="wide p" style="margin:0" data-b="five">Make it 5 minutes</button>':''}<button type="button" class="wide" style="margin:0" data-b="keep">Keep it as planned</button>`;$('fq').querySelector('button').focus()}
+ else if(a==='five'){t.u=5;end()}else if(a==='keep')$('ds').close()};
+$('add').onclick=()=>sheet(null);
+// Salah times
+const salah=()=>{$('zi').innerHTML=SN.map((n,i)=>`<label>${n}<input type="time" id="z${i}" value="${S.sal&&S.sal[i]!==null?hm(S.sal[i]):''}"></label>`).join('');$('dz').showModal();$('zh').tabIndex=-1;$('zh').focus()};
+$('sb').onclick=salah;
+$('zf').onsubmit=e=>{e.preventDefault();const v=SN.map((_,i)=>{const m=mn($('z'+i).value);return Number.isFinite(m)?m:null}),T=today();S.sal=v.some(x=>x!==null)?v:null;
+ SN.forEach((n,i)=>{let r=S.rt.find(r=>r.z===i);if(v[i]===null){if(r){S.rt=S.rt.filter(q=>q!==r);for(const k in S.d)if(k>=T)S.d[k].t=S.d[k].t.filter(t=>t.p!==r.id||t.x)}return}
+  if(!r){r={id:S.id++,n,u:15,r:0,w:'d',z:i,f:T};S.rt.push(r)}r.s=v[i];for(const k in S.d)if(k>=T)for(const t of S.d[k].t)if(t.p===r.id&&!t.x)t.s=v[i]});
+ save();$('dz').close();go()};
+for(const d of document.querySelectorAll('dialog')){d.onclick=e=>{if(e.target===d)d.close()};d.querySelector('[data-x]').onclick=()=>d.close()}
+// Reflect
+const reflect=()=>{head();const x=day(C),s=stat(x),q=x.q||[];if(C>today()){$('rf').innerHTML='<p style="margin-top:20px">This day has not come yet.</p>';return}
+ $('rf').innerHTML=RT.map((r,i)=>`<div class="q" style="--c:var(--r${i})"><p class="ar" lang="ar">${r[2]}</p><b id="q${i}">${r[3]}</b><p class="s">${s.n?(s.pb[i]?`${du(s.by[i])} done of ${du(s.pb[i])} planned.`:'Nothing was planned for this.')+' ':''}${r[4]}</p><div class="an" role="group" aria-labelledby="q${i}">${[[2,'Yes'],[1,'Partly'],[0,'Not yet']].map(([v,l])=>`<button data-i="${i}" data-v="${v}" aria-pressed="${q[i]===v}">${l}</button>`).join('')}</div></div>`).join('')+
+ `<h3>Then close the day</h3>${[['a','Alhamdulillah','For whatever I managed today.'],['b','Astaghfirullah','For where I drifted.'],['c','I renew my intention','To try again tomorrow, in sha Allah.']].map(([k,b,t])=>`<button class="tick" data-k="${k}" aria-pressed="${!!(x.o&&x.o[k])}"><i>✓</i><span><b>${b}</b>${t}</span></button>`).join('')}
+ <label class="mt">One thing to do better tomorrow<textarea id="nt" maxlength="500" placeholder="Only you can see this">${esc(x.w||'')}</textarea></label>${refl(x)?`<div class="note"><b>Reflection saved</b>May Allah accept it. <a href="#plan" id="tm">Plan tomorrow</a></div>`:''}`;
+ $('nt').oninput=()=>{own(C).w=$('nt').value;save()};if($('tm'))$('tm').onclick=()=>{C=shift(C,1)}};
+$('rf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=own(C);let f;if(b.dataset.k){o.o=o.o||{};o.o[b.dataset.k]=o.o[b.dataset.k]?0:1;f=`[data-k="${b.dataset.k}"]`}else{const i=+b.dataset.i,v=+b.dataset.v;o.q=o.q||[null,null,null,null];o.q[i]=o.q[i]===v?null:v;f=`[data-i="${i}"][data-v="${v}"]`}save();reflect();$('rf').querySelector(f).focus({preventScroll:true})};
+// Progress
+const prog=()=>{const T=today(),ks=[...Array(N)].map((_,i)=>shift(T,i-N+1)),X=ks.map(k=>k===T?day(k):S.d[k]||{t:[]}),st=X.map(stat),sm=f=>st.reduce((a,s)=>a+f(s),0),n=sm(s=>s.n),d=sm(s=>s.d);
+ for(const b of $('rg').children)b.setAttribute('aria-pressed',+b.dataset.n===N);
+ $('g1').textContent=n?Math.round(d/n*100)+'%':'–';$('g2').textContent=du(sm(s=>s.dm));$('g2s').textContent='done, of '+du(sm(s=>s.pm))+' planned';$('g3').textContent=X.filter(refl).length+' of '+N;
+ let k=refl(S.d[T]||{})?T:shift(T,-1),c=0;while(refl(S.d[k]||{})){c++;k=shift(k,-1)}$('g4').textContent=c+(c===1?' day':' days');
+ $('wk').style.gap=N>7?'2px':'';$('wk').innerHTML=st.map((s,i)=>`<div title="${s.d} of ${s.n}"><p><b style="height:${s.n?s.d/s.n*100:0}%"></b></p>${N>7?'':at(ks[i]).toLocaleDateString('en-GB',{weekday:'narrow'})}<span class="sr">${ks[i]}: ${s.d} of ${s.n} done</span></div>`).join('');
+ const by=[0,1,2,3].map(i=>sm(s=>s.by[i])),mx=Math.max(1,...by);$('gb').innerHTML=RT.map((r,i)=>`<div class="rw"><div><b>${r[0]}</b><span>${du(by[i])}</span></div><div class="bar"><b class="c${i}" style="width:${by[i]/mx*100}%"></b></div></div>`).join('');
+ $('gr').innerHTML=RT.map((r,i)=>{const a=X.map(x=>x.q&&x.q[i]).filter(v=>v===0||v===1||v===2),v=a.length?a.reduce((p,q)=>p+q,0)/a.length/2*100:0;return`<div class="rw"><div><b>${r[0]}</b><span>${a.length?Math.round(v)+'%':'No answers yet'}</span></div><div class="bar"><b class="c${i}" style="width:${v}%"></b></div></div>`}).join('')};
+$('rg').onclick=e=>{const b=e.target.closest('[data-n]');if(b){N=+b.dataset.n;prog()}};
+$('wy').innerHTML=WY.map(w=>`<div class="why"><h3>${w[0]}</h3><p>${w[2]}${w[3]?` <a href="https://sunnah.com/${w[3]}" target="_blank" rel="noopener">${w[4]}</a>`:''}</p><p class="pg">Page ${w[1]}</p></div>`).join('');
+const VW=['home','plan','reflect','progress','why'];
+const go=()=>{const t=today();if(t!==LT){if(C===LT)C=t;LT=t}const v=VW.find(x=>!$(x).hidden);({home,plan,reflect,progress:prog})[v]?.()};
+const view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:'home';for(const x of VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);go();scrollTo(0,0)};
+addEventListener('hashchange',view);view();
+const idle=()=>!document.hidden&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='TEXTAREA';
+addEventListener('visibilitychange',()=>{if(idle())go()});setInterval(()=>{if(idle()&&!$('reflect').contains(document.activeElement))go()},6e4);
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share Waqt Reconnect</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Plan your day and give everyone their due.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
+<script>{const U="https://sultans-shield.github.io/waqtreconnect/",T="Plan your day, and give everyone their due: Allah, yourself, your family and people. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
+const ap=[["WhatsApp","https://wa.me/?text="+e(T+" "+U)],["Telegram","https://t.me/share/url?url="+e(U)+"&text="+e(T)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(U)],["X","https://x.com/intent/post?text="+e(T)+"&url="+e(U)],["Email","mailto:?subject="+e("Waqt Reconnect")+"&body="+e(T+" "+U)]];
+document.getElementById("shg").innerHTML=ap.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button id="shc">Copy link</button>';
+document.getElementById("shc").onclick=async function(){try{await navigator.clipboard.writeText(U);this.textContent="Copied"}catch(x){prompt("Copy this link",U)}};
+document.getElementById("shx").onclick=()=>{m.hidden=true};m.onclick=x=>{if(x.target===m)m.hidden=true};
+const share=async()=>{if(navigator.share){try{await navigator.share({title:"Waqt Reconnect",text:T,url:U});return}catch(x){if(x.name==="AbortError")return}}document.getElementById("shc").textContent="Copy link";m.hidden=false};
+for(const s of document.querySelectorAll("body>section")){const v=s.querySelector(".v")||s,d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");d.className="tb";a.className="allapps";a.href="../";a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All apps';b.className="shr";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>Share';b.onclick=share;d.append(a,b);v.prepend(d)}}</script><script>{const A="waqtreconnect",K="ss_time",U="https://vnskkjjjfoyqpombwkub.supabase.co/rest/v1/rpc/ss_log",P="sb_publishable_lkmLGgeHLhxHidp2r7gOLw_AP5bWIhv";const D=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};const rd=()=>{try{const o=JSON.parse(localStorage.getItem(K));return o&&typeof o==="object"?o:{}}catch(e){return{}}};const dev=()=>{try{let v=localStorage.getItem("ss_dev");if(!v){v=crypto.randomUUID();localStorage.setItem("ss_dev",v)}return v}catch(e){return""}};let t0=document.hidden?0:Date.now(),ls=0;const up=(s,d)=>{const v=dev();if(!v||location.protocol!=="https:")return;try{fetch(U,{method:"POST",keepalive:true,headers:{apikey:P,Authorization:"Bearer "+P,"Content-Type":"application/json"},body:JSON.stringify({p_dev:v,p_app:A,p_day:d,p_sec:Math.round(s)})}).catch(()=>{})}catch(e){}};const tick=send=>{const n=Date.now();if(t0){const s=Math.min((n-t0)/1e3,120),o=rd(),d=D();o[d]=o[d]||{};o[d][A]=(o[d][A]||0)+s;const ks=Object.keys(o).sort();while(ks.length>400)delete o[ks.shift()];try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}if(send||n-ls>6e4){ls=n;up(o[d][A],d)}}t0=document.hidden?0:n};setInterval(()=>tick(false),3e4);addEventListener("visibilitychange",()=>tick(true));addEventListener("pagehide",()=>tick(true))}</script></body></html>
