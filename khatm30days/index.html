@@ -37,7 +37,7 @@ h1{font-size:46px}#home p{max-width:34ch}#home .s,#home footer{color:#b9cde0}#ri
 </style>
 <section id="home"><div class="v"><h1>Khatm30days</h1><p>The whole Quran in a month, with its meaning.</p>
 <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="Thirty moons, one for each juz"></svg>
-<p id="verdict"></p><p class="s" id="hs"></p><div class="go2"><a id="g1" href="#plan"></a><a id="g2" href="#setup"></a></div>
+<p id="verdict"></p><p class="s" id="hs"></p><p class="s" id="hp"></p><div class="go2"><a id="g1" href="#plan"></a><a id="g2" href="#setup"></a></div>
 <details class="srcs"><summary>Sources</summary><dl><dt>Once a month</dt><dd>Sahih al-Bukhari 5054, <a href="https://shamela.ws/book/1284/3333" target="_blank" rel="noopener">6/569</a></dd><dt>Meaning</dt><dd>The Sahih International translation, and the tafsir of Ibn Kathir on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a></dd><dt>Recitation</dt><dd><a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a></dd></dl></details></div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
 
 <style>
@@ -58,9 +58,18 @@ h1{font-size:46px}#home p{max-width:34ch}#home .s,#home footer{color:#b9cde0}#ri
 .task{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.task:first-child{border:0;padding-top:0}.task:last-child{padding-bottom:0}.task b{display:block;font-size:18px}.task.d b{opacity:.55}.task a{padding:12px 0 12px 10px}
 #days{display:grid;gap:0}.dy{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}.dy.t b{color:var(--rose)}.dy.x{opacity:.6}
 </style>
+<style>
+#tr{margin-top:0}#tr .seg{grid-template-columns:repeat(3,1fr)}#tr .seg button{padding:6px}.pj{margin-top:14px}.pj b{font-size:20px;line-height:1.3;display:block}.pj p{margin-top:4px}
+#tc{margin-top:14px;touch-action:pan-y}#tc svg{display:block;width:100%;overflow:visible}#tc text{fill:var(--soft);font-size:13px}#tc text.v{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}#tc .g{stroke:var(--line);stroke-width:1}#tc .br{fill:var(--rosebg)}#tc .dim{opacity:.55}#tc .gl{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.8}#tc .av{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#tc .ln{fill:none;stroke:var(--rosebg);stroke-width:2.5;stroke-linejoin:round}#tc .ar{fill:var(--rosebg);opacity:.14}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px;color:var(--soft)}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:16px;height:10px;border-radius:3px;background:var(--rosebg)}.lgd i.d{height:0;border-radius:0;background:none;border-top:2px dashed var(--ink)}.lgd i.a{height:2px;border-radius:0;background:var(--ink)}
+#tr table{width:100%;border-collapse:collapse;font-size:15px}#tr td,#tr th{text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}#tr td+td,#tr th+th{text-align:right}
+.jq{margin-bottom:18px}.jq .seg{margin-top:10px}#hp a{color:inherit}
+</style>
 <section id="plan" hidden><div class="v"><div class="seg" id="by" role="group" aria-label="Show my reading by" style="margin:4px 0 14px"><button data-k="p">By page</button><button data-k="a">By ayah</button></div><h2 id="ph"></h2><p class="s" id="pd"></p><div class="bar"><b id="pb"></b></div><p id="pst" role="status" style="margin-bottom:18px"></p>
+<div class="card jq" id="jq" hidden><b id="jqt"></b><div class="seg"><button id="jy">Yes, today</button><button id="jno">No, I was already there</button></div></div>
 <div class="card" id="tasks"></div><button class="wide p" id="begin">Start today</button>
 <div id="mini"></div>
+<h3 id="trh">My reading trend</h3><div class="card" id="tr"><div class="seg" id="tm" role="group" aria-label="Show my reading for"><button data-k="t">Today</button><button data-k="w">Week</button><button data-k="m">Month</button></div><div class="pj" id="pj" role="status"></div><div id="tc"></div><div class="lgd" id="tl"></div><p id="ts"></p><details><summary>Show as a list</summary><div id="tt"></div></details></div>
 <h3 id="dh">I'm on a different page</h3><div class="seg" id="gp"><label>Last page I finished<input id="pg" type="number" inputmode="numeric" min="0" max="604"></label><button id="setpg" style="align-self:end">Update</button></div><div id="ga" hidden><div class="seg"><label>Surah<select id="as"></select></label><label>Last ayah I finished<input id="aa" type="number" inputmode="numeric" min="1"></label></div><button id="seta" class="wide" style="margin-top:8px">Update</button></div>
 <h3>The whole month</h3><div id="days"></div></div></section>
 
@@ -157,10 +166,10 @@ const RAM=['2027-02-08','2028-01-28','2029-01-16','2030-01-06'],nextR=()=>RAM.fi
 const LEN=[[30,'30 days','A juz a day, the classic way. Around 20 pages.'],[29,'29 days','21 pages a day. Safe if the moon is seen early.'],[27,'27 days','23 pages a day, to finish by the 27th.'],[20,'20 days','31 pages a day, leaving the last ten nights free.'],[60,'60 days','10 pages a day. A gentler pace, outside Ramadan.']];
 const LV=[['n','Arabic only','Just the recitation.'],['p','Arabic, with a passage a day','One short passage with its meaning. About 10 extra minutes.'],['f','Arabic, and the full translation','Read every page in both.'],['t','Translation only','If you do not read Arabic yet, or want a month of meaning.']];
 const SL=['Before Fajr','After Fajr','After Zuhr','After Asr','After Maghrib','After Isha'];
-const DEF={on:false,start:nextR(),len:30,lvl:'p',slots:[1,2,3,4,5],pace:'2',log:{},ok:[],note:{},tab:'T',by:'p',lang:'a',who:'0',v:'1',ve:'1'};
+const DEF={on:false,start:nextR(),len:30,lvl:'p',slots:[1,2,3,4,5],pace:'2',log:{},ok:[],note:{},tab:'T',by:'p',lang:'a',who:'0',v:'1',ve:'1',pd:{},bs:{},h:{}};
 const num=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const clean=o=>{const r=structuredClone(DEF);for(const k in r)if(o&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k])&&o[k]!==null)r[k]=o[k];const D8=/^\d{4}-\d\d-\d\d$/;if(!D8.test(r.start))r.start=DEF.start;if(!LEN.some(x=>x[0]===r.len))r.len=30;if(!LV.some(x=>x[0]===r.lvl))r.lvl='p';r.slots=[...new Set(r.slots.filter(x=>num(x,0,5)))].sort();if(!r.slots.length)r.slots=[1];if(!['p','a'].includes(r.by))r.by='p';
- r.log=Object.fromEntries(Object.entries(r.log).filter(([k,v])=>D8.test(k)&&num(v,0,604)));r.ok=r.ok.filter(x=>num(x,1,30));r.note=Object.fromEntries(Object.entries(r.note).filter(([k,v])=>num(+k,1,30)&&typeof v==='string'));return r};
+ r.log=Object.fromEntries(Object.entries(r.log).filter(([k,v])=>D8.test(k)&&num(v,0,604)));const dn=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>D8.test(k)&&num(v,1,2000)));r.pd=dn(r.pd);r.bs=dn(r.bs);r.h=Object.fromEntries(Object.entries(r.h).filter(([k,v])=>D8.test(k)&&Array.isArray(v)&&v.every(x=>Array.isArray(x)&&num(x[0],0,1439)&&num(x[1],0,604))));if(o&&!o.bs){const k=Object.keys(r.log).sort()[0];if(k&&r.log[k]>100)r.bs[k]=r.log[k]}r.ok=r.ok.filter(x=>num(x,1,30));r.note=Object.fromEntries(Object.entries(r.note).filter(([k,v])=>num(+k,1,30)&&typeof v==='string'));return r};
 let S=structuredClone(DEF);try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=clean(o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mins=m=>{m=Math.max(5,Math.round(m/5)*5);return m<60?`${m} min`:`${m/60|0} h${m%60?` ${m%60} min`:''}`};
@@ -199,19 +208,59 @@ const render=()=>{calc();ring();const{t,T,st,day,at,to,live,over}=P,end=st+S.len
  if(document.activeElement!==$('pg'))$('pg').value=at;for(const b of $('by').children)b.setAttribute('aria-pressed',b.dataset.k===S.by);const A=S.by==='a';$('gp').hidden=A;$('ga').hidden=!A;$('dh').textContent=A?"I'm somewhere else":"I'm on a different page";
  if(A&&!$('ga').contains(document.activeElement)){const[u,w]=at?endV(at):[1,0];$('as').value=u;$('aa').value=w||'';$('aa').max=AY[u-1]}
  $('days').innerHTML=Array.from({length:S.len},(_,i)=>{const d=i+1,k=toS(st+i),past=live&&d<P.d,[a,b]=span(d),r=past?S.log[k]!=null:false;return`<div class="dy${live&&d===P.d&&!over?' t':past?' x':''}"><span class="s">${fd(st+i)}</span><span><b>${b>=a?pgs(a,b):'Rest'}</b><br><span class="s">${b>=a?(S.by==='a'?pn(a,b)+', '+jl(a,b).toLowerCase():jl(a,b)):'Already read'}</span></span><span class="s">${r?'Read':live&&d===P.d&&!over?'Today':''}</span></div>`}).join('');
- mean();lst()};
+ const[pa]=proj();$('hp').innerHTML=live&&!done&&at?`${pa} <a href="#plan" id="hpa">See my trend</a>`:'';if($('hpa'))$('hpa').onclick=()=>setTimeout(()=>$('trh').scrollIntoView(),80);
+ chart();mean();lst()};
+// Pages read each day. S.log holds the page reached, so a day's pages are the step up from the day before.
+// S.bs: pages stepped over but not read that day. S.pd: days kept from an earlier start. S.h: times within a day.
+const hist=()=>{const o={...S.pd};let p=0;for(const k of Object.keys(S.log).sort()){const n=Math.max(0,S.log[k]-p-(S.bs[k]||0));if(n)o[k]=(o[k]||0)+n;p=S.log[k]}return o};
+const keep=v=>{const o=hist(),ks=Object.keys(S.log).filter(k=>k<v).sort();if(!ks.length)return;const f=Object.keys(S.log).filter(k=>k>=v).sort()[0],pd={};for(const k in o)if(k<v)pd[k]=o[k];const last=S.log[ks.at(-1)];if(f)S.bs[f]=(S.bs[f]||0)+last;for(const k of ks)delete S.bs[k];for(const k in S.pd)if(k>=v)pd[k]=S.pd[k];S.pd=pd};
+const track=()=>{const r=hist()[P.T]||0;let a=(S.h[P.T]||[]).filter(x=>x[1]<=r);const d=new Date(),m=d.getHours()*60+d.getMinutes(),l=a.at(-1);if(r!==(l?l[1]:0)){if(l&&l[0]===m)l[1]=r;else a.push([m,r])}S.h=a.length?{[P.T]:a.slice(-200)}:{}};
+// Pace: the average of the last 7 full days of this khatm. Today joins in only when it lifts the average, as the day is not over.
+const pace=()=>{const o=hist(),t=P.t,ks=Object.keys(S.log).sort(),f=ks.length?Math.max(toN(ks[0]),t-7):t,now=o[P.T]||0;let sum=0,n=t-f;for(let d=f;d<t;d++)sum+=o[toS(d)]||0;if(!n||now>sum/n){sum+=now;n++}const p=sum/n,rem=604-P.at,left=Math.max(0,rem-Math.max(0,p-now)),fin=p>0?t+Math.ceil(left/p):null;return{p,n,now,rem,fin,full:t-f,end:P.st+S.len-1}};
+const per=()=>S.lvl==='t'?1.5:+S.pace+(S.lvl==='f'?1.5:0),pn1=n=>`${n} ${n===1?'page':'pages'}`,r1=x=>x<10?Math.round(x*10)/10:Math.round(x);
+let TR='w',sel=null,tapd=0;
+const proj=()=>{const q=pace(),W={weekday:'short',day:'numeric',month:'long'};if(P.at>=604)return['You have finished the Quran, alhamdulillah.',''];if(!P.live||!Object.keys(S.log).length)return['Your trend starts with your first page.','Mark a page as read, and your pace and finish date will appear here.'];
+ if(!q.p)return['No pages in the last 7 days.','Read one page today and your finish date will come back.'];
+ if(!q.full&&q.now<P.to-P.was)return[`${pn1(q.now)} so far today. A good start.`,'Your finish date will appear once today\'s goal is met, or tomorrow after your first full day.'];
+ const d=q.fin-q.end,todo=Math.max(1,q.end-P.t+1),need=Math.ceil((604-P.was)/todo);
+ return[`At your pace, you will finish on ${fd(q.fin,W)}, in sha Allah.`,`${r1(q.p)} pages a day, based on ${q.n===1?(q.full?'yesterday':'today'):`your last ${q.full} full days${q.n>q.full?' and today':''}`}. ${d<0?`That is ${-d} ${d===-1?'day':'days'} early.`:d===0?'That is right on time.':P.t>q.end?'Your month has passed, but keep going.':`That is ${d} ${d===1?'day':'days'} late. ${need} pages a day would finish on time.`}`,`About ${mins(q.rem*per())} of reading left, at ${per()} minutes a page.`]};
+const chart=()=>{if($('plan').hidden)return;const o=hist(),t=P.t,W=Math.max(240,$('tc').clientWidth||320),H=190,L=30,B=H-24,Tp=18,PW=W-L,[a,b,c]=proj();
+ $('pj').innerHTML=`<b>${a}</b>${b?`<p>${b}</p>`:''}${c?`<p class="s">${c}</p>`:''}`;for(const x of $('tm').children)x.setAttribute('aria-pressed',x.dataset.k===TR);
+ const wants=Math.max(0,P.to-P.was),nice=m=>{for(const s of[5,10,20,25,40,50,100,200,400])if(m<=s*2)return s;return 604},ax=m=>{const s=nice(m),top=s*2,y=v=>B-(B-Tp)*v/top;return{y,g:[0,s,top].map(v=>`<line class="g" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}};
+ let g='',say='',lg='',rows=[];
+ if(TR==='t'){const h=S.h[P.T]||[],n=o[P.T]||0,d=new Date(),m=d.getHours()*60+d.getMinutes(),A=ax(Math.max(n,wants,10)),x=v=>L+PW*v/1440;g=A.g;let q=`M${x(0)} ${A.y(0)}`,last=0;for(const[u,v]of h){q+=`L${x(u)} ${A.y(last)}L${x(u)} ${A.y(v)}`;last=v}q+=`L${x(Math.max(m,h.at(-1)?.[0]||0))} ${A.y(last)}`;const e=x(Math.max(m,h.at(-1)?.[0]||0));
+  g+=`<path class="ar" d="${q}L${e} ${A.y(0)}Z"/><path class="ln" d="${q}"/><circle cx="${e}" cy="${A.y(last)}" r="4.500" class="br" stroke="var(--card)" stroke-width="2"/>`.replace('4.500','4.5')+[[0,'12am'],[360,'6am'],[720,'12pm'],[1080,'6pm']].map(([v,l],i)=>`<text x="${x(v)}" y="${H-4}" text-anchor="${i?'middle':'start'}">${l}</text>`).join('');
+  if(wants)g+=`<line class="gl" x1="${L}" x2="${W}" y1="${A.y(wants)}" y2="${A.y(wants)}"/>`;
+  say=`<b>${pn1(n)} today</b>${wants?n>=wants?', and today\'s goal is met.':`, ${wants-n} to go for today's goal.`:'.'}`;lg=`<span><i></i>Pages so far</span>${wants?`<span><i class="d"></i>Today's goal, ${wants}</span>`:''}`;
+  rows=h.map(([u,v])=>[`${String(u/60|0).padStart(2,'0')}:${String(u%60).padStart(2,'0')}`,v]);
+ }else{const N=TR==='w'?7:30,ds=Array.from({length:N},(_,i)=>t-N+1+i),v=ds.map(d=>o[toS(d)]||0),sum=v.reduce((p,q)=>p+q,0),bf=Array.from({length:N},(_,i)=>o[toS(t-2*N+1+i)]||0).reduce((p,q)=>p+q,0),need=P.live&&P.at<604&&P.t<=P.st+S.len-1?Math.ceil((604-P.was)/(P.st+S.len-P.t)):0,A=ax(Math.max(...v,need,10)),sw=PW/N,bw=Math.min(24,sw-2);g=A.g;if(sel===null||sel>=N)sel=N-1;const mx=v.indexOf(Math.max(...v));
+  let vl='';v.forEach((n,i)=>{const x=L+sw*i+(sw-bw)/2,y=A.y(n),r=Math.min(4,bw/2,B-y);if(n)g+=`<path class="br ${i===sel||i===N-1&&!n||!tapd?'':'dim'}" d="M${x} ${B}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${B}Z"/>`;if(n&&(N===7||i===sel||i===mx&&Math.abs(i-sel)>2))vl+=`<text class="v" x="${x+bw/2}" y="${y-5}" text-anchor="middle">${n}</text>`;
+   if(N===7||(N-1-i)%(sw<11?14:7)===0&&i>1)g+=`<text x="${x+bw/2}" y="${H-4}" text-anchor="${N===30&&i===N-1?'end':'middle'}">${N===7?fd(ds[i],{weekday:'short'}):fd(ds[i],{day:'numeric',month:'short'})}</text>`});
+  if(N===30){let q='',on=false;const f0=Math.min(...Object.keys(o).filter(k=>o[k]).map(toN));ds.forEach((d,i)=>{if(d<f0||d===t)return;let z=0,m=Math.min(7,d-f0+1);for(let j=0;j<m;j++)z+=o[toS(d-j)]||0;{q+=`${on?'L':'M'}${L+sw*(i+.5)} ${A.y(z/m)}`;on=true}});g+=`<path class="av" d="${q}"/>`}
+  if(need)g+=`<line class="gl" x1="${L}" x2="${W}" y1="${A.y(need)}" y2="${A.y(need)}"/>`;
+  g+=vl+ds.map((_,i)=>`<rect data-i="${i}" x="${L+sw*i}" y="0" width="${sw}" height="${H}" fill="transparent"/>`).join('');
+  const dif=sum-bf;say=`<b>${fd(ds[sel],{weekday:'long',day:'numeric',month:'long'})}: ${pn1(v[sel])}</b><br>${pn1(sum)} in the last ${N} days${bf?`, ${dif===0?'the same as':`${Math.abs(dif)} ${dif>0?'more':'fewer'} than`} the ${N} days before`:''}.`;
+  lg=`<span><i></i>Pages each day</span>${N===30?'<span><i class="a"></i>7-day average</span>':''}${need?`<span><i class="d"></i>Needed to finish on time, ${need}</span>`:''}`;rows=ds.map((d,i)=>[fd(d,{weekday:'short',day:'numeric',month:'short'}),v[i]]).reverse()}
+ $('tc').innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${say.replace(/<br>/g,' ').replace(/<[^>]*>/g,'').replace(/"/g,'')}">${g}</svg>`;$('tl').innerHTML=lg;$('ts').innerHTML=say;
+ $('tt').innerHTML=`<table><thead><tr><th>${TR==='t'?'Time':'Day'}</th><th>${TR==='t'?'Pages so far':'Pages'}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')||'<tr><td>Nothing yet</td><td>0</td></tr>'}</tbody></table>`};
+$('tm').onclick=e=>{const b=e.target.closest('button');if(b){TR=b.dataset.k;sel=null;tapd=0;chart()}};
+const tapB=e=>{const i=e.target.dataset?.i;if(i!=null&&+i!==sel){sel=+i;tapd=1;chart()}};$('tc').addEventListener('click',tapB);$('tc').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tapB(e)});
+addEventListener('resize',()=>chart());
+// A big step may be a new starting place, not a day's reading, so ask.
+let jn=0;const ask=n=>{jn=n;$('jq').hidden=n<=40;if(n>40)$('jqt').textContent=`You moved on ${n} pages. Did you read them all today?`};
+$('jy').onclick=()=>{$('jq').hidden=true};$('jno').onclick=()=>{S.bs[P.T]=(S.bs[P.T]||0)+jn;$('jq').hidden=true;go()};
 const ref=m=>`${NM[m[0]-1]} ${m[1]}${m[2]>m[1]?` to ${m[2]}`:''}`;
 const mean=()=>{const m=M[mi-1],r=`${m[0]}/${m[1]}${m[2]>m[1]?'-'+m[2]:''}`;$('mj').textContent=`Juz ${mi}${mi===P.j&&P.live?', today':''}`;$('mr').textContent=ref(m);$('mt').textContent=m[3];$('mx').textContent=m[4];$('mq').textContent=m[5];$('ml').href='https://quran.com/'+r;$('mf').href=`https://quran.com/${m[0]}:${m[1]}/tafsirs/en-tafisr-ibn-kathir`;if(document.activeElement!==$('note'))$('note').value=S.note[mi]||'';$('mok').checked=S.ok.includes(mi);
  $('all').innerHTML=M.map((x,i)=>`<li><button data-j="${i+1}"><b class="n">${i+1}</b><span>${x[3]}<br><span class="s">${S.note[i+1]?esc(S.note[i+1]):ref(x)}</span></span><span class="s">${S.ok.includes(i+1)?'Done':''}</span></button></li>`).join('')};
-const go=()=>{save();render();try{lsync()}catch(e){}};
+const go=()=>{calc();track();save();render();try{lsync()}catch(e){}};
 $('tasks').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const x=P.parts[i],id=e.target.id;S.log[P.T]=e.target.checked?x.b:x.a-1;if(S.log[P.T]===P.was)delete S.log[P.T];go();$(id)?.focus()};
-$('begin').onclick=()=>{S.on=true;S.start=toS(today());S.log={};go();scrollTo(0,0)};
+$('begin').onclick=()=>{keep('9999-12-31');S.on=true;S.start=toS(today());S.log={};S.bs={};go();scrollTo(0,0)};
 $('by').onclick=e=>{const b=e.target.closest('button');if(b){S.by=b.dataset.k;go()}};
 $('as').innerHTML=NM.map((x,i)=>`<option value="${i+1}">${i+1}. ${x}</option>`).join('');$('as').onchange=()=>{$('aa').max=AY[$('as').value-1];$('aa').value=''};
-const setTo=v=>{if(!P.live){S.on=true;S.start=toS(today())}for(const k in S.log)if(S.log[k]>v)S.log[k]=v;S.log[P.T]=v;go()};
+const setTo=v=>{const b4=P.at;if(!P.live){S.on=true;S.start=toS(today())}for(const k in S.log)if(S.log[k]>v)S.log[k]=v;S.log[P.T]=v;go();ask(v-b4)};
 $('seta').onclick=()=>{const s=+$('as').value,a=Math.round(+$('aa').value);if(!(a>=1&&a<=AY[s-1])){$('pst').textContent=`Enter an ayah from 1 to ${AY[s-1]}.`;return}const[t,w]=nx(s,a);$('aa').blur();setTo(t>114?604:pageOf(t,w)-1)};
-$('setpg').onclick=()=>{const v=Math.round(+$('pg').value);if($('pg').value===''||!(v>=0&&v<=604)){$('pst').textContent='Enter a page from 0 to 604.';return}if(!P.live){S.on=true;S.start=toS(today())}for(const k in S.log)if(S.log[k]>v)S.log[k]=v;S.log[P.T]=v;$('pg').blur();go()};
-const reS=v=>{S.start=v;S.on=true;S.log=Object.fromEntries(Object.entries(S.log).filter(([k])=>k>=v));go()};
+$('setpg').onclick=()=>{const v=Math.round(+$('pg').value);if($('pg').value===''||!(v>=0&&v<=604)){$('pst').textContent='Enter a page from 0 to 604.';return}$('pg').blur();setTo(v)};
+const reS=v=>{keep(v);S.start=v;S.on=true;S.log=Object.fromEntries(Object.entries(S.log).filter(([k])=>k>=v));go()};
 $('start').onchange=e=>{if(e.target.value)reS(e.target.value)};$('ram').onclick=()=>reS(nextR());$('now').onclick=()=>reS(toS(today()));
 const pk=(id,L,k)=>{$(id).innerHTML=L.map(x=>`<button data-k="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=k==='len'?+b.dataset.k:b.dataset.k;go()}}};pk('len',LEN,'len');pk('lvl',LV,'lvl');
 $('slots').innerHTML=SL.map((s,i)=>`<button data-i="${i}">${s}</button>`).join('');$('slots').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const n=+i,s=S.slots.includes(n)?S.slots.filter(x=>x!==n):[...S.slots,n].sort();if(s.length){S.slots=s;go()}};
@@ -292,7 +341,7 @@ twice('ldel','Tap again to remove me',async()=>{try{await rpc('k30_delete_me',{p
 {const q=new URLSearchParams(location.search).get('join');if(q&&/^[A-Za-z0-9]{6}$/.test(q)){L.pend=q.toUpperCase();lsave();history.replaceState(null,'',location.pathname+'#league')}}
 const lopen=()=>{lm('');if(L.secret){if(L.pend){$('lcode').value=L.pend}lmine()}else{lview();if(L.pend)lm(`Enter your name and country to join league ${L.pend}.`)}};
 const VW=['home','setup','plan','listen','meaning','league'],view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:'home';for(const x of VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='meaning'){mi=P.j;mean()}if(v==='league')lopen();scrollTo(0,0)};
-render();addEventListener('hashchange',view);view();lsync();
+render();addEventListener('hashchange',view);view();addEventListener('hashchange',()=>chart());chart();lsync();
 const roll=()=>{if(today()!==P.t)render()};setInterval(roll,60000);addEventListener('visibilitychange',roll);
 }</script><div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share Khatm30days</h3><p class="s" style="margin:6px 0 0">Invite others to read the whole Quran this month.</p><div class="g" id="shg"></div><button class="wide" id="shx" style="margin-top:12px">Close</button></div></div>
 <script>{const U="https://sultans-shield.github.io/khatm30days/",T="Read the whole Quran in a month, with its meaning. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
