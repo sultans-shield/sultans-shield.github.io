@@ -55,6 +55,14 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 .gap{display:block;width:calc(100% - 126px);margin-left:64px;min-height:44px;border:1px dashed var(--line);background:none;color:var(--soft);font-size:14px;text-align:left}
 .now{display:flex;align-items:center;gap:8px;color:var(--rose);font-size:14px;font-weight:700}.now::after{content:"";flex:1;height:2px;background:var(--rosebg)}
 .fab{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));margin-top:18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* Ramadan */
+.lb.mt{margin-top:16px}.rs{border-bottom:1px solid var(--line)}.rs>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:62px;padding:12px 0;cursor:pointer;list-style:none;font:700 20px/1.2 "Reem Kufi","Atkinson Hyperlegible",sans-serif}.rs>summary::-webkit-details-marker{display:none}.rs>summary span{font:400 14px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft);text-align:right}.rs>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin-right:4px;grid-column:3;grid-row:1}.rs[open]>summary::after{transform:rotate(225deg)}.rs>div{padding-bottom:20px}
+.rh{border-radius:18px;background:var(--deep);color:#fdf1ea;padding:20px;text-align:center;margin-top:14px}.rh b{display:block;font:700 40px/1.1 "Reem Kufi",sans-serif;color:#fff}.rh .s{color:#f1cdb9}
+.gl{padding:14px 0 14px 14px;border-left:6px solid;margin-top:14px}.gl b{display:block}.gl .ch{margin-top:8px}.gl form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.m30{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.m30 button{padding:0;min-height:46px;font-size:16px;position:relative}.m30 .f{background:#2f7a4f;border-color:#2f7a4f;color:#fff;font-weight:700}.m30 .x{border-style:dashed;border-color:var(--soft);color:var(--soft)}.m30 .o{border-color:var(--gold);border-width:2px}.m30 [aria-pressed=true]{outline:3px solid var(--rosebg);outline-offset:1px}
+.tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}.tt label,.tr label{font-size:14px;color:var(--soft)}.tt input,.tr input[type=time]{padding:6px 4px;text-align:center}
+.tr{padding:12px 0;border-bottom:1px solid var(--line)}.tr .g2{margin-top:8px}
+#plan input[type=time],#plan input[type=date]{width:100%}
 /* Sheet */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:620px;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.45)}dialog form{padding:20px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}dialog h3{margin:0}
 .hd{display:flex;justify-content:space-between;align-items:center}.hd button{width:48px;padding:0;font-size:22px;border:0;background:none}
@@ -76,6 +84,7 @@ textarea{font:inherit;color:var(--ink);width:100%;min-height:92px;border:1px sol
 
 <section id="home"><div class="v"><p class="ar ttl" lang="ar">وَقْت</p><h1>Waqt Reconnect</h1><p>Plan your day. Give everyone their due.</p>
 <div class="box" id="hN"></div>
+<div class="box" id="hR" hidden></div>
 <div class="box" id="hM"></div>
 <div class="hq"><p class="ar" lang="ar">فَأَعْطِ كُلَّ ذِي حَقٍّ حَقَّهُ</p><p>"So give everyone who has a right their right." Salman said this to Abu ad-Darda', and the Prophet ﷺ said: "Salman has spoken the truth." <a href="https://sunnah.com/bukhari:1968" target="_blank" rel="noopener">Bukhari 1968</a></p>
 <p>Looking after yourself and your family is itself a way of fulfilling the right of Allah, when it is done His way and for His sake.</p></div>
@@ -85,14 +94,19 @@ textarea{font:inherit;color:var(--ink);width:100%;min-height:92px;border:1px sol
 <dt>Those entrusted to you</dt><dd><a href="https://sunnah.com/bukhari:893" target="_blank" rel="noopener">Sahih al-Bukhari 893</a>: each of you is a guardian, and responsible for those in your care.</dd>
 <dt>Intention turns family life into reward</dt><dd><a href="https://sunnah.com/bukhari:55" target="_blank" rel="noopener">Sahih al-Bukhari 55</a></dd>
 <dt>Health and free time</dt><dd><a href="https://sunnah.com/bukhari:6412" target="_blank" rel="noopener">Sahih al-Bukhari 6412</a></dd>
-<dt>Morning dua</dt><dd><a href="https://sunnah.com/muslim:2723b" target="_blank" rel="noopener">Sahih Muslim 2723</a></dd></dl></details>
+<dt>Morning dua</dt><dd><a href="https://sunnah.com/muslim:2723b" target="_blank" rel="noopener">Sahih Muslim 2723</a></dd>
+<dt>The odd nights of the last ten</dt><dd><a href="https://sunnah.com/bukhari:2017" target="_blank" rel="noopener">Sahih al-Bukhari 2017</a> and <a href="https://sunnah.com/bukhari/32/11" target="_blank" rel="noopener">2024</a></dd>
+<dt>Dua for Laylat al-Qadr</dt><dd><a href="https://sunnah.com/tirmidhi:3513" target="_blank" rel="noopener">Jami' at-Tirmidhi 3513</a></dd>
+<dt>I'tikaf and sadaqat al-fitr (Hanafi)</dt><dd><a href="https://shamela.ws/book/21744/909" target="_blank" rel="noopener">Fath al-Qadir 2/389</a>, <a href="https://shamela.ws/book/124336/51" target="_blank" rel="noopener">Mukhtasar al-Quduri p. 61</a> and <a href="https://sunnah.com/bukhari:1503" target="_blank" rel="noopener">Sahih al-Bukhari 1503</a></dd>
+<dt>Making up fasts</dt><dd>Quran, <a href="https://quran.com/2/185" target="_blank" rel="noopener">al-Baqarah 2:185</a></dd></dl></details>
 </div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
 
 <section id="plan" hidden><div class="v"><h2>Plan</h2>
-<div class="day"><button data-dd="-1" aria-label="Day before">‹</button><div><b class="dn1"></b><span class="s dn2"></span></div><button data-dd="1" aria-label="Day after">›</button></div>
+<div class="seg mt" id="ps" role="group" aria-label="Choose a plan"><button data-p="d" aria-pressed="true">My day</button><button data-p="r" aria-pressed="false">My Ramadan</button></div>
+<div id="pR" hidden></div><div id="pD"><div class="day"><button data-dd="-1" aria-label="Day before">‹</button><div><b class="dn1"></b><span class="s dn2"></span></div><button data-dd="1" aria-label="Day after">›</button></div>
 <div id="pS"></div><div id="pE"></div><ul class="tl" id="tl"></ul>
 <button class="wide p fab" id="add">+ Add to this day</button>
-<p style="text-align:center"><button class="lk" id="sb">My salah times</button></p></div></section>
+<p style="text-align:center"><button class="lk" id="sb">My salah times</button></p></div></div></section>
 
 <section id="reflect" hidden><div class="v"><h2>Reflect</h2><p class="s">Before you sleep, look back over the day.</p>
 <div class="day"><button data-dd="-1" aria-label="Day before">‹</button><div><b class="dn1"></b><span class="s dn2"></span></div><button data-dd="1" aria-label="Day after">›</button></div>
@@ -174,13 +188,14 @@ const home=()=>{const k=today(),x=day(k),s=stat(x),m=nowM(),h=new Date().getHour
  if(!x.t.length)a=`<p class="k">Today</p><h3>Nothing planned yet</h3><p class="s">Start with your salah times, then fit the day around them.</p>${S.sal?'':'<button class="btn" id="h1">Add my salah times</button>'}<a class="btn ${S.sal?'':'o'}" href="#plan">Plan my day</a>`;
  else{const t=c||nx;a=`<p class="k">${c?'Now, until '+hm(c.s+c.u):nx?'Next, at '+hm(nx.s):'Today'}</p><h3>${t?esc(t.n):'Your plan is finished'}</h3><p class="s">${s.d} of ${s.n} done${c&&nx?' · then '+esc(nx.n)+' at '+hm(nx.s):''}</p><div class="four">${RT.map((r,i)=>`<div><i class="c${i}"></i><b>${du(s.by[i])}</b>${r[1]}</div>`).join('')}</div><a class="btn" href="#plan">Open today's plan</a>`}
  $('hN').innerHTML=a;if($('h1'))$('h1').onclick=salah;
+ const rc=rcount();$('hR').hidden=rc.n<-60||rc.n>S.rm.len+7;$('hR').innerHTML=`<p class="k">Plan my Ramadan</p><h3>${rc.n<1?rc.big+' '+rc.t:rc.n<=S.rm.len?'Day '+rc.n+' of '+S.rm.len:rc.big}</h3><p class="s">${rc.n<1?'Goals, a timetable and the last ten nights, ready before the moon is sighted.':rc.n<=S.rm.len?(S.rm.f[rc.n]===1?'Today\'s fast is marked.':'Mark today\'s fast and your goals.'):rc.t+'.'}</p><a class="btn o" id="h4" href="#plan">${rc.n<1?'Plan my Ramadan':'Open my Ramadan'}</a>`;$('h4').onclick=()=>{PV='r';RD=0};for(const a of $('hN').querySelectorAll('[href="#plan"]'))a.onclick=()=>{PV='d'};
  const ev=h>=18||h<4,rk=h<4?shift(k,-1):k,y=h<4?'yesterday':'today';
  $('hM').innerHTML=ev?(refl(S.d[rk]||{})?`<p class="k">This evening</p><h3>You have reflected on ${y}</h3><p class="s">Alhamdulillah. Rest well.</p>`:`<p class="k">This evening</p><h3>Four questions before you sleep</h3><p class="s">Look back over the day, thank Allah, and renew your intention.</p><a class="btn" id="h3" href="#reflect">Reflect on ${y}</a>`):`<p class="k">After Fajr</p><h3>${x.m?'The day is begun with dua':'Begin the day with dua'}</h3><p class="ar" lang="ar" style="color:#fff">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ</p><p class="s">We have reached the morning, and all dominion belongs to Allah. My Lord, I ask You for the good of this day and the good of what follows it. The morning form of the dua in <a href="https://sunnah.com/muslim:2723b" target="_blank" rel="noopener" style="color:inherit">Sahih Muslim 2723</a></p><button class="btn ${x.m?'o':''}" id="h2" aria-pressed="${!!x.m}">${x.m?'Dua and intention made ✓':'I have made dua and set my intention'}</button>`;
  if($('h3'))$('h3').onclick=()=>{C=rk};if($('h2'))$('h2').onclick=()=>{const o=own(k);o.m=o.m?0:1;save();home()}};
 // Plan
 const head=()=>{for(const e of document.querySelectorAll('.dn1'))e.textContent=nm(C);for(const e of document.querySelectorAll('.dn2'))e.textContent=at(C).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
 const prev=()=>{for(let i=1;i<15;i++){const x=S.d[shift(C,-i)];if(x&&x.t.some(t=>!t.p))return shift(C,-i)}return''};
-const plan=()=>{head();const x=day(C),s=stat(x),T=C===today(),m=nowM(),tot=s.pb.reduce((a,b)=>a+b,0);
+const plan=()=>{for(const b of $('ps').children)b.setAttribute('aria-pressed',b.dataset.p===PV);$('pD').hidden=PV!=='d';$('pR').hidden=PV!=='r';if(PV==='r')return ram();head();const x=day(C),s=stat(x),T=C===today(),m=nowM(),tot=s.pb.reduce((a,b)=>a+b,0);
  $('pS').innerHTML=s.n?`<div class="sum" aria-hidden="true">${s.pb.map((v,i)=>v?`<i class="c${i}" style="width:${v/tot*100}%"></i>`:'').join('')}</div><div class="lg">${RT.map((r,i)=>`<span><i class="c${i}"></i>${r[1]} ${s.pb[i]?du(s.pb[i]):'none'}</span>`).join('')}</div><p><b>${s.d} of ${s.n} done</b> <span class="s">· ${du(s.pm)} planned</span></p>`:'';
  const pv=x.t.some(t=>!t.p)?'':prev();
  $('pE').innerHTML=(!S.sal&&C>=today()?`<div class="card"><b>Start with salah</b><p class="s">Add the times you pray and they will hold each day in place.</p><button class="wide p" id="e1">Add my salah times</button></div>`:'')+(pv?`<button class="wide" id="e2">Copy tasks from ${nm(pv)==='Yesterday'&&C===today()?'yesterday':at(pv).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</button>`:'')+(!x.t.length?`<p class="s" style="margin-top:16px">Nothing planned for this day yet. Think of all four: Allah, yourself, your family and people.</p>`:'');
@@ -193,6 +208,77 @@ const plan=()=>{head();const x=day(C),s=stat(x),T=C===today(),m=nowM(),tot=s.pb.
  if(!mk&&x.t.length)out+=now;$('tl').innerHTML=out};
 $('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=day(C);if(b.dataset.g)return sheet(null,+b.dataset.g%1440,+b.dataset.l);const t=x.t.find(t=>t.id===+(b.dataset.c||b.dataset.e));if(!t)return;if(b.dataset.c){t.x=t.x===1?0:1;if(!t.x)delete t.a;save();go();const f=$('tl').querySelector(`[data-c="${t.id}"]`);if(f)f.focus({preventScroll:true})}else sheet(t)};
 for(const b of document.querySelectorAll('[data-dd]'))b.onclick=()=>{C=shift(C,+b.dataset.dd);go()};
+// Plan my Ramadan
+const GS=[["Quran every day","Taraweeh every night","Dua before iftar"],["Sleep early","Less time on my phone","Guard my tongue"],["Iftar together","Quran with my family","Dua with my children"],["Sadaqah every day","Feed someone fasting","Call a relative"]];
+const CK=["Make up any missed fasts","Work out my zakat","Book time off for the last ten nights","Ask my doctor about fasting, if I take medicine","Plan simple meals","Write my dua list"];
+const NP=["Taraweeh","Tahajjud","Quran","Dua","Sadaqah","Wake my family"];
+const WX=[["ill","Ill"],["trv","Travelling"],["per","Period or after birth"],["oth","Another reason"]];
+const TT=[["Tahajjud and dua",20,0],["Quran after Fajr",30,0],["Rest",30,1],["Dua before iftar",15,0],["Taraweeh",60,0]];
+const diff=(a,b)=>Math.round((at(b)-at(a))/864e5),dmy=k=>at(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+// The next 1 Ramadan in the Umm al-Qura calendar, as a first guess the user can change after the moon is sighted.
+const guess=()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'});for(let i=-29;i<360;i++){const k=shift(today(),i);if(/^9\/1$|^9\/1 /.test(f.format(at(k))))return k}}catch(e){}return'2027-02-08'};
+const fresh=o=>({st:guess(),len:30,g:[[],[],[],[]],ck:{},f:{},gd:{},np:[],nt:{},tm:{},owe:o||0});
+if(!obj(S.rm)||!/^\d{4}-\d\d-\d\d$/.test(S.rm.st)||!Array.isArray(S.rm.g)||S.rm.g.length!==4||!S.rm.g.every(Array.isArray))S.rm=fresh();
+for(const k of['ck','f','gd','nt','tm'])if(!obj(S.rm[k]))S.rm[k]={};if(!Array.isArray(S.rm.np))S.rm.np=[];if(S.rm.len!==29)S.rm.len=30;S.rm.owe=Math.max(0,+S.rm.owe||0);
+let PV='d',RD=0,RO=null;const missed=()=>Object.values(S.rm.f).filter(v=>v!==1).length;
+const rnow=()=>{if(diff(S.rm.st,today())>90)S.rm=fresh(Math.max(0,S.rm.owe+missed()-(S.rm.mu||0)));return diff(S.rm.st,today())+1};
+const rcount=()=>{const n=rnow(),L=S.rm.len;return n<1?{n,big:1-n,t:(1-n===1?'day':'days')+' to Ramadan'}:n<=L?{n,big:'Day '+n,t:'of '+L+', Ramadan'}:n===L+1?{n,big:'Eid Mubarak',t:'May Allah accept from us and from you'}:{n,big:'After Ramadan',t:'Keep one good habit going'}};
+const sec=(id,t,sm,h)=>`<details class="rs" data-s="${id}" ${RO.has(id)?'open':''}><summary>${t}<span>${sm}</span></summary><div>${h}</div></details>`;
+const tk=(a,v,on,t)=>`<button class="tick" data-${a}="${esc(v)}" aria-pressed="${!!on}"><i>✓</i><span><b>${esc(t)}</b></span></button>`;
+const ram=()=>{const c=rcount(),R=S.rm,n=c.n,L=R.len,T=today(),G=R.g.flat();
+ if(!RO)RO=new Set(n<1?['g']:n<=L?(n>=20?['d','n']:['d']):['e']);
+ if(RD<1||RD>L)RD=Math.max(1,Math.min(L,n));
+ const k=shift(R.st,RD-1),fu=k>T,f=R.f[RD],dg=R.gd[RD]||[],fd=Object.values(R.f).filter(v=>v===1).length,ms=Math.max(0,missed()+R.owe-(R.mu||0));
+ const goals=RT.map((r,i)=>`<div class="gl b${i}"><b>${r[0]}</b><div class="ch">${[...new Set([...GS[i],...R.g[i]])].map(g=>`<button data-g="${i}" data-v="${esc(g)}" aria-pressed="${R.g[i].includes(g)}">${esc(g)}</button>`).join('')}</div><form data-gf="${i}"><input maxlength="50" placeholder="Or write your own" aria-label="Your own goal: ${r[0]}" autocomplete="off"><button>Add</button></form></div>`).join('');
+ const dayc=`<p><b>Day ${RD}</b> <span class="s">· ${dmy(k)}</span></p>${fu?'<p class="s">This day has not come yet.</p>':`<div class="an" style="grid-template-columns:1fr 1fr"><button data-f="1" data-v="2" aria-pressed="${f===1}">I fasted</button><button data-f="0" data-v="0" aria-pressed="${f!==undefined&&f!==1}">I did not fast</button></div>${f!==undefined&&f!==1?`<p class="lb mt">Why? Only you can see this.</p><div class="ch">${WX.map(w=>`<button data-w="${w[0]}" aria-pressed="${f===w[0]}">${w[1]}</button>`).join('')}</div><p class="s">Added to your fasts to make up. ${f==='oth'?'If you broke a fast without a valid excuse, ask a scholar what is due.':'It does not count against you.'}</p>`:''}${G.length?`<p class="lb mt">My goals</p>${G.map(g=>tk('dg',g,dg.includes(g),g)).join('')}`:'<p class="s">Pick some in My goals and they will appear here each day.</p>'}`}<button class="wide" data-op="${k}">Open this day's plan</button>`;
+ const grid=`<div class="m30" role="group" aria-label="Days of Ramadan">${Array.from({length:L},(_,i)=>{const d=i+1,v=R.f[d];return`<button data-d="${d}" class="${v===1?'f':v!==undefined?'x':d>20&&d%2?'o':''}" aria-pressed="${d===RD}" aria-label="Day ${d}${v===1?', fasted':v!==undefined?', not fasted':''}">${v===1?'✓':d}</button>`}).join('')}</div><p class="s">Green: fasted. Dashed: not fasted. Thick border: the night before it is an odd night of the last ten.</p><p><b>${fd} fasted</b>${ms?` · <b>${ms} to make up</b>`:''}</p>${ms?`<button class="wide" id="mu">I have made one up</button><p class="s">Allah says to make up the same number on other days. <a href="https://quran.com/2/185" target="_blank" rel="noopener">al-Baqarah 2:185</a></p>`:''}`;
+ const tm=R.tm,pr=[['Days 1 to 10',0],['11 to 20',1],['21 to '+L,2]],ti=(a,l)=>`<p style="margin-top:16px"><b>${l}</b></p><div class="tt">${pr.map(p=>`<label>${p[0]}<input type="time" data-tt="${a}${p[1]}" value="${esc(tm[a+p[1]]||'')}"></label>`).join('')}</div>`;
+ const time=`<p class="s">Copy these from your masjid's Ramadan timetable. They move through the month, so there is one for each ten days.</p>${ti('s','Suhoor ends')}${ti('i','Iftar')}<div class="note"><b>These are for planning only</b>Stop eating and break your fast by your masjid's timetable for that day.</div>
+ <p style="margin-top:18px"><b>Add to every day</b></p><p class="s">Fill in a time for the ones you want. Leave the rest empty.</p>${TT.map((t,i)=>`<div class="tr"><b>${t[0]}</b><div class="g2"><label>Starts<input type="time" data-tt="t${i}" value="${esc(tm['t'+i]||'')}"></label><label>How long<select data-tu="${i}">${duo(+tm['u'+i]||t[1])}</select></label></div></div>`).join('')}
+ <button class="wide p" id="rf30">Put this in all ${L} days</button><p class="s" id="rfm" role="status">${R.ap?'Added to your days. Change it here and tap again to update them.':'Your salah times and repeating tasks, such as work, carry on as normal.'}</p>`;
+ const nights=`<div class="hq" style="margin-top:4px;max-width:none"><p class="ar" lang="ar" style="font-size:26px;line-height:1.7;margin:0;text-align:center;color:inherit">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p><p style="color:inherit">O Allah, You are Pardoning and You love to pardon, so pardon me. <a style="color:var(--rose)" href="https://sunnah.com/tirmidhi:3513" target="_blank" rel="noopener">Tirmidhi 3513</a></p></div>
+ <p class="s">The Prophet ﷺ told us to look for Laylat al-Qadr in the odd nights (<a href="https://sunnah.com/bukhari:2017" target="_blank" rel="noopener">Bukhari 2017</a>). In these ten nights he worked hard, stayed up in prayer and woke his family (<a href="https://sunnah.com/bukhari/32/11" target="_blank" rel="noopener">Bukhari 2024</a>).</p>
+ <p class="lb mt">What I will do each night</p><div class="ch">${NP.map(x=>`<button data-np="${x}" aria-pressed="${R.np.includes(x)}">${x}</button>`).join('')}</div>
+ <p class="lb mt">Tick each night you stood in prayer</p>${Array.from({length:L-20},(_,i)=>{const d=21+i,e=shift(R.st,d-2);return`<button class="tick" data-nt="${d}" aria-pressed="${!!R.nt[d]}" ${e>T?'disabled':''}><i>✓</i><span><b>Night ${d}${d%2?' · odd':''}</b>Evening of ${dmy(e)}</span></button>`}).join('')}
+ <p class="s">In Islam the night comes before its day, so night 21 begins at Maghrib after the 20th fast.</p>
+ ${tk('ck','itk',R.ck.itk,"I plan to do i'tikaf")}${R.ck.itk?`<p class="s">Be in the masjid before sunset on ${dmy(shift(R.st,19))}. In the Hanafi school, i'tikaf in the last ten is a stressed sunnah (<a href="https://shamela.ws/book/21744/909" target="_blank" rel="noopener">Fath al-Qadir</a>).</p>`:''}
+ ${tk('ck','fit',R.ck.fit,'Sadaqat al-fitr paid')}<p class="s">Pay it before the Eid prayer (<a href="https://sunnah.com/bukhari:1503" target="_blank" rel="noopener">Bukhari 1503</a>). It can be paid earlier in Ramadan (<a href="https://shamela.ws/book/124336/51" target="_blank" rel="noopener">al-Quduri</a>), which gives it time to reach people.</p>`;
+ const eid=`<p class="s">The deeds most loved by Allah are the regular ones, even if they are few (<a href="https://sunnah.com/bukhari:6465" target="_blank" rel="noopener">Bukhari 6465</a>). Pick one habit to carry on.</p>${G.length?`<div class="ch mt">${G.map(g=>`<button data-kp="${esc(g)}" aria-pressed="${R.kp===g}">${esc(g)}</button>`).join('')}</div>${R.kp?`<div class="g2 mt"><label>Every day at<input type="time" id="kt" value="${esc(R.kt||'')}"></label><label>How long<select id="ku">${duo(+R.ku||15)}</select></label></div><button class="wide p" id="kg">Add it to my days after Eid</button><p class="s" id="km" role="status">${R.kd?esc(R.kd)+' is in your daily plan after Eid.':''}</p>`:''}`:'<p class="s">Choose your goals first, then pick one here.</p>'}`;
+ const cd=CK.filter((_,i)=>R.ck[i]).length,parts={g:sec('g','My goals',G.length?G.length+' chosen':'Choose one or two for each',`<p class="s">One or two for each is enough. A few that you keep are better than many you drop.</p><p class="s" id="gm" role="alert" style="color:var(--rose)"></p>${goals}`),
+ c:sec('c','Before Ramadan',cd+' of '+CK.length,CK.map((x,i)=>tk('ck',i,R.ck[i],x)).join('')),
+ t:sec('t','My Ramadan day',R.ap?'In your plan':'Suhoor to Taraweeh',time),
+ d:sec('d',n>=1&&n<=L?'Fasts and goals':'The '+L+' days',fd+' fasted',(n>=1?dayc:'')+grid),
+ n:sec('n','The last ten nights','From '+dmy(shift(R.st,19)),nights),
+ e:sec('e','After Eid',R.kd?'1 habit kept':'Keep one habit',eid)};
+ const od=n<1?'gctdne':n<=L?(n>=20?'dngtec':'dgtnec'):'edngtc';
+ $('pR').innerHTML=`<div class="rh"><b>${c.big}</b><p>${c.t}</p>${n<1?`<p class="s">Expected ${dmy(R.st)}, if the moon is sighted</p>`:''}</div>
+ <div class="g2 mt"><label>First fast<input type="date" id="rs" value="${R.st}"></label><label>Days<select id="rl2"><option ${L===30?'selected':''}>30</option><option ${L===29?'selected':''}>29</option></select></label></div><p class="s">Change the first fast if your masjid announces a different day.</p>
+ ${[...od].map(x=>parts[x]).join('')}<p class="s" style="margin-top:18px">For your Quran and salah, use <a href="https://sultans-shield.github.io/khatm30days/" target="_blank" rel="noopener">Khatm30days</a> and <a href="https://sultans-shield.github.io/salahtracker/" target="_blank" rel="noopener">SalahTracker</a>. What you enter here stays on this phone.</p>`;
+ for(const d of $('pR').querySelectorAll('.rs'))d.ontoggle=()=>{d.open?RO.add(d.dataset.s):RO.delete(d.dataset.s)}};
+const keepF=(q,fn)=>{fn();save();ram();const e=q&&$('pR').querySelector(q);if(e)e.focus({preventScroll:true})};
+const tog=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+const drop=(test,from)=>{const id=S.rt.filter(test).map(r=>r.id);S.rt=S.rt.filter(r=>!id.includes(r.id));for(const k in S.d)if(k>=from)S.d[k].t=S.d[k].t.filter(t=>!id.includes(t.p)||t.x)};
+const fill=()=>{const R=S.rm,m=R.tm,T=today();drop(r=>r.rm,T);let c=0;const add=(n,s,u,r,a,b)=>{const f=shift(R.st,a),e=shift(R.st,b);S.rt.push({id:S.id++,n,s:((s%1440)+1440)%1440,u,r,w:'d',f:f<T?T:f,e,rm:1});c++};
+ for(const[i,a,b]of[[0,0,10],[1,10,20],[2,20,R.len]]){const x=mn(m['s'+i]),y=mn(m['i'+i]);if(shift(R.st,b)<=T)continue;if(Number.isFinite(x))add('Suhoor',x-30,30,1,a,b);if(Number.isFinite(y))add('Iftar',y,30,2,a,b)}
+ TT.forEach((t,i)=>{const x=mn(m['t'+i]);if(Number.isFinite(x)&&shift(R.st,R.len)>T)add(t[0],x,+m['u'+i]||t[1],t[2],0,R.len)});R.ap=c?1:0;for(const k in S.d)if(k>=T)day(k);return c};
+$('pR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const R=S.rm,q=b.dataset,cs=v=>CSS.escape(v);
+ if(q.g!==undefined){const i=+q.g;if(!R.g[i].includes(q.v)&&R.g[i].length>=2){$('gm').textContent='';$('gm').textContent='Two is enough for '+RT[i][0].replace('The','the')+'. Untick one first.';$('gm').scrollIntoView({block:'center'});return}keepF(`[data-g="${i}"][data-v="${cs(q.v)}"]`,()=>{R.g[i]=tog(R.g[i],q.v)})}
+ else if(q.ck)keepF(`[data-ck="${q.ck}"]`,()=>{R.ck[q.ck]=R.ck[q.ck]?0:1});
+ else if(q.d)keepF(`[data-d="${q.d}"]`,()=>{RD=+q.d});
+ else if(q.f)keepF(`[data-f="${q.f}"]`,()=>{const c=R.f[RD];if(q.f==='1'){if(c===1)delete R.f[RD];else R.f[RD]=1}else if(c!==undefined&&c!==1)delete R.f[RD];else R.f[RD]='no'});
+ else if(q.w)keepF(`[data-w="${q.w}"]`,()=>{R.f[RD]=q.w});
+ else if(q.dg)keepF(`[data-dg="${cs(q.dg)}"]`,()=>{R.gd[RD]=tog(R.gd[RD]||[],q.dg)});
+ else if(q.np)keepF(`[data-np="${q.np}"]`,()=>{R.np=tog(R.np,q.np)});
+ else if(q.nt)keepF(`[data-nt="${q.nt}"]`,()=>{R.nt[q.nt]=R.nt[q.nt]?0:1});
+ else if(q.kp)keepF(`[data-kp="${cs(q.kp)}"]`,()=>{R.kp=R.kp===q.kp?'':q.kp});
+ else if(q.op){C=q.op;PV='d';plan();scrollTo(0,0)}
+ else if(b.id==='mu')keepF('#mu',()=>{R.mu=(R.mu||0)+1});
+ else if(b.id==='rf30'){const c=fill();save();ram();$('rfm').textContent=c?'Done. Tap a day below to see its plan.':'Fill in at least one time first.'}
+ else if(b.id==='kg'){const s=mn(R.kt);if(!Number.isFinite(s)){$('km').textContent='Choose a time first.';return}const T=today(),ed=shift(R.st,R.len+1);drop(r=>r.kp,T);S.rt.push({id:S.id++,n:R.kp,s,u:+R.ku||15,r:Math.max(0,R.g.findIndex(a=>a.includes(R.kp))),w:'d',f:ed<T?T:ed,kp:1});R.kd=R.kp;for(const k in S.d)if(k>=T)day(k);save();ram()}};
+$('pR').addEventListener('submit',e=>{e.preventDefault();const i=+e.target.dataset.gf,v=e.target.querySelector('input').value.trim();if(!v)return;const R=S.rm;if(R.g[i].includes(v))return;if(R.g[i].length>=2){$('gm').textContent='Two is enough for '+RT[i][0].replace('The','the')+'. Untick one first.';$('gm').scrollIntoView({block:'center'});return}keepF(`[data-gf="${i}"] input`,()=>{R.g[i].push(v)})});
+$('pR').addEventListener('change',e=>{const t=e.target,R=S.rm;if(t.dataset.tt){R.tm[t.dataset.tt]=t.value;save()}else if(t.dataset.tu){R.tm['u'+t.dataset.tu]=+t.value;save()}else if(t.id==='kt'){R.kt=t.value;save()}else if(t.id==='ku'){R.ku=+t.value;save()}
+ else if(t.id==='rs'||t.id==='rl2'){if(t.id==='rs'){if(!t.value)return;R.st=t.value}else R.len=+t.value;if(R.ap)fill();RD=0;save();ram()}});
+const setP=v=>{PV=v;plan()};$('ps').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setP(b.dataset.p)};
 // Add or change a task
 let E=null,fr=0;const DU=[5,10,15,20,30,45,60,75,90,120,150,180,240,300,360,420,480,540,600];
 const duo=(v,l)=>[...new Set([...DU,v])].filter(n=>n>0).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===v?'selected':''}>${du(n)}</option>`).join('');
@@ -238,7 +324,7 @@ const reflect=()=>{head();const x=day(C),s=stat(x),q=x.q||[];if(C>today()){$('rf
  $('rf').innerHTML=RT.map((r,i)=>`<div class="q" style="--c:var(--r${i})"><p class="ar" lang="ar">${r[2]}</p><b id="q${i}">${r[3]}</b><p class="s">${s.n?(s.pb[i]?`${du(s.by[i])} done of ${du(s.pb[i])} planned.`:'Nothing was planned for this.')+' ':''}${r[4]}</p><div class="an" role="group" aria-labelledby="q${i}">${[[2,'Yes'],[1,'Partly'],[0,'Not yet']].map(([v,l])=>`<button data-i="${i}" data-v="${v}" aria-pressed="${q[i]===v}">${l}</button>`).join('')}</div></div>`).join('')+
  `<h3>Then close the day</h3>${[['a','Alhamdulillah','For whatever I managed today.'],['b','Astaghfirullah','For where I drifted.'],['c','I renew my intention','To try again tomorrow, in sha Allah.']].map(([k,b,t])=>`<button class="tick" data-k="${k}" aria-pressed="${!!(x.o&&x.o[k])}"><i>✓</i><span><b>${b}</b>${t}</span></button>`).join('')}
  <label class="mt">One thing to do better tomorrow<textarea id="nt" maxlength="500" placeholder="Only you can see this">${esc(x.w||'')}</textarea></label>${refl(x)?`<div class="note"><b>Reflection saved</b>May Allah accept it. <a href="#plan" id="tm">Plan tomorrow</a></div>`:''}`;
- $('nt').oninput=()=>{own(C).w=$('nt').value;save()};if($('tm'))$('tm').onclick=()=>{C=shift(C,1)}};
+ $('nt').oninput=()=>{own(C).w=$('nt').value;save()};if($('tm'))$('tm').onclick=()=>{C=shift(C,1);PV='d'}};
 $('rf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=own(C);let f;if(b.dataset.k){o.o=o.o||{};o.o[b.dataset.k]=o.o[b.dataset.k]?0:1;f=`[data-k="${b.dataset.k}"]`}else{const i=+b.dataset.i,v=+b.dataset.v;o.q=o.q||[null,null,null,null];o.q[i]=o.q[i]===v?null:v;f=`[data-i="${i}"][data-v="${v}"]`}save();reflect();$('rf').querySelector(f).focus({preventScroll:true})};
 // Progress
 const prog=()=>{const T=today(),ks=[...Array(N)].map((_,i)=>shift(T,i-N+1)),X=ks.map(k=>k===T?day(k):S.d[k]||{t:[]}),st=X.map(stat),sm=f=>st.reduce((a,s)=>a+f(s),0),n=sm(s=>s.n),d=sm(s=>s.d);
