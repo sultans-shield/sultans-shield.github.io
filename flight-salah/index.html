@@ -41,21 +41,21 @@ h1{font-size:42px}#home p{max-width:34ch}#hero{width:100%;max-width:380px;displa
 <section id="home"><div class="v"><h1>Flight Salah</h1><p>When each prayer starts and ends on your flight, and which way to face.</p>
 <svg id="hero" viewBox="0 0 380 210" role="img" aria-label="A plane flying past the setting sun"><circle cx="286" cy="72" r="32" fill="#ffd9a0"/><path d="M40 168Q190-30 340 168" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="40" cy="168" r="9" fill="#f07b98"/><circle cx="340" cy="168" r="9" fill="#f07b98"/><path d="M0 210Q190 138 380 210Z" fill="#1d2f66"/><path transform="translate(176 70) rotate(76) scale(1.5)" d="M0-34C4-34 6-26 6-18V-8L34 10V17L6 8V22L14 29V34L0 30L-14 34V29L-6 22V8L-34 17V10L-6-8V-18C-6-26-4-34 0-34Z" fill="#fff"/></svg>
 <div class="go2"><a href="#flight" id="h1b">Add my flight</a><a href="#times" id="h2b">See an example</a></div><div id="mine"></div>
-<details class="srcs"><summary>Sources</summary><dl><dt>When each prayer begins</dt><dd>Hanafi definitions from <a href="https://shamela.ws/book/12117/51" target="_blank" rel="noopener">Nur al-Idah</a> and <a href="https://shamela.ws/book/11993/189" target="_blank" rel="noopener">Hashiyat al-Tahtawi</a></dd><dt>Praying on a ship</dt><dd><a href="https://shamela.ws/book/12117/105" target="_blank" rel="noopener">Nur al-Idah</a> and <a href="https://shamela.ws/book/11993/443" target="_blank" rel="noopener">Hashiyat al-Tahtawi</a></dd><dt>Times and Qibla</dt><dd>Calculated from the sun’s position and the Ka’bah’s location, not taken from a book</dd></dl></details></div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
+<details class="srcs"><summary>Sources</summary><dl><dt>When each prayer begins</dt><dd>Hanafi definitions from <a href="https://shamela.ws/book/12117/51" target="_blank" rel="noopener">Nur al-Idah</a> and <a href="https://shamela.ws/book/11993/189" target="_blank" rel="noopener">Hashiyat al-Tahtawi</a></dd><dt>Praying on a ship</dt><dd><a href="https://shamela.ws/book/12117/105" target="_blank" rel="noopener">Nur al-Idah</a> and <a href="https://shamela.ws/book/11993/443" target="_blank" rel="noopener">Hashiyat al-Tahtawi</a></dd><dt>Fasting on a flight</dt><dd>Ibn Abidin, Radd al-Muhtar <a href="https://shamela.ws/book/21613/1076" target="_blank" rel="noopener">2/420</a> and <a href="https://shamela.ws/book/21613/1087" target="_blank" rel="noopener">2/431</a>, and Ibn Nujaym, <a href="https://shamela.ws/book/12227/707" target="_blank" rel="noopener">al-Bahr al-Ra'iq 2/304</a></dd><dt>Times and Qibla</dt><dd>Calculated from the sun’s position and the Ka’bah’s location, not taken from a book</dd></dl></details></div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
 
 <style>
 form{display:grid;gap:14px;margin-top:18px}.two{display:grid;grid-template-columns:11fr 9fr;gap:10px}.ac{position:relative}fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:6px}
 label.ck{display:flex;gap:12px;align-items:center;font-size:17px;color:var(--ink);min-height:48px}label.ck input{flex:none;width:26px}
 ul[role=listbox]{position:absolute;z-index:6;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}ul[role=listbox] li{padding:10px 12px;min-height:46px;border-radius:8px;cursor:pointer}ul[role=listbox] li small{margin-left:6px;font-size:14px;color:var(--soft)}ul[role=listbox] li[aria-selected=true],ul[role=listbox] li:hover{background:light-dark(#e9ebf8,#2c3466)}
 #err{color:var(--rose);font-weight:700;margin:0}#err:empty{display:none}.hint{display:block;margin-top:4px;min-height:22px}details.set>div{display:grid;gap:14px}code{font-size:15px}
-</style>
-<section id="flight" hidden><div class="v"><h2>Your flight</h2><p>Use the times on your ticket.</p>
-<form id="fm">
+.lg{margin-top:14px}.lg button{min-height:44px}.lay{margin-top:14px}.lay ul,.fst ul{margin:8px 0 0;padding-left:20px}.fst dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:12px 0 0}.fst dt{color:var(--soft)}.fst dd{margin:0}.fst dd span{display:block}details.fst{margin-top:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:4px 16px}details.fst[open]{padding-bottom:16px}details.fst summary{color:var(--ink);font-weight:700}.fst .one{padding:14px 0;border-top:1px solid var(--line)}</style>
+<section id="flight" hidden><div class="v"><h2>Your flight</h2><p>Use the times on your ticket.</p><div class="chips lg" hidden></div>
+<form id="fm" novalidate>
 <div><label>From<span class="ac"><input id="from" autocomplete="off" value="LHR" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="fromL"><ul id="fromL" role="listbox" hidden></ul></span></label><span class="s hint" id="fromN"></span></div>
 <fieldset><legend>Departs, local time there</legend><div class="two"><input type="date" id="dd" aria-label="Departure date"><input type="time" id="dt" value="11:25" aria-label="Departure time"></div></fieldset>
 <div><label>To<span class="ac"><input id="to" autocomplete="off" value="SIN" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="toL"><ul id="toL" role="listbox" hidden></ul></span></label><span class="s hint" id="toN"></span></div>
 <fieldset><legend>Arrives, local time there</legend><div class="two"><input type="date" id="ad" aria-label="Arrival date"><input type="time" id="at" value="08:05" aria-label="Arrival time"></div><span class="s hint" id="adN"></span></fieldset>
-<p id="err" role="alert"></p><button type="submit" class="p" style="min-height:56px;border-radius:14px">Work out my prayers</button>
+<p id="err" role="alert"></p><button type="submit" class="p" style="min-height:56px;border-radius:14px">Work out my prayers</button><button type="button" id="addL">Add a connecting flight</button><button type="button" id="delL" hidden>Remove this flight</button>
 <details class="set"><summary>Calculation settings</summary><div>
 <label>Asr starts when a shadow is<select id="asr"><option value="2">Twice the object's length (Hanafi)</option><option value="1">The object's length (Shafi'i, Maliki, Hanbali)</option></select></label>
 <div><div class="two" style="grid-template-columns:1fr 1fr"><label>Fajr sun angle<input type="number" id="fa" value="18" step="0.5" min="10" max="20"></label><label>Isha sun angle<input type="number" id="ia" value="18" step="0.5" min="10" max="20"></label></div><span class="s hint">How far the sun is below the horizon. 18° means true dawn, and the white glow fully gone (Abu Hanifa).</span></div>
@@ -70,13 +70,13 @@ ul[role=listbox]{position:absolute;z-index:6;left:0;right:0;top:100%;margin:4px 
 .ends{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft)}.ends span:last-child{text-align:right}
 .w{padding:18px 0;border-bottom:1px solid var(--line)}.w h4{font:700 24px/1.2 "Reem Kufi","Atkinson Hyperlegible",sans-serif;margin:0 0 8px;display:flex;gap:10px;align-items:center}.dot{width:16px;height:16px;border-radius:50%;flex:none}.w dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:12px 0 0}.w dt{color:var(--soft)}.w dd{margin:0}.w dd span{display:block}.w button{margin-top:14px}.none{color:var(--soft)}
 </style>
-<section id="times" hidden><div class="v"><h2>Your prayers</h2><div id="out"></div></div></section>
+<section id="times" hidden><div class="v"><h2>Your prayers</h2><div class="chips lg" hidden></div><div id="out"></div></div></section>
 
 <style>
 #dial{display:block;width:100%;max-width:340px;margin:18px auto 0}#qs{text-align:center;font-size:22px;font-weight:700;margin:12px 0 0;line-height:1.3}#qd{text-align:center}input[type=range]{width:100%;padding:0;min-height:48px;border:0;background:none;accent-color:var(--rosebg)}
 .lk{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:60px}.lk svg{flex:none;width:44px;height:44px}.lk b{display:block;color:var(--rose)}
 </style>
-<section id="qibla" hidden><div class="v"><h2>Which way to face</h2><p id="qr"></p>
+<section id="qibla" hidden><div class="v"><h2>Which way to face</h2><div class="chips lg" hidden></div><p id="qr"></p>
 <div class="chips" id="qc" style="margin-top:14px"></div>
 <svg id="dial" viewBox="0 0 300 300" role="img" aria-labelledby="qs"></svg><p id="qs" role="status"></p><p class="s" id="qd"></p>
 <label style="margin-top:18px">Or slide to any point in the flight<input type="range" id="sl" min="0" max="1000" value="500"></label>
@@ -88,7 +88,7 @@ ul[role=listbox]{position:absolute;z-index:6;left:0;right:0;top:100%;margin:4px 
 </div></section>
 
 <style>table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:15px;line-height:1.3}thead span,td span{display:block;font-size:14px;color:var(--soft);font-weight:400}td{font-variant-numeric:tabular-nums}td:nth-child(4),thead th:nth-child(4){padding-left:10px}td:nth-child(3),thead th:nth-child(3){background:light-dark(#e9ebf8,#262d58);padding-left:10px}</style>
-<section id="ground" hidden><div class="v"><h2>On the ground</h2><p>Start times at each airport on the day you are there, next to what happens on your flight.</p><div id="gt"></div>
+<section id="ground" hidden><div class="v"><h2>On the ground</h2><p>Start times at each airport on the day you are there, next to what happens on your flight.</p><div class="chips lg" hidden></div><div id="gt"></div>
 <h3>Why they differ</h3><p>Flying west, you chase the sun, so the day lasts longer. Flying east, you meet it, so prayers come round faster. High up, you also see the sun for longer than people below you do.</p><p>So don't use ground times in the air. Use the ones for your flight.</p>
 <h3>How the times are worked out</h3><p>The app assumes the plane flies the shortest route at a steady speed, climbing at the start and descending at the end. For every minute, it checks the height of the sun where the plane is.</p><p>Real routes, winds and delays change things. Allow 10 to 15 minutes either side, and go by what you see out of the window where you can.</p><p class="s">These are calculated times, not religious rulings.</p></div></section>
 <nav aria-label="Main"><div><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#flight"><svg viewBox="0 0 24 24"><path d="M3 13l18-9-6 17-4-7z"/></svg>Flight</a><a href="#times"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Times</a><a href="#qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Qibla</a><a href="#ground"><svg viewBox="0 0 24 24"><path d="M12 21c4-5 6-8 6-11a6 6 0 00-12 0c0 3 2 6 6 11z"/><circle cx="12" cy="10" r="2"/></svg>Ground</a></div></nav>
@@ -320,7 +320,8 @@ function relDesc(r){r=((r+540)%360)-180;const a=Math.abs(r),clock=Math.round(((r
  const side=a<12?'straight ahead of you':a>168?'directly behind you':Math.round(a)+'° '+(r>0?'right':'left')+' of the nose'+(a>100?', behind the wing':'');
  return clock+" o'clock — "+side}
 
-let F=null,saved=false,OFF='Take a screenshot of this before you fly.';
+const FI=['from','to','dd','dt','ad','at'],MAXL=3,vals=()=>FI.map(i=>$(i).value),fill=v=>FI.forEach((i,k)=>{$(i).value=v[k]||''});
+let legs=[],cur=0,F=null,saved=false,OFF='Take a screenshot of this before you fly.';
 // Offline copy, on the live site only.
 if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{OFF='This page is saved on your phone, so it opens without Wi-Fi. Open it once on the day you fly to be sure, and take a screenshot as a backup.';for(const e of document.querySelectorAll('.ofl'))e.textContent=OFF}).catch(()=>{});
 const ap=x=>x.code||'',Z=(t,z,c)=>`${tf(t,z)} ${esc(c)}`;
@@ -341,7 +342,7 @@ function run(store){
  $('adN').textContent=moved?`Moved to ${tf(arr,B.tz).split(' ')[0]} ${$('ad').value.split('-').reverse().join('/')}, because that time was before take-off.`:'';
  lastDd=$('dd').value;
  if(len>30*H)return bad('That flight is longer than 30 hours. Check the dates.');
- if(store){saved=true;try{localStorage.setItem('flightSalah',JSON.stringify(['from','to','dd','dt','ad','at'].map(i=>$(i).value)));localStorage.setItem('flightSalahSet',JSON.stringify([$('asr').value,$('fa').value,$('ia').value,$('dip').checked,$('cru').value]))}catch(x){}}
+ if(store){saved=true;legs[cur]=vals();try{localStorage.setItem('flightSalah',JSON.stringify(legs[0]));localStorage.setItem('flightSalahMore',JSON.stringify(legs.slice(1)));localStorage.setItem('flightSalahSet',JSON.stringify([$('asr').value,$('fa').value,$('ia').value,$('dip').checked,$('cru').value]))}catch(x){}}
 
  const path=gc(A,B),climb=Math.min(25*6e4,len*.3),desc=Math.min(30*6e4,len*.3);
  const fpos=t=>{const f=Math.min(1,Math.max(0,(t-dep)/len)),p=path(f);p.h=opt.cru*Math.max(0,Math.min(1,(t-dep)/climb,(arr-t)/desc));return p};
@@ -349,11 +350,45 @@ function run(store){
  const before=scan(dep-36*H,dep,()=>gA,12e4),last=before[before.length-1];
  const inF=scan(dep,arr,fpos,6e4);
  const next=scan(arr,arr+30*H,()=>gB,12e4)[0];
- const wins=[];let cur=last||{name:'unknown',t:dep};
- for(const ev of inF){wins.push({name:cur.name,s:cur.t,e:ev.t});cur=ev}
- wins.push({name:cur.name,s:cur.t,e:next?next.t:arr});
+ const wins=[];let cw=last||{name:'unknown',t:dep};
+ for(const ev of inF){wins.push({name:cw.name,s:cw.t,e:ev.t});cw=ev}
+ wins.push({name:cw.name,s:cw.t,e:next?next.t:arr});
  for(const w of wins){const s0=Math.max(w.s,dep),e0=Math.min(w.e,arr),x=Math.min(Math.max(s0,dep+20*6e4),e0-5*6e4);w.sug=x>s0?x:s0;w.air=e0-s0}
- F={A,B,dep,arr,len,fpos,wins,inF,next};show();return true}
+ F={A,B,dep,arr,len,fpos,wins,inF,next,dd:$('dd').value,ad:$('ad').value,i:cur};F.trip=trip();show();chips();return true}
+
+// Every saved flight as {A,B,dep,arr,fpos}; the one on show uses what was just worked out.
+function trip(){if(!saved)return[F];return legs.map((v,i)=>{if(i===F.i)return F;const A=place(v[0]),B=place(v[1]);if(!A||!B)return null;A.code=A.code||'Start';B.code=B.code||'End';const dep=zoned(v[2],v[3],A.tz),arr=zoned(v[4],v[5],B.tz),len=arr-dep;if(!(len>0))return null;
+ const path=gc(A,B),climb=Math.min(25*6e4,len*.3),desc=Math.min(30*6e4,len*.3);
+ return{A,B,dep,arr,len,i,fpos:t=>{const f=Math.min(1,Math.max(0,(t-dep)/len)),p=path(f);p.h=opt.cru*Math.max(0,Math.min(1,(t-dep)/climb,(arr-t)/desc));return p}}}).filter(Boolean)}
+const ground=P=>({lat:P.lat,lon:P.lon,h:0});
+function chips(){const n=legs.length,on=saved&&(n>1||cur>=n),b=(i,t,c)=>`<button type="button" data-leg="${i}" aria-pressed="${i===c}">${t}</button>`,nm=v=>{const A=place(v[0]),B=place(v[1]);return`${esc(A?.code||'Start')} to ${esc(B?.code||'End')}`};
+ for(const e of document.querySelectorAll('.lg')){const fl=!!e.closest('#flight'),k=on&&(fl||n>1);e.hidden=!k;e.innerHTML=k?legs.map((v,i)=>b(i,nm(v),fl?cur:F.i)).join('')+(fl&&cur>=n?b(n,'New flight',cur):''):''}
+ $('addL').hidden=!saved||n>=MAXL||cur>=n;$('delL').hidden=!saved||(n<2&&cur<n);$('delL').textContent=cur>=n?'Cancel this flight':'Remove this flight'}
+function pickLeg(i){if(!$('flight').hidden&&cur<legs.length&&vals().join()!==legs[cur].join()&&!run(true))return;cur=i;fill(legs[i]);run(false)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-leg]');if(b&&+b.dataset.leg<legs.length)pickLeg(+b.dataset.leg)});
+$('addL').onclick=()=>{if(!run(true))return;const p=legs[legs.length-1],P=place(p[1]),o=parts(zoned(p[4],p[5],P.tz)+2*H,P.tz);cur=legs.length;fill([p[1],'',`${o.year}-${o.month}-${o.day}`,`${o.hour}:${o.minute}`,`${o.year}-${o.month}-${o.day}`,'']);$('fromN').textContent=P.name;$('toN').textContent='';$('adN').textContent='';$('err').textContent='';lastDd=$('dd').value;chips();scrollTo(0,0);$('to').focus()};
+$('delL').onclick=()=>{if(cur<legs.length)legs.splice(cur,1);cur=Math.max(0,Math.min(cur,legs.length)-1);fill(legs[cur]);run(true);scrollTo(0,0)};
+
+// Time on the ground between this flight and the next one
+function layover(){const k=F.trip.indexOf(F),N=F.trip[k+1];if(!N)return'';const P=F.B,gap=N.dep-F.arr,t=x=>Z(x,P.tz,P.code),h='<h3>Between flights</h3>';
+ if(gap<0)return`${h}<div class="re lay"><b>Check your dates</b><p>Your next flight leaves before this one lands.</p></div>`;
+ if(dist(P,N.A)>150)return`${h}<p>Your next flight leaves from ${esc(N.A.name)}. Use local prayer times until then.</p>`;
+ if(gap>24*H)return`${h}<p>You are in ${esc(P.name)} for over a day, so use local prayer times there.</p>`;
+ const ev=scan(F.arr-36*H,N.dep+30*H,()=>ground(P),12e4),w=[];ev.forEach((x,i)=>{const e=ev[i+1];if(e&&x.name!=='sunrise'&&e.t>F.arr&&x.t<N.dep)w.push([x,e.t])});
+ return`${h}<p>${dur(gap)} on the ground at ${esc(P.name)}. ${w.length?'These prayers are in time while you are there:':'No fard prayer is due while you are there.'}</p>${w.length?`<table class="lt"><thead><tr><th></th><th>Starts</th><th>Ends</th></tr></thead><tbody>${w.map(([x,e])=>`<tr><th scope="row">${NAME[x.name]}</th><td>${x.t<F.arr?'Before you land':t(x.t)}</td><td>${e>N.dep?'After take-off<span>See your next flight for the time</span>':t(e)}</td></tr>`).join('')}</tbody></table><p class="s">Local times on the ground. Allow time for the queue at security and boarding.</p>`:''}`}
+
+// Fasting: follow the traveller through the whole trip and pair each dawn with the next sunset
+function fasts(){const T=F.trip,a=T[0],z=T.at(-1);for(let i=1;i<T.length;i++)if(T[i].dep<T[i-1].arr)return null;
+ const at=t=>{if(t<a.dep)return ground(a.A);for(let i=0;i<T.length;i++){if(t<=T[i].arr)return t>=T[i].dep?T[i].fpos(t):ground(T[i-1].B)}return ground(z.B)};
+ const s0=F.dep-60*H,ev=scan(s0,F.arr+36*H,at,6e4),out=[];let f=null,rise=false,end=null;
+ for(const x of ev){if(x.name==='fajr'){if(f===null)f=x.t}else if(x.name==='sunrise')rise=true;else if(x.name==='maghrib'){if(rise||f!==null||!end)out.push(end={s:f,e:x.t});else end.again=x.t;f=null;rise=false}}
+ return out.filter(x=>x.e>F.dep&&(x.s??x.e-12*H)<F.arr||x.again>F.dep&&x.again<F.arr)}
+function where(t){for(const x of F.trip)if(t>=x.dep&&t<=x.arr)return[`${Z(t,x.A.tz,x.A.code)}<span class="s">${Z(t,x.B.tz,x.B.code)}</span>`,`In the air, ${dur(t-x.dep)} into ${F.trip.length>1?`${esc(x.A.code)} to ${esc(x.B.code)}`:'the flight'}`];
+ let P=F.trip[0].A;for(const x of F.trip)if(t>x.arr)P=x.B;return[Z(t,P.tz,P.code),`On the ground at ${esc(P.name.split(',')[0])}`]}
+function fasting(){const L=fasts(),open=$('fst')?.open?' open':'';if(!L)return'';const row=(k,t)=>{const[a,b]=where(t);return`<dt>${k}</dt><dd>${a}<span class="s">${b}</span></dd>`};
+ return`<details class="fst" id="fst"${open}><summary>Fasting on this trip?</summary>${L.length?L.map(x=>`<div class="one"><dl>${x.s===null?'<dt>Begins</dt><dd>Dawn could not be worked out this far north or south. Use your local timetable.</dd>':row('Begins',x.s)}${row('Ends',x.e)}${x.s===null?'':`<dt>Length</dt><dd>${dur(x.e-x.s)}</dd>`}</dl>${x.again?`<p class="s">You may see the sun again after take-off, until about ${where(x.again)[0].split('<')[0]}. Ask a scholar beforehand what to do.</p>`:''}</div>`).join(''):'<div class="one">No fast begins or ends around this flight.</div>'}
+ <div class="one"><b>Go by the sun you can see</b><p>Someone on a high place does not break the fast until the sun sets for them, even if people below already have.</p><p>Stop eating at least 15 minutes before the start shown, as flights vary.</p></div>
+ <div class="one"><b>If you are travelling</b><p>In the Hanafi school a traveller may leave the fast and make it up later, though fasting is better if it causes no harm. If dawn came while you were still at home, complete that day's fast.</p><p class="s">Radd al-Muhtar <a href="https://shamela.ws/book/21613/1076" target="_blank" rel="noopener">2/420</a>, <a href="https://shamela.ws/book/21613/1087" target="_blank" rel="noopener">2/431</a>, al-Bahr al-Ra'iq <a href="https://shamela.ws/book/12227/707" target="_blank" rel="noopener">2/304</a>. Ask a scholar you trust about your own case.</p></div></details>`}
 
 function show(){
  const{A,B,dep,arr,len,fpos,wins,inF}=F,T2=t=>`${Z(t,A.tz,A.code)}<span class="s">${Z(t,B.tz,B.code)}</span>`,pw=wins.filter(w=>w.name!=='sunrise'&&w.name!=='unknown');
@@ -368,14 +403,14 @@ function show(){
   const pre=w.s<dep,post=w.e>arr,n=NAME[w.name],v=pre&&post?'Before boarding, on board or after landing':pre?'Before boarding, or on board':post?'On board, or after landing':'Pray on board';
   return`<div class="w"><h4><span class="dot" style="background:${COL[n]}"></span>${n}</h4><span class="tag ${!pre&&!post?'f':''}">${v}</span>${now>=Math.max(w.s,dep)&&now<Math.min(w.e,arr)?' <span class="tag">Now</span>':''}
 <dl><dt>Starts</dt><dd>${pre?`${Z(w.s,A.tz,A.code)}<span class="s">Before take-off</span>`:`${T2(w.s)}<span class="s">${dur(w.s-dep)} into the flight</span>`}</dd><dt>Ends</dt><dd>${post?`${Z(w.e,B.tz,B.code)}<span class="s">After landing</span>`:`${T2(w.e)}<span class="s">${dur(w.e-dep)} into the flight</span>`}</dd><dt>In the air</dt><dd>${dur(w.air)}${w.air<25*6e4&&!pre&&!post?'. <b>This is tight, so be ready.</b>':''}</dd></dl><button data-w="${i}">Which way to face</button></div>`}).join('');
- $('out').innerHTML=`${saved?'':'<div class="re ex"><b>This is an example</b><p>London to Singapore. <a href="#flight">Add your own flight</a>.</p></div>'}<p class="s" style="margin-top:14px">${route}, ${tf(dep,A.tz).split(' ')[0]} ${$('dd').value.split('-').reverse().join('/')}</p><p class="headline">${head}</p>
+ $('out').innerHTML=`${saved?'':'<div class="re ex"><b>This is an example</b><p>London to Singapore. <a href="#flight">Add your own flight</a>.</p></div>'}<p class="s" style="margin-top:14px">${route}, ${tf(dep,A.tz).split(' ')[0]} ${F.dd.split('-').reverse().join('/')}</p><p class="headline">${head}</p>
 <div class="strip" style="background:linear-gradient(90deg,${stops.join(',')})" role="img" aria-label="Colour of the sky from take-off to landing">${mks}</div><div class="ends"><span>Take-off<br>${Z(dep,A.tz,A.code)}</span><span>Landing<br>${Z(arr,B.tz,B.code)}</span></div>${inF.length?`<table class="kt"><thead><tr><th>Starts in the air</th><th>${esc(A.code)} time</th><th>${esc(B.code)} time</th></tr></thead><tbody>${inF.map((v,i)=>`<tr><th scope="row"><i>${i+1}</i>${NAME[v.name]}</th><td>${tf(v.t,A.tz)}</td><td>${tf(v.t,B.tz)}</td></tr>`).join('')}</tbody></table>`:''}
 <div class="sum"><span><b>${dur(len)}</b>Flight time</span><span><b>${Math.round(dist(A,B)).toLocaleString('en-GB')} km</b>Direct route</span><span><b>${lab(wins[0].name)}</b>At take-off</span><span><b>${lab(wins.at(-1).name)}</b>On landing</span></div>
-<h3>One by one</h3><p class="s">Each time is shown for ${esc(A.code)}, then ${esc(B.code)}.</p>${cards}<div class="re"><b>No Wi-Fi on board?</b><p class="ofl">${OFF}</p></div>`;
- $('mine').innerHTML=saved?`<b>${route}</b><p>${head.replace(/<\/?em>/g,'')}</p>`:'';$('h1b').textContent=saved?'See my prayer times':'Add my flight';$('h1b').hash=saved?'times':'flight';$('h2b').textContent=saved?'Change my flight':'See an example';$('h2b').hash=saved?'flight':'times';
+<h3>One by one</h3><p class="s">Each time is shown for ${esc(A.code)}, then ${esc(B.code)}.</p>${cards}${layover()}${fasting()}<div class="re" style="margin-top:26px"><b>No Wi-Fi on board?</b><p class="ofl">${OFF}</p></div>`;
+ $('mine').innerHTML=saved?`<b>${F.trip.length>1?F.trip.map(x=>esc(x.A.code)).join(' to ')+' to '+esc(F.trip.at(-1).B.code):route}</b><p>${F.trip.length>1?`${F.trip.length} flights. Tap to see the prayers on each one.`:head.replace(/<\/?em>/g,'')}</p>`:'';$('h1b').textContent=saved?'See my prayer times':'Add my flight';$('h1b').hash=saved?'times':'flight';$('h2b').textContent=saved?'Change my flight':'See an example';$('h2b').hash=saved?'flight':'times';
  // ground table
- const day=(P,date)=>{const d0=zoned(date,'00:00',P.tz),ev=scan(d0,d0+24*H,()=>({lat:P.lat,lon:P.lon,h:0}),12e4);return k=>{const x=ev.find(v=>v.name===k);return x?tf(x.t,P.tz,false):'–'}},ga=day(A,$('dd').value),gb=day(B,$('ad').value),dm=d=>d.split('-').reverse().slice(0,2).join('/');
- $('gt').innerHTML=`<table><thead><tr><th></th><th>${esc(A.code)}<span>${dm($('dd').value)}</span></th><th>In the air<span>${esc(A.code)} time, then ${esc(B.code)}</span></th><th>${esc(B.code)}<span>${dm($('ad').value)}</span></th></tr></thead><tbody>${['fajr','sunrise','zuhr','asr','maghrib','isha'].map(k=>{const e=inF.filter(v=>v.name===k);return`<tr><th scope="row">${NAME[k]}</th><td>${ga(k)}</td><td>${e.map(x=>`${tf(x.t,A.tz,false)}<span>${tf(x.t,B.tz,false)}</span>`).join('')||'–'}</td><td>${gb(k)}</td></tr>`}).join('')}</tbody></table><p class="s">A dash in the middle column means that time does not begin while you are flying.</p>`;
+ const day=(P,date)=>{const d0=zoned(date,'00:00',P.tz),ev=scan(d0,d0+24*H,()=>({lat:P.lat,lon:P.lon,h:0}),12e4);return k=>{const x=ev.find(v=>v.name===k);return x?tf(x.t,P.tz,false):'–'}},ga=day(A,F.dd),gb=day(B,F.ad),dm=d=>d.split('-').reverse().slice(0,2).join('/');
+ $('gt').innerHTML=`<table><thead><tr><th></th><th>${esc(A.code)}<span>${dm(F.dd)}</span></th><th>In the air<span>${esc(A.code)} time, then ${esc(B.code)}</span></th><th>${esc(B.code)}<span>${dm(F.ad)}</span></th></tr></thead><tbody>${['fajr','sunrise','zuhr','asr','maghrib','isha'].map(k=>{const e=inF.filter(v=>v.name===k);return`<tr><th scope="row">${NAME[k]}</th><td>${ga(k)}</td><td>${e.map(x=>`${tf(x.t,A.tz,false)}<span>${tf(x.t,B.tz,false)}</span>`).join('')||'–'}</td><td>${gb(k)}</td></tr>`}).join('')}</tbody></table><p class="s">A dash in the middle column means that time does not begin while you are flying.</p>`;
  // Qibla
  $('qr').innerHTML=`${route}. Choose a prayer, then picture yourself facing the front of the plane.`;
  $('qc').innerHTML=wins.map((w,i)=>pw.includes(w)?`<button data-w="${i}">${NAME[w.name]}</button>`:'').join('');
@@ -393,12 +428,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)
 
 const td=new Date(),ld=n=>{const d=new Date(td.getFullYear(),td.getMonth(),td.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 $('dd').value=ld(1);$('ad').value=ld(2);
-try{const s=JSON.parse(localStorage.getItem('flightSalah')||'null');if(Array.isArray(s)&&s.length===6){saved=true;['from','to','dd','dt','ad','at'].forEach((i,k)=>{if(s[k])$(i).value=s[k]})}const o=JSON.parse(localStorage.getItem('flightSalahSet')||'null');if(Array.isArray(o)){$('asr').value=o[0]==='1'?'1':'2';$('fa').value=o[1];$('ia').value=o[2];$('dip').checked=!!o[3];$('cru').value=o[4]}}catch(x){}
+try{const s=JSON.parse(localStorage.getItem('flightSalah')||'null');if(Array.isArray(s)&&s.length===6){saved=true;['from','to','dd','dt','ad','at'].forEach((i,k)=>{if(s[k])$(i).value=s[k]});legs=[vals()];const m=JSON.parse(localStorage.getItem('flightSalahMore')||'[]');if(Array.isArray(m))for(const v of m.slice(0,MAXL-1))if(Array.isArray(v)&&v.length===6&&v.every(x=>typeof x==='string'&&x)&&place(v[0])&&place(v[1])&&/^\d{4}-\d\d-\d\d$/.test(v[2])&&/^\d{4}-\d\d-\d\d$/.test(v[4])&&/^\d\d:\d\d/.test(v[3])&&/^\d\d:\d\d/.test(v[5]))legs.push(v);
+ const nw=Date.now(),k=legs.findIndex(v=>zoned(v[4],v[5],place(v[1]).tz)>nw);cur=k<0?0:k;fill(legs[cur])}const o=JSON.parse(localStorage.getItem('flightSalahSet')||'null');if(Array.isArray(o)){$('asr').value=o[0]==='1'?'1':'2';$('fa').value=o[1];$('ia').value=o[2];$('dip').checked=!!o[3];$('cru').value=o[4]}}catch(x){}
 $('fm').addEventListener('submit',e=>{e.preventDefault();if(run(true))location.hash='times'});
 for(const id of ['from','to']){
  const inp=$(id),ul=$(id+'L');let items=[],sel=0;
  const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')};
- const pick=a=>{inp.value=label(a);close();run(true)};
+ const pick=a=>{inp.value=label(a);close();if(cur>=legs.length&&saved&&vals().some(v=>!v)){$(id+'N').textContent=a.name+', '+a.country;return}run(true)};
  const draw=()=>{ul.innerHTML=items.map((a,i)=>`<li role="option" id="${id}o${i}" aria-selected="${i===sel}"><b>${esc(a.code)}</b> ${esc(a.name)}<small>${esc(a.country)}</small></li>`).join('')||'<li aria-disabled="true">No match. Try a nearby city.</li>';ul.hidden=false;inp.setAttribute('aria-expanded','true');if(items.length)inp.setAttribute('aria-activedescendant',id+'o'+sel)};
  inp.addEventListener('input',()=>{items=search(inp.value).slice(0,8);sel=0;inp.value.trim()?draw():close()});
  inp.addEventListener('focus',()=>inp.select());
@@ -408,9 +444,9 @@ for(const id of ['from','to']){
 }
 // Changing the departure date moves the arrival date by the same number of days.
 $('dd').addEventListener('change',()=>{const n=$('dd').value;if(lastDd&&n&&$('ad').value){const k=Math.round((Date.parse(n)-Date.parse(lastDd))/864e5);if(k)$('ad').value=addDay($('ad').value,k)}lastDd=n});
-let tm;$('fm').addEventListener('change',()=>{clearTimeout(tm);tm=setTimeout(()=>run(true),250)});
+let tm;$('fm').addEventListener('change',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(cur>=legs.length&&saved&&vals().some(v=>!v))return;run(true)},250)});
 const VW=['home','flight','times','qibla','ground'],view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:'home';for(const x of VW)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
-if(!run(false)){const e=$('err').textContent;for(const[i,v]of Object.entries({from:'LHR',to:'SIN',dd:ld(1),dt:'11:25',ad:ld(2),at:'08:05'}))$(i).value=v;saved=false;run(false);$('err').textContent=e}
+if(!run(false)){const e=$('err').textContent;for(const[i,v]of Object.entries({from:'LHR',to:'SIN',dd:ld(1),dt:'11:25',ad:ld(2),at:'08:05'}))$(i).value=v;saved=false;legs=[];cur=0;run(false);$('err').textContent=e}
 addEventListener('hashchange',view);view();
 
 }</script><div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share Flight Salah</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">When each prayer starts and ends on your flight, and which way to face.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
