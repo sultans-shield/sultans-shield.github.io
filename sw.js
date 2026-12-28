@@ -1,6 +1,6 @@
 // Keeps every Sultan's Shield app working without a connection. Opening any one of them online saves them all.
 // Online visitors always get the latest page; the saved copy is used when there is no connection, or after 4 seconds on a slow one.
-const C='sultans-shield-v1',AGE=12*36e5,O=self.location.origin,APPS=['khatm24','khatm30days','hifz365','quranwords','wudhureconnect','salahreconnect','sahabahreconnect','waqtreconnect','amanahreconnect','salahtracker','asmaulhusna','flight-salah'],
+const C='sultans-shield-v1',AGE=12*36e5,O=self.location.origin,APPS=['khatm24','khatm30days','hifz365','quranwords','wudhureconnect','salahreconnect','sahabahreconnect','waqtreconnect','amanahreconnect','duareconnect','salahtracker','asmaulhusna','flight-salah'],
  PAGES=['/',...[...APPS,'about','support','screentime'].map(a=>`/${a}/`)],FILES=['/manifest.webmanifest','/apple-touch-icon.png','/favicon.ico'],FONT=/^fonts\.(googleapis|gstatic)\.com$/;
 const fonts=async(c,html)=>{const m=html.match(/href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/);if(!m)return;const u=m[1].replace(/&amp;/g,'&');if(await c.match(u))return;
  try{const r=await fetch(u);if(!r.ok)return;const t=await r.clone().text(),l=[...t.matchAll(/\/\* (?:latin|latin-ext|arabic) \*\/[^}]*url\((https:[^)]+)\)/g)].map(x=>x[1]);await Promise.all(l.map(async x=>{if(!await c.match(x))await c.add(x)}));await c.put(u,r)}catch(e){}};
