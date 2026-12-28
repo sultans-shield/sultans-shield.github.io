@@ -1,6 +1,6 @@
 {
- "name": "Salah Reconnect",
- "short_name": "Salah Reconnect",
+ "name": "Salah Refresh",
+ "short_name": "Salah Refresh",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
