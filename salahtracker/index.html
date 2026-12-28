@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="SalahTracker"><meta name="mobile-web-app-capable" content="yes">
 <title>SalahTracker</title>
-<meta name="description" content="Track your five daily prayers and jama'ah, work out and make up Qada-e-Umri, and count your adhkar.">
-<link rel="canonical" href="https://sultans-shield.github.io/salahtracker/"><meta property="og:url" content="https://sultans-shield.github.io/salahtracker/"><meta property="og:title" content="SalahTracker"><meta property="og:description" content="Track your five daily prayers and jama'ah, work out and make up Qada-e-Umri, and count your adhkar.">
+<meta name="description" content="Track your five daily prayers and jama'ah, and work out and make up Qada-e-Umri.">
+<link rel="canonical" href="https://sultans-shield.github.io/salahtracker/"><meta property="og:url" content="https://sultans-shield.github.io/salahtracker/"><meta property="og:title" content="SalahTracker"><meta property="og:description" content="Track your five daily prayers and jama'ah, and work out and make up Qada-e-Umri.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1b160c);--card:light-dark(#fff,#2a2314);--ink:light-dark(#33270f,#f4eedf);--soft:light-dark(#6b5a38,#cbbd9c);--line:light-dark(#e7dcc3,#4a3e24);--deep:#5c4211;--gold:light-dark(#a87a1c,#e8b74f);--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a;--ok:light-dark(#2f7a4f,#6fd39a)}
@@ -19,11 +19,10 @@ label{display:grid;gap:4px;font-size:15px;color:var(--soft)}label select,label i
 .card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:16px;margin-top:14px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.seg [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt{margin-top:12px}
-.ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro",serif;font-size:25px;line-height:1.9;margin:0;direction:rtl;text-align:right}
 .src{font-size:14px;color:var(--soft);margin-top:8px}.src a{color:inherit}
 .note{margin-top:14px;padding:14px 16px;border-radius:14px;background:light-dark(#f3ead4,#3a3019);font-size:15px}.note b{display:block}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.bar b{display:block;height:100%;background:var(--rosebg)}
-nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;color:var(--soft);text-decoration:none}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--rose);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Home */
@@ -43,9 +42,6 @@ nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px
 /* Qada */
 .qr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.qr b{font-size:19px}.qr span{display:block;font-size:14px;color:var(--soft)}.qr button{min-width:48px;padding:0 12px}
 .big{font-size:40px;font-weight:700;font-family:"Reem Kufi",sans-serif;color:var(--gold);line-height:1.1}
-/* Adhkar */
-.dk{padding:18px 0;border-bottom:1px solid var(--line)}.dk h3{margin:0 0 6px;font-size:20px}.dk .tr{font-style:italic;margin-top:4px}.dk .mn{margin-top:4px}
-.ct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px}.tap{min-height:64px;border-radius:16px;font-size:20px;font-weight:700;background:var(--deep);border-color:var(--deep);color:#fff}.tap.dn{background:var(--ok);border-color:var(--ok)}.ct .rs{min-height:64px}
 /* Progress */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.cal div{border-radius:10px;border:1px solid var(--line);padding:6px 2px;text-align:center;font-size:12px;color:var(--soft)}.cal div b{display:block;font-size:15px;color:var(--ink)}.cal div.f{background:light-dark(#e3f2e8,#1d3a28)}.cal div.h{background:light-dark(#f7ecd3,#3d321a)}.cal div.t{outline:2px solid var(--rosebg)}
 .sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.sts div{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px}.sts b{display:block;font-size:26px;color:var(--gold);font-family:"Reem Kufi",sans-serif}.sts span{font-size:14px;color:var(--soft)}
@@ -56,18 +52,18 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 #shm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end}#shm>div{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:auto}#shm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}#shm .g a,#shm .g button{display:grid;place-items:center;min-height:56px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:none}
 </style></head><body>
 
-<section id="home"><div class="v"><h1>SalahTracker</h1><p>Your daily prayers, your Qada, your adhkar.</p>
+<section id="home"><div class="v"><h1>SalahTracker</h1><p>Your daily prayers and your Qada.</p>
 <div class="dots" id="dots"></div>
 <p id="verdict"></p><p class="s" id="hs"></p>
 <div class="stats"><div><b id="h1"></b><span>day streak</span></div><div><b id="h2"></b><span>in jama'ah this week</span></div><div><b id="h3"></b><span>Qada left</span></div></div>
-<div class="go2"><a href="#today">Mark today's prayers</a><a href="#adhkar">Adhkar</a></div>
+<div class="go2"><a href="#today">Mark today's prayers</a><a href="../duareconnect/">Duas and adhkar</a></div>
 <details class="srcs"><summary>Sources</summary><dl>
 <dt>Every good deed counts at least ten</dt><dd>Quran, <a href="https://quran.com/6/160" target="_blank" rel="noopener">al-An'am 6:160</a></dd>
 <dt>Jama'ah is 27 or 25 times better</dt><dd><a href="https://sunnah.com/bukhari:645" target="_blank" rel="noopener">Sahih al-Bukhari 645</a> and <a href="https://sunnah.com/bukhari:646" target="_blank" rel="noopener">646</a></dd>
 <dt>Jumu'ah</dt><dd><a href="https://sunnah.com/muslim:857b" target="_blank" rel="noopener">Sahih Muslim 857</a></dd>
 <dt>Seventy times in Ramadan</dt><dd><a href="https://sunnah.com/mishkat:1965" target="_blank" rel="noopener">Mishkat al-Masabih 1965</a>, graded weak</dd>
 <dt>Making up a missed prayer</dt><dd><a href="https://sunnah.com/bukhari:597" target="_blank" rel="noopener">Sahih al-Bukhari 597</a> and <a href="https://sunnah.com/muslim:684" target="_blank" rel="noopener">Sahih Muslim 684</a></dd><dt>Qada, puberty and Witr in the Hanafi school</dt><dd><a href="https://shamela.ws/book/12117/116" target="_blank" rel="noopener">Nur al-Idah, p. 92</a> and <a href="https://shamela.ws/book/14262/438" target="_blank" rel="noopener">Kanz al-Daqa'iq, p. 573</a></dd>
-<dt>Adhkar, from sunnah.com</dt><dd>Sahih Muslim <a href="https://sunnah.com/muslim:2137" target="_blank" rel="noopener">2137</a>, <a href="https://sunnah.com/muslim:408" target="_blank" rel="noopener">408</a>, <a href="https://sunnah.com/muslim:2702" target="_blank" rel="noopener">2702</a>, <a href="https://sunnah.com/muslim:597" target="_blank" rel="noopener">597</a> and <a href="https://sunnah.com/muslim:2704" target="_blank" rel="noopener">2704</a>; Sahih al-Bukhari <a href="https://sunnah.com/bukhari:3370" target="_blank" rel="noopener">3370</a>, <a href="https://sunnah.com/bukhari:6307" target="_blank" rel="noopener">6307</a>, <a href="https://sunnah.com/bukhari:6405" target="_blank" rel="noopener">6405</a>, <a href="https://sunnah.com/bukhari:6406" target="_blank" rel="noopener">6406</a>, <a href="https://sunnah.com/bukhari:6403" target="_blank" rel="noopener">6403</a>, <a href="https://sunnah.com/bukhari:6409" target="_blank" rel="noopener">6409</a> and <a href="https://sunnah.com/bukhari:6306" target="_blank" rel="noopener">6306</a></dd></dl></details>
+</dl></details>
 </div><footer><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Made by<b>Sultan's Shield</b><a class="mo" href="../">More free apps</a></p><a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener" aria-label="Follow Sultan's Shield on Instagram">Follow</a></div></footer></section>
 
 <section id="today" hidden><div class="v"><h2>Today</h2>
@@ -98,7 +94,7 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="note"><b>Good to know</b>Witr is included, because in the Hanafi school it is made up too. With many to make up, intend "the first Fajr I owe", then the next, and so on (<a href="https://shamela.ws/book/12117/116" target="_blank" rel="noopener">Nur al-Idah, p. 92</a>). If there are no signs of puberty, the Hanafi fatwa is 15 years; the earliest is 12 for boys and 9 for girls (<a href="https://shamela.ws/book/14262/438" target="_blank" rel="noopener">Kanz al-Daqa'iq, p. 573</a>). Make sincere tawbah too, and keep going. Allah sees the effort.</div>
 </div></section>
 
-<section id="adhkar" hidden><div class="v"><h2>Adhkar</h2><p class="s">Every dhikr here is taken from the hadith collections on <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>, with the wording, count and virtue given in the hadith linked under it. Tap the big button as you say each one. Counts start again each day.</p><div id="dks"></div></div></section>
+<section id="adhkar" hidden><div class="v"><h2>Adhkar</h2><p>The adhkar now have their own app, Dua Reconnect, with duas for the whole day.</p><a class="wide p" style="border-radius:14px;text-decoration:none" href="../duareconnect/">Open Dua Reconnect</a></div></section>
 
 <section id="progress" hidden><div class="v"><h2>Progress</h2>
 <div class="sts"><div><b id="p1"></b><span>day streak, all five prayed</span></div><div><b id="p2"></b><span>best streak</span></div><div><b id="p3"></b><span>prayers in the last 30 days</span></div><div><b id="p4"></b><span>of them in jama'ah</span></div></div>
@@ -113,7 +109,6 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
 <a href="#today"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Today</a>
 <a href="#qada"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>Qada</a>
-<a href="#adhkar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/></svg>Adhkar</a>
 <a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
 </div></nav>
 
@@ -197,22 +192,7 @@ $('cuse').onclick=()=>{if(!S.cn)return;if(S.qc&&!confirm('Replace your current Q
  S.q={};for(const[p]of PR)S.q[p]=S.cn+(ex[p]||0);S.qc=S.cn;save();go();scrollTo(0,0)};
 $('qt').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const p=b.dataset.q,n=+b.dataset.n;S.qd[p]=Math.max(0,Math.min(S.q[p]||0,(S.qd[p]||0)+n));S.qlog=S.qlog||{};S.qlog[today()]=Math.max(0,(S.qlog[today()]||0)+n);save();go()};
 
-// Adhkar, each with its source on sunnah.com
-const SN='https://sunnah.com/',DK=[
- {id:'four',t:'The four most beloved words',ar:'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ',tr:'Subhanallah, wal-hamdu lillah, wa la ilaha illallah, wallahu akbar',mn:'Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the greatest.',v:'The most beloved words to Allah. It does not matter which you start with.',s:[['Sahih Muslim 2137','muslim:2137']],n:100},
- {id:'dur',t:'Durood on the Prophet ﷺ',ar:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',tr:'Allahumma salli \'ala Muhammadin wa \'ala ali Muhammad, kama sallayta \'ala Ibrahima wa \'ala ali Ibrahim, innaka hamidun majid. Allahumma barik \'ala Muhammadin wa \'ala ali Muhammad, kama barakta \'ala Ibrahima wa \'ala ali Ibrahim, innaka hamidun majid.',mn:'O Allah, send Your grace on Muhammad and his family, as You did on Ibrahim and his family. You are worthy of all praise, full of glory. O Allah, bless Muhammad and his family, as You blessed Ibrahim and his family. You are worthy of all praise, full of glory.',v:'Whoever sends blessings on him once, Allah sends blessings on them ten times.',s:[['Sahih al-Bukhari 3370','bukhari:3370'],['Sahih Muslim 408','muslim:408']],n:10},
- {id:'ist',t:'Astaghfirullah',ar:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',tr:'Astaghfirullaha wa atubu ilayh',mn:'I ask Allah to forgive me, and I turn back to Him.',v:'The Prophet ﷺ asked Allah\'s forgiveness a hundred times a day. "Astaghfirullah" alone is fine too.',s:[['Sahih Muslim 2702','muslim:2702'],['Sahih al-Bukhari 6307','bukhari:6307']],n:100},
- {id:'sbh',t:'Glory and praise',ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',tr:'Subhanallahi wa bihamdih',mn:'Glory be to Allah, and all praise is His.',v:'Said a hundred times in a day, sins are wiped away, even if they were like the foam of the sea.',s:[['Sahih al-Bukhari 6405','bukhari:6405']],n:100},
- {id:'two',t:'Light on the tongue, heavy on the scale',ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',tr:'Subhanallahi wa bihamdih, subhanallahil-\'azim',mn:'Glory be to Allah, and all praise is His. Glory be to Allah, the Magnificent.',v:'Two phrases loved by the Most Merciful.',s:[['Sahih al-Bukhari 6406','bukhari:6406']],n:33},
- {id:'tah',t:'The testimony of oneness',ar:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',tr:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa \'ala kulli shay\'in qadir',mn:'There is no god but Allah, alone, without partner. His is the kingdom and His is the praise, and He has power over all things.',v:'A hundred times a day is like freeing ten slaves, with a hundred good deeds written and a hundred sins wiped away.',s:[['Sahih al-Bukhari 6403','bukhari:6403']],n:100},
- {id:'haw',t:'A treasure of Paradise',ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',tr:'La hawla wa la quwwata illa billah',mn:'There is no power and no strength except through Allah.',v:'One of the treasures of Paradise.',s:[['Sahih al-Bukhari 6409','bukhari:6409'],['Sahih Muslim 2704','muslim:2704']],n:33},
- {id:'aft',t:'After each prayer',ar:'سُبْحَانَ اللَّهِ · الْحَمْدُ لِلَّهِ · اللَّهُ أَكْبَرُ',tr:'Subhanallah 33, Alhamdulillah 33, Allahu akbar 33, then once: La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa \'ala kulli shay\'in qadir',mn:'The counter moves through each one for you.',v:'Sins are forgiven, even if they are like the foam of the sea.',s:[['Sahih Muslim 597','muslim:597']],n:100,seq:[[33,'Subhanallah'],[33,'Alhamdulillah'],[33,'Allahu akbar'],[1,'La ilaha illallah…']]},
- {id:'say',t:'The master of seeking forgiveness',ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',tr:'Allahumma anta rabbi la ilaha illa ant, khalaqtani wa ana \'abduk, wa ana \'ala \'ahdika wa wa\'dika mastata\'t, a\'udhu bika min sharri ma sana\'t, abu\'u laka bi-ni\'matika \'alayya, wa abu\'u laka bi-dhanbi, faghfir li, fa-innahu la yaghfirudh-dhunuba illa ant',mn:'O Allah, You are my Lord. There is no god but You. You created me and I am Your servant. I keep Your covenant and promise as best I can. I seek refuge in You from the harm of what I have done. I admit Your favour on me, and I admit my sin, so forgive me, for none forgives sins but You.',v:'Said with conviction in the morning, whoever dies that day is of the people of Paradise, and the same for the evening.',s:[['Sahih al-Bukhari 6306','bukhari:6306']],n:2}];
-const dkV=()=>{if(S.cd!==today()){S.cd=today();S.c={};save()}
- $('dks').innerHTML=DK.map(d=>{const c=S.c[d.id]||0,dn=c>=d.n;let lab=`${c} / ${d.n}`;if(d.seq&&!dn){let t=c;for(const[n,w]of d.seq){if(t<n){lab=`${w} · ${t+1} of ${n}`;break}t-=n}}
-  return`<div class="dk"><h3>${d.t}</h3><p class="ar" lang="ar">${d.ar}</p><p class="tr">${d.tr}</p><p class="mn">${d.mn}</p><p class="s">${d.v}</p><p class="src">${d.s.map(([n,u])=>`<a href="${SN}${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p>
-  <div class="ct"><button class="tap ${dn?'dn':''}" data-d="${d.id}">${dn?`Done · ${c}`:esc(lab)}</button><button class="rs" data-r="${d.id}" aria-label="Start ${esc(d.t)} again">↺</button></div></div>`}).join('')};
-$('dks').onclick=e=>{const t=e.target.closest('[data-d]'),r=e.target.closest('[data-r]');if(t){S.c[t.dataset.d]=(S.c[t.dataset.d]||0)+1;if(navigator.vibrate)navigator.vibrate(10)}else if(r)S.c[r.dataset.r]=0;else return;save();const y=scrollY;dkV();scrollTo(0,y)};
+// The adhkar moved to Dua Reconnect. Counts saved here before the move (S.c, S.cd) are left as they were.
 
 // Progress
 const progV=()=>{const t=today();let n=0,j=0,w=0,all=0;for(let i=0;i<30;i++){const d=S.d[add(t,-i)]||{};n+=FARD.filter(p=>d[p]&&d[p].p).length;j+=FARD.filter(p=>d[p]&&d[p].j).length}
@@ -226,15 +206,15 @@ $('cal').onclick=e=>{const c=e.target.closest('[data-k]');if(c){cur=c.dataset.k;
 $('clr').onclick=()=>{if(confirm('Delete every prayer, Qada and adhkar record on this phone? This cannot be undone.')){S={...DEF,d:{},qd:{},c:{},calc:{...DEF.calc}};save();go()}};
 
 const VW=['home','today','qada','adhkar','progress'];
-const go=()=>{home();todayV();qadaV();progV();dkV()};
+const go=()=>{home();todayV();qadaV();progV()};
 const view=()=>{const v=VW.includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const x of VW)$(x).hidden=x!==v;
  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);if(v==='today'&&!$('today').dataset.k){}go();scrollTo(0,0)};
 addEventListener('hashchange',view);view();
-const roll=()=>{if(S.cd&&S.cd!==today())dkV();home()};setInterval(roll,60000);addEventListener('visibilitychange',roll);
+const roll=()=>{home()};setInterval(roll,60000);addEventListener('visibilitychange',roll);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script>
-<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share SalahTracker</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Track your prayers and jama'ah, make up Qada-e-Umri, and count your adhkar.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
-<script>{const U="https://sultans-shield.github.io/salahtracker/",T="Track your prayers and jama'ah, make up Qada-e-Umri, and count your adhkar. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
+<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share SalahTracker</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Track your prayers and jama'ah, and make up Qada-e-Umri.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
+<script>{const U="https://sultans-shield.github.io/salahtracker/",T="Track your prayers and jama'ah, and make up Qada-e-Umri. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
 const ap=[["WhatsApp","https://wa.me/?text="+e(T+" "+U)],["Telegram","https://t.me/share/url?url="+e(U)+"&text="+e(T)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(U)],["X","https://x.com/intent/post?text="+e(T)+"&url="+e(U)],["Email","mailto:?subject="+e("SalahTracker")+"&body="+e(T+" "+U)]];
 document.getElementById("shg").innerHTML=ap.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button id="shc">Copy link</button>';
 document.getElementById("shc").onclick=async function(){try{await navigator.clipboard.writeText(U);this.textContent="Copied"}catch(x){prompt("Copy this link",U)}};
