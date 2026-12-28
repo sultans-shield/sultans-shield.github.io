@@ -1,5 +1,5 @@
 // Keeps Waqt Reconnect working without a connection. Online visitors always get the latest page.
-const C='waqtreconnect-v1',PAGE=new URL('./',self.location).href,CSS='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap';
+const C='waqtreconnect-v2',PAGE=new URL('./',self.location).href,CSS='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap';
 const fonts=async c=>{try{const r=await fetch(CSS);if(!r.ok)return;const t=await r.clone().text();await c.put(CSS,r);await Promise.all([...t.matchAll(/\/\* latin \*\/[^}]*url\((https:[^)]+)\)/g)].map(m=>c.add(m[1]).catch(()=>{})))}catch(e){}};
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.add(new Request(PAGE,{cache:'reload'}));await fonts(c);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('waqtreconnect-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
