@@ -361,7 +361,7 @@ s.leg={name:"Example Person",will:"yes",wloc:"With the solicitor, copy in the ho
 const setDemo=on=>{if(on){real=S;S=example();demo=true}else{S=real||fresh();real=null;demo=false;undo=null}mv="month";mon=today().slice(0,7);location.hash="home";last="";view()};
 
 /* ---------- Share: a fixed link and fixed words, never anything from S ---------- */
-const URLP="https://sultans-shield.github.io/amanahreconnect/",SAY="Prepare for your family, and look after what Allah has trusted you with. Free, from Sultan's Shield:",en=encodeURIComponent;
+const URLP="https://sultans-shield.github.io/amanahreconnect/",SAY="Prepare for your family, and look after what Allah has trusted you with. Free, from Rabb Reconnect:",en=encodeURIComponent;
 $("shg").innerHTML=[["WhatsApp","https://wa.me/?text="+en(SAY+" "+URLP)],["Telegram","https://t.me/share/url?url="+en(URLP)+"&text="+en(SAY)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+en(URLP)],["X","https://x.com/intent/post?text="+en(SAY)+"&url="+en(URLP)],["Email","mailto:?subject="+en("Amanah Reconnect")+"&body="+en(SAY+" "+URLP)]].map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")+'<button type="button" id="shc">Copy link</button>';
 let from=null;const shut=()=>{$("shm").hidden=true;from?.isConnected&&from.focus()};
 $("shc").onclick=async()=>{try{await navigator.clipboard.writeText(URLP);$("shc").textContent="Copied"}catch(e){$("shu").textContent=URLP;$("shu").hidden=false}};

@@ -222,7 +222,7 @@ const show=()=>{ui.clr=false;draw();const e=pend&&$(pend);pend=null;if(e)scrollT
 // Redraw only the counter that changed, so nothing on the page jumps.
 const redo=(s,i,b)=>{const a=$('d-'+s+'-'+i);if(!a)return;const o=a.querySelector('.ct');if(o)o.outerHTML=counter(s,i);if(b)a.querySelector(b).focus({preventScroll:true});const p=$('pg');if(p)p.outerHTML=bar(s)};
 // Shares only the app's public link, never anything saved.
-const SU='https://sultans-shield.github.io/duareconnect/',ST="Daily duas and adhkar, each with its source. Free, from Sultan's Shield:",en=encodeURIComponent;
+const SU='https://sultans-shield.github.io/duareconnect/',ST="Daily duas and adhkar, each with its source. Free, from Rabb Reconnect:",en=encodeURIComponent;
 $('shg').innerHTML=[['WhatsApp','https://wa.me/?text='+en(ST+' '+SU)],['Telegram',`https://t.me/share/url?url=${en(SU)}&text=${en(ST)}`],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+en(SU)],['X',`https://x.com/intent/post?text=${en(ST)}&url=${en(SU)}`],['Email',`mailto:?subject=${en('Dua Reconnect')}&body=${en(ST+' '+SU)}`]].map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')+'<button id="shc">Copy link</button>';
 const shut=()=>{$('shm').hidden=true;const b=[...document.querySelectorAll('[data-share]')].find(x=>x.offsetParent);if(b)b.focus({preventScroll:true})};
 const share=async()=>{if(navigator.share){try{await navigator.share({title:'Dua Reconnect',text:ST,url:SU});return}catch(x){if(x.name==='AbortError')return}}$('shc').textContent='Copy link';$('shu').hidden=true;$('shm').hidden=false;$('shg').firstChild.focus()};

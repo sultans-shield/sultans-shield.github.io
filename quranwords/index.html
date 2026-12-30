@@ -315,7 +315,7 @@ const VW={home,learn:()=>{if(!Q.length||S.day!==today())fill();learn()},quiz:()=
 addEventListener('hashchange',view);view();
 
 }</script><div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share QuranWords</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Learn the 151 most used words of the Quran, five a day.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
-<script>{const U="https://sultans-shield.github.io/quranwords/",T="Learn the 151 most used words of the Quran, five a day. Free, from Sultan's Shield:",e=encodeURIComponent,m=document.getElementById("shm");
+<script>{const U="https://sultans-shield.github.io/quranwords/",T="Learn the 151 most used words of the Quran, five a day. Free, from Rabb Reconnect:",e=encodeURIComponent,m=document.getElementById("shm");
 const ap=[["WhatsApp","https://wa.me/?text="+e(T+" "+U)],["Telegram","https://t.me/share/url?url="+e(U)+"&text="+e(T)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(U)],["X","https://x.com/intent/post?text="+e(T)+"&url="+e(U)],["Email","mailto:?subject="+e("QuranWords")+"&body="+e(T+" "+U)]];
 document.getElementById("shg").innerHTML=ap.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button id="shc">Copy link</button>';
 document.getElementById("shc").onclick=async function(){try{await navigator.clipboard.writeText(U);this.textContent="Copied"}catch(x){prompt("Copy this link",U)}};
