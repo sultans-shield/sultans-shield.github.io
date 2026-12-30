@@ -63,8 +63,8 @@ w=rep(w,"every Sultan's Shield app","every live Rabb Reconnect app"); (out/'sw.j
 (out/'_redirects').write_text(''.join(f'/{a} /#soon 302\n/{a}/* /#soon 302\n' for a in soon)+'/support / 302\n/support/* / 302\n')
 for p in out.rglob('*'):
     if p.suffix in('.html','.js','.webmanifest') and 'pdfjs' not in p.parts: p.write_text(live(p.read_text()))
-# Progress is kept per address, so www always moves to the plain address.
-W="<script>if(location.hostname.startsWith('www.'))location.replace('https://"+LIVE+"'+location.pathname+location.hash)</script>"
+# Progress is kept per address, so www and http always move to the plain https address.
+W="<script>if(/rabbreconnect/.test(location.hostname)&&(location.hostname.startsWith('www.')||location.protocol==='http:'))location.replace('https://"+LIVE+"'+location.pathname+location.hash)</script>"
 for p in out.rglob('*.html'):
     if 'pdfjs' not in p.parts: p.write_text(rep(p.read_text(),'<meta charset="utf-8">','<meta charset="utf-8">'+W))
 bad=[str(p) for p in out.rglob('*') if p.is_file() and p.suffix in('.html','.js','.webmanifest') and DEV in p.read_text(errors='ignore')]
