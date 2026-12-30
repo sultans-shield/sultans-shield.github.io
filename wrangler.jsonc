@@ -3,7 +3,9 @@
   "name": "rabbreconnect",
   "compatibility_date": "2026-12-29",
   "workers_dev": false,
-  "assets": { "directory": "./live/site", "not_found_handling": "404-page" },
+  // The script only sends the intro video in pieces, which iPhones need. Every other address is served straight from the folder.
+  "main": "./live/worker.js",
+  "assets": { "directory": "./live/site", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/about/intro.mp4"] },
   "routes": [
     { "pattern": "rabbreconnect.co.uk", "custom_domain": true },
     { "pattern": "www.rabbreconnect.co.uk", "custom_domain": true }
