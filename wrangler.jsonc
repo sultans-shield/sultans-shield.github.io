@@ -1,0 +1,11 @@
+{
+  // Publishes live/site to rabbreconnect.co.uk (Cloudflare). GitHub Pages serves the rest of this repository as the dev site.
+  "name": "rabbreconnect",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": false,
+  "assets": { "directory": "./live/site", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "rabbreconnect.co.uk", "custom_domain": true },
+    { "pattern": "www.rabbreconnect.co.uk", "custom_domain": true }
+  ]
+}

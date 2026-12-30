@@ -13,3 +13,7 @@ Free apps for Quran and salah, at https://sultans-shield.github.io/
 - flight-salah: prayer times on a flight. sw.js keeps it working offline
 
 The apps don't send usage counts. The small screen time script on most pages only adds to `ss_time` in the phone's own storage, for the /screentime/ page. The Khatm30days league is the only feature that stores anything online.
+
+## Dev and live
+
+This repository's GitHub Pages site is the dev site. The live site, https://rabbreconnect.co.uk, is built from it into `live/site` by `python3 live/build.py . live/site` and published by Cloudflare when that is pushed to main. Don't set a custom domain in GitHub Pages: it would affect the dev address.
