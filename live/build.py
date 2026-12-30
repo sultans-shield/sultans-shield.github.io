@@ -63,6 +63,8 @@ w=rep(w,"every Sultan's Shield app","every live Rabb Reconnect app"); (out/'sw.j
 (out/'_redirects').write_text(''.join(f'/{a} /#soon 302\n/{a}/* /#soon 302\n' for a in soon)+'/support / 302\n/support/* / 302\n')
 for p in out.rglob('*'):
     if p.suffix in('.html','.js','.webmanifest') and 'pdfjs' not in p.parts: p.write_text(live(p.read_text()))
+# no-transform stops Cloudflare adding its visitor analytics script to the pages. Ariff's rule: no usage counts, ever.
+(out/'_headers').write_text('/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n')
 # Progress is kept per address, so www and http always move to the plain https address.
 W="<script>if(/rabbreconnect/.test(location.hostname)&&(location.hostname.startsWith('www.')||location.protocol==='http:'))location.replace('https://"+LIVE+"'+location.pathname+location.hash)</script>"
 for p in out.rglob('*.html'):
