@@ -5,7 +5,7 @@ Never edit live/site by hand. To launch an app: move it from SOON to LAUNCHED. T
 Commit and push live/site; Cloudflare publishes it using wrangler.jsonc in the repository root."""
 import re,sys,shutil,pathlib,html
 LAUNCHED=['wudhureconnect','salahreconnect','salahtracker','waqtreconnect']
-HOLD=['salahtracker']   # agreed for launch, waiting for the after-midnight fix. Empty this list once it is fixed on dev.
+HOLD=[]   # apps agreed for launch but waiting for a fix
 SOON=['khatm30days','duareconnect','amanahreconnect','khatm24','hifz365','quranwords','asmaulhusna','sahabahreconnect','flight-salah']
 DEV='sultans-shield.github.io'; LIVE='rabbreconnect.co.uk'
 src,out=map(pathlib.Path,sys.argv[1:3]); mock='--mockup' in sys.argv
