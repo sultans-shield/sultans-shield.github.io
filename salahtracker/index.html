@@ -34,6 +34,8 @@ nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:420px;margin-top:22px}.stats div{border:1px solid #8a6a2c;border-radius:14px;padding:10px 6px}.stats b{display:block;font-size:22px;color:#fff}.stats span{font-size:13px;color:#e3cf9f}
 #home details.srcs{margin:26px auto 0;max-width:calc(36ch + 40px);width:100%;padding:0 20px;text-align:left;font-size:15px;line-height:1.45}#home details.srcs summary{cursor:pointer;min-height:44px;padding:10px 0;text-align:center;opacity:.85}details.srcs dl{margin:6px 0 0}details.srcs dt{font-weight:700}details.srcs dd{margin:0 0 10px;opacity:.9}details.srcs a{color:inherit}
 #home footer{margin-top:28px;border-top:2px solid #fff;background:rgba(0,0,0,.22);padding:20px;font-size:17px}#home footer p{max-width:580px;margin:0 auto}#home footer a{display:inline;min-height:0;padding:0;background:none;color:#fff;font-weight:400;text-decoration:underline}#home footer .mo{display:inline-block;padding:10px 0 0}#home footer{text-align:center;font-size:15px;line-height:1.5;color:#e3cf9f}
+.mvb{width:100%;max-width:420px;margin-top:22px;padding:16px;border-radius:16px;border:1px solid #8a6a2c;background:rgba(255,255,255,.07);text-align:left}.mvb h3{margin:0;color:#fff}.mvb a{display:grid;place-items:center;min-height:52px;border-radius:14px;background:#fff;color:#b8264f;font-weight:700;text-decoration:none;margin-top:12px}.mvb button{border:0;background:none;color:#fff;text-decoration:underline;padding:0;margin-top:6px}
+#di{width:calc(100% - 32px);max-width:480px;max-height:85vh;border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink)}#di::backdrop{background:rgba(0,0,0,.45)}#di textarea{width:100%;margin-top:12px;font:14px/1.4 monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}#saved ol{padding-left:22px;margin:8px 0 0}#saved .lk{border:0;background:none;color:var(--rose);text-decoration:underline;padding:0}
 /* Today */
 .day{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:8px}.day button{padding:0;font-size:22px}.day div{text-align:center}.day b{display:block;font-size:19px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.pr .n{font-weight:700;font-size:19px}.pr .n small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
@@ -60,7 +62,9 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="dots" id="dots"></div>
 <p id="verdict"></p><p class="s" id="hs"></p>
 <div class="stats"><div><b id="h1"></b><span>day streak</span></div><div><b id="h2"></b><span>in jama'ah this week</span></div><div><b id="h3"></b><span>Qada left</span></div></div>
+<div class="mvb" id="hS" hidden></div>
 <div class="go2"><a href="#today">Mark today's prayers</a><a href="#adhkar">Adhkar</a></div>
+<p><a href="#saved" style="color:inherit">Keep my prayer log safe</a></p>
 <details class="srcs"><summary>Sources</summary><dl>
 <dt>Every good deed counts at least ten</dt><dd>Quran, <a href="https://quran.com/6/160" target="_blank" rel="noopener">al-An'am 6:160</a></dd>
 <dt>Jama'ah is 27 or 25 times better</dt><dd><a href="https://sunnah.com/bukhari:645" target="_blank" rel="noopener">Sahih al-Bukhari 645</a> and <a href="https://sunnah.com/bukhari:646" target="_blank" rel="noopener">646</a></dd>
@@ -105,9 +109,14 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <h3>Last 5 weeks</h3><p class="s">Green: all five prayed. Gold: some prayed. Tap a day to open it.</p><div class="cal" id="cal"></div>
 <div class="card"><div class="rw"><span>Good deeds this week, at least</span><b id="pw">0</b></div><div class="rw mt"><span>Since you started</span><b id="pa">0</b></div></div>
 <h3>Qada made up</h3><div id="pq"></div>
+<a class="wide" style="border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none" href="#saved">Keep my prayer log safe</a>
 <button class="wide" id="clr">Clear all my data</button>
 <p class="s">Everything stays on this phone. Nothing is sent to us (<a href="/screentime/">details</a>).</p>
 </div></section>
+
+<section id="saved" hidden><div class="v"><h2>Keep my prayer log safe</h2><div id="sv"></div><input type="file" id="sf" accept=".json,application/json" aria-label="Choose a saved copy" hidden></div></section>
+
+<dialog id="di" aria-labelledby="ih"><h3 id="ih" style="margin:0" tabindex="-1"></h3><div id="ib"></div><button class="wide" id="ic">Cancel</button></dialog>
 
 <nav aria-label="Main"><div>
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
@@ -121,9 +130,17 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='salahtracker',PR=[['f','Fajr'],['z','Zuhr'],['a','Asr'],['m','Maghrib'],['i','Isha'],['w','Witr']],FARD=['f','z','a','m','i'];
 const DEF={d:{},q:null,qd:{},pace:1,rm:true,c:{},cd:'',calc:{sx:'m',dob:'',pub:15,reg:'',shr:'0',hd:6,nb:0,nd:40}};
-let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K))||{})}catch(e){S={...DEF}}
+// The log must survive every update. The key K never changes, old saves must keep loading, and each day's first visit keeps
+// an untouched copy before this version changes anything. The newest five copies stay on the phone (see #saved).
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const CP=K+'_copy_',copies=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(CP)).sort().reverse()}catch(e){return[]}},now=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+const keep=raw=>{if(raw&&put(CP+now(),raw))for(const k of copies().slice(5))localStorage.removeItem(k)};
+let S,LAST=get(K),saves=true,BAD=false,old0=null;try{old0=JSON.parse(LAST)}catch(e){}
+if(isO(old0)){if(!copies().some(k=>k.startsWith(CP+now().slice(0,10))))keep(LAST)}else if(LAST){BAD=true;if(!get(K+'_unread'))put(K+'_unread',LAST)}
+S=Object.assign({},DEF,{d:{},qd:{},c:{}},isO(old0)?old0:{});
 for(const k of['d','qd','c'])if(typeof S[k]!=='object'||!S[k])S[k]={};S.calc=Object.assign({},DEF.calc,S.calc||{});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+// If the phone's storage is full, the oldest copies make way for the log itself.
+const save=()=>{const r=JSON.stringify(S);saves=put(K,r);for(const k of copies().reverse()){if(saves)break;localStorage.removeItem(k);saves=put(K,r)}if(saves)LAST=r};
 const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>key(new Date());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 const nf=n=>Math.round(n).toLocaleString('en-GB');
@@ -221,13 +238,71 @@ const progV=()=>{const t=today();let n=0,j=0,w=0,all=0;for(let i=0;i<30;i++){con
  $('cal').innerHTML=h;
  $('pq').innerHTML=S.q?`<p>${nf(PR.reduce((s,[p])=>s+(S.qd[p]||0),0))} made up, ${nf(qLeft())} to go. <a href="#qada">Open Qada</a></p>`:'<p class="s">Not set up yet. <a href="#qada">Work out your Qada</a></p>'};
 $('cal').onclick=e=>{const c=e.target.closest('[data-k]');if(c){cur=c.dataset.k;location.hash='#today'}};
-$('clr').onclick=()=>{if(confirm('Delete every prayer, Qada and adhkar record on this phone? This cannot be undone.')){S={...DEF,d:{},qd:{},c:{},calc:{...DEF.calc}};save();go()}};
+$('clr').onclick=()=>{if(confirm('Delete every prayer, Qada and adhkar record on this phone? This cannot be undone.')){for(const k of[...copies(),K+'_unread'])localStorage.removeItem(k);BAD=false;S={...DEF,d:{},qd:{},c:{},calc:{...DEF.calc}};save();go()}};
 
-const VW=['home','today','qada','adhkar','progress'];
-const go=()=>{home();todayV();qadaV();progV();dkV()};
-const view=()=>{const v=VW.includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const x of VW)$(x).hidden=x!==v;
+// Keeping the log safe: a file the person saves, copies kept on the phone, and moving from the old web address.
+// Phones keep each web address's log apart. The old address is written in two parts so the live build does not change it.
+const OLD='https://sultans-shield.github'+'.io',NEW='https://rabbreconnect.co'+'.uk',isOld=location.origin===OLD,isNew=location.origin===NEW,ICON=navigator.standalone===true,DAYK=/^\d{4}-\d\d-\d\d$/,PK=PR.map(p=>p[0]);
+const num=x=>Number.isFinite(+x)?Math.max(0,Math.min(1e6,Math.round(+x))):0,tot=o=>PK.reduce((t,p)=>t+num((o||{})[p]),0),pl=(n,a,b)=>nf(n)+' '+(n===1?a:b);
+const cnt=o=>({p:Object.values(o.d||{}).reduce((t,x)=>t+PK.filter(p=>x&&x[p]&&x[p].p).length,0),m:tot(o.qd),q:o.q?tot(o.q):0,x:Object.values(o.d||{}).length});
+const any=o=>{const c=cnt(o);return c.p+c.m+c.q+c.x>0},says=o=>{const c=cnt(o);return pl(c.p,'prayer','prayers')+' marked'+(c.q?`, and ${nf(c.m)} of ${nf(c.q)} Qada made up`:'')};
+// A file can come from anywhere, so only known fields are taken, each as the type it should be.
+const incoming=o=>{if(!isO(o)||!isO(o.d))return null;const nums=q=>isO(q)?Object.fromEntries(PK.map(p=>[p,num(q[p])])):null,days=l=>isO(l)?Object.fromEntries(Object.entries(l).filter(([k])=>DAYK.test(k)).map(([k,n])=>[k,num(n)])):{},r={d:{},q:nums(o.q),qd:nums(o.qd)||{},qlog:days(o.qlog),c:{},cd:DAYK.test(o.cd)?o.cd:''};
+ for(const k in o.d)if(DAYK.test(k)&&isO(o.d[k]))for(const p of PK){const x=o.d[k][p];if(isO(x)&&(x.p||x.j||x.x))(r.d[k]=r.d[k]||{})[p]={p:!!(x.p||x.j),j:!!x.j,x:!!x.x&&!x.p&&!x.j}}
+ if(isO(o.c))for(const d of DK)if(o.c[d.id])r.c[d.id]=num(o.c[d.id]);if(o.qc)r.qc=num(o.qc);if(o.cn)r.cn=num(o.cn);r.pace=Math.min(5,num(o.pace)||1);const c=isO(o.calc)?o.calc:{};r.calc={sx:c.sx==='f'?'f':'m',dob:DAYK.test(c.dob)?c.dob:'',reg:DAYK.test(c.reg)?c.reg:'',shr:['25','50','75'].includes(String(c.shr))?String(c.shr):'0'};for(const f of['pub','hd','nb','nd'])r.calc[f]=c[f]===undefined?DEF.calc[f]:num(c[f]);return r};
+// Adds B to A. Nothing in A is removed, and bringing the same log in twice does not count anything twice.
+const inside=(b,a)=>PK.every(p=>num((b.qd||{})[p])<=num((a.qd||{})[p]))&&Object.keys(b.qlog||{}).every(k=>num(b.qlog[k])<=num((a.qlog||{})[k]));
+const merge=(A,B)=>{const missed=(o,p)=>Object.values(o.d).filter(x=>x[p]&&x[p].x).length,base=(o,p)=>Math.max(0,num((o.q||{})[p])-missed(o,p)),bs=PK.map(p=>A.q&&A.qc?base(A,p):Math.max(base(A,p),base(B,p)));
+ for(const k in B.d){const a=A.d[k]=A.d[k]||{};for(const p in B.d[k]){const x=a[p]||{},y=B.d[k][p],pr=!!(x.p||y.p);a[p]={p:pr,j:!!(x.j||y.j),x:!pr&&!!(x.x||y.x)}}}
+ if(A.q||B.q){A.q={};PK.forEach((p,i)=>A.q[p]=bs[i]+missed(A,p))}
+ // Made-up counts: an earlier state of the same log adds nothing, a log brought before adds only what is new in it, and any other log is added.
+ A.qlog=A.qlog||{};if(inside(A,B)){A.qd={...B.qd};A.qlog={...B.qlog}}else if(!inside(B,A)){const z=A.br&&inside(A.br,B)?A.br:{qd:{},qlog:{}};for(const p of PK)A.qd[p]=num(A.qd[p])+num(B.qd[p])-num((z.qd||{})[p]);for(const k in B.qlog)A.qlog[k]=num(A.qlog[k])+B.qlog[k]-num((z.qlog||{})[k])}
+ A.br={qd:B.qd,qlog:B.qlog};if(A.q)for(const p of PK)A.qd[p]=Math.min(A.q[p],num(A.qd[p]));
+ if(!A.qc&&!A.calc.dob){A.calc=B.calc;A.pace=B.pace;if(B.qc)A.qc=B.qc;if(B.cn)A.cn=B.cn}
+ if(B.cd===today()){if(A.cd!==B.cd){A.cd=B.cd;A.c={}}for(const i in B.c)A.c[i]=Math.max(num(A.c[i]),B.c[i])}return A};
+let SM='';try{SM=sessionStorage.getItem(K+'_msg')||'';sessionStorage.removeItem(K+'_msg')}catch(e){}
+const say=t=>{$('sm1').textContent=t},pop=(t,h)=>{$('ih').textContent=t;$('ib').innerHTML=h;if(!$('di').open)$('di').showModal();$('ih').focus()};$('ic').onclick=()=>$('di').close();
+const swap=(raw,msg)=>{keep(get(K));$('di').close();if(!put(K,raw)){say('There is no room left on this phone, so nothing was changed.');return}LAST=raw;try{sessionStorage.setItem(K+'_msg',msg)}catch(e){}history.replaceState(null,'','#saved');location.reload()};
+const offer=(o,from)=>{const B=incoming(o);if(!B||!any(B)){say(from==='old'?'There is no prayer log at the old address in this browser. If you used the app from a Home Screen icon or a different browser, open it there and use Copy my log.':'That is not a SalahTracker copy.');$('di').close();return}
+ pop('Bring this log in?',`<p>Found ${says(B)}.</p><p class="s">It is added to what is here now. Nothing already here is removed.</p><button class="wide p" id="so">Bring it in</button>`);$('so').onclick=()=>{put(K+'_mv','1');swap(JSON.stringify(merge(JSON.parse(JSON.stringify(S)),B)),'Your prayer log is here. Brought in: '+says(B)+'.')}};
+const pack=()=>JSON.stringify({app:K,at:new Date().toISOString(),data:S}),read=t=>{let o;try{o=JSON.parse(t)}catch(e){}return isO(o)&&o.app===K?o.data:null};
+const copyAll=async()=>{try{await navigator.clipboard.writeText(pack());say('Copied. Now open the app where you want your log, go to "Keep my prayer log safe" and tap "Paste my log".')}catch(e){pop('Copy your log',`<p class="s">Select everything in the box and copy it.</p><textarea id="tx" rows="6" readonly aria-label="Your log">${esc(pack())}</textarea>`);$('tx').focus();$('tx').select()}};
+const pasteAll=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(read(t))return offer(read(t),'paste');
+ pop('Paste your log','<p class="s">Copy it first where you used the app before. Then press and hold in this box and choose Paste.</p><textarea id="tx" rows="5" aria-label="Paste here"></textarea><p class="s" id="se" role="alert" style="color:var(--rose)"></p><button class="wide p" id="sg">Continue</button>');$('sg').onclick=()=>{const o=read($('tx').value.trim());if(o)offer(o,'paste');else $('se').textContent='That is not a SalahTracker log. Tap "Copy my log" in the other place, then try again.'}};
+const backup=async()=>{if(window.claude){say('This view cannot save files. Use Copy my log instead.');return}const n='salah-log-'+today()+'.json',fl=new File([pack()],n,{type:'application/json'}),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let sent=false;if(ios&&navigator.canShare?.({files:[fl]}))try{await navigator.share({files:[fl]});sent=true}catch(e){if(e.name==='AbortError'){say('Not saved.');return}}
+ if(!sent){const a=document.createElement('a'),u=URL.createObjectURL(fl);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}say('Copy made. Keep it somewhere safe, such as your files or an email to yourself.')};
+// The old address opens the new one, which asks for the log. It passes between the two tabs and nowhere else.
+const PATH='/salahtracker/',answer=(from,src,fn)=>{const f=e=>{if(e.origin===from&&e.source===src&&e.data?.app===K&&fn(e.data)!==false)removeEventListener('message',f)};addEventListener('message',f)},parsed=t=>{try{return JSON.parse(t)}catch(e){return null}};
+const give=()=>{const w=window.open(NEW+PATH+'#bring');if(!w){location.href=NEW+PATH+'#bring';return}answer(NEW,w,d=>{if(!d.ask)return false;w.postMessage({app:K,raw:get(K)},NEW)})};
+const bring=()=>{const w=window.open(OLD+PATH+'#send','salahold');if(!w){say('Your browser stopped the old address from opening. Allow pop-ups for this page and try again.');return}say('Looking at the old address…');const tm=setTimeout(()=>say('The old address did not answer. Open the app the way you used to, go to "Keep my prayer log safe" and tap Copy my log, then paste it here.'),2e4);answer(OLD,w,d=>{if(!('raw'in d))return false;clearTimeout(tm);say('');offer(parsed(d.raw),'old')})};
+const saved=()=>{const c=copies().map(k=>{const o=parsed(get(k));return isO(o)&&isO(o.d)&&any(o)?{k,o}:null}).filter(Boolean),L=k=>{const[d,t]=k.slice(CP.length).split('T');return parse(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+t.slice(0,5)},msg=SM;SM='';
+ $('sv').innerHTML=`<p>Updates to the app keep your prayers, Qada and adhkar. They are stored on this phone only, so save a copy now and then in case the phone is lost or its browser is cleared.</p>
+ <p class="s"><b>${any(S)?'Here now: '+says(S)+'.':'Nothing is marked here yet.'}</b></p><p id="sm1" role="status" style="color:var(--gold);font-weight:700">${esc(msg)}</p>
+ ${saves?'':'<div class="note"><b>This browser is not saving</b>It may be in private mode, or full.</div>'}${BAD?'<div class="note"><b>Your log could not be read</b>The app has kept it aside. Go back to an earlier copy below, or bring in one you saved.</div>':''}
+ ${isOld?`<h3>Move to the new site</h3><p class="s">The app is now at rabbreconnect.co.uk.</p>${ICON?'':'<button class="wide p" id="s6">Move my log to the new site</button><p class="s">Use this if you open the new site in this browser. It opens in a new tab and shows what it found. Tap Bring it in. Nothing here is removed.</p>'}<p class="s">${ICON?'Tap':'If that does not work, or you use an iPhone Home Screen icon, tap'} Copy my log below. Then open the new app, tap "Keep my prayer log safe" on its Home page, and tap Paste my log.</p>`:''}
+ <h3>Copy and paste</h3><p class="s">On an iPhone, the app on your Home Screen and the page in Safari keep separate logs. Copy the log where it is, then open this page in the other place and paste it.</p><button class="wide ${ICON&&!any(S)?'':'p'}" id="s4">Copy my log</button><button class="wide ${ICON&&!any(S)?'p':''}" id="s5">Paste my log</button>
+ <h3>Save a copy</h3><button class="wide p" id="s1">Save a copy</button><p class="s">This makes a file with everything in it. Anyone who opens the file can read it, so keep it private.</p><button class="wide" id="s2">Bring in a saved copy</button>
+ ${isNew&&!ICON?`<h3>Used the app before it moved?</h3><p class="s">The app used to be at sultans-shield.github${'.'}io. Prayers marked there do not show here until you bring them across. A page opens for a moment and closes again. Nothing is sent over the internet.</p><button class="wide p" id="s3">Bring my old log across</button>`:''}
+ <h3>Earlier copies on this phone</h3><p class="s">The app keeps the last few by itself, one for each day you open it.</p>${c.length?c.map((x,i)=>`<div class="card"><b>${L(x.k)}</b><p class="s">${says(x.o)}</p><button class="lk" data-cp="${i}">Go back to this copy</button></div>`).join(''):'<p class="s">None yet.</p>'}
+ <h3>On an iPhone</h3><p class="s">Safari can clear a page's log if you do not open it for a week. An app on your Home Screen is not cleared this way, so it is the safer place to use. It starts empty, so move your log into it first.</p>`;
+ $('s1').onclick=backup;$('s2').onclick=()=>$('sf').click();$('s4').onclick=copyAll;$('s5').onclick=pasteAll;if($('s3'))$('s3').onclick=bring;if($('s6'))$('s6').onclick=give;
+ for(const b of $('sv').querySelectorAll('[data-cp]'))b.onclick=()=>{const x=c[+b.dataset.cp];pop('Go back to this copy?',`<p>It holds ${says(x.o)}, from ${L(x.k)}.</p><p class="s">It replaces what is here now. What is here now is kept as a copy too, so you can change your mind.</p><button class="wide p" id="so">Go back to it</button>`);$('so').onclick=()=>swap(get(x.k),'Done. You are back to the copy from '+L(x.k)+'.')}};
+$('sf').onchange=async()=>{const f=$('sf').files[0];$('sf').value='';if(f)offer(read(await f.text()),'file')};
+const safe=()=>{const b=$('hS'),mv=get(K+'_mv'),h=!saves?['This browser is not saving','It may be in private mode, or full.','What can I do?']:BAD?['Your log could not be read','It has been kept aside, and earlier copies are on this phone.','Get my log back']:
+  isOld&&!mv&&any(S)?['SalahTracker has moved','The app is now at rabbreconnect.co.uk. Your prayer log does not move by itself, so take it with you.','Move my log',1]:
+  isNew&&!mv&&today()<'2027-04-01'||ICON&&!mv&&!any(S)?['Used this somewhere else before?','Prayers marked at the old address or in another browser do not show here by themselves.','Bring my old log here',1]:null;
+ b.hidden=!h;b.innerHTML=h?`<h3>${h[0]}</h3><p class="s">${h[1]}</p><a href="#saved">${h[2]}</a>${h[3]?`<button id="hx">${isOld?'Not now':'I have nothing to bring'}</button>`:''}`:'';if($('hx'))$('hx').onclick=()=>{put(K+'_mv','1');safe()}};
+if(isOld&&location.hash==='#send'&&window.opener){window.opener.postMessage({app:K,raw:get(K)},NEW);setTimeout(()=>window.close(),300)}
+if(any(S))navigator.storage?.persist?.().catch(()=>{});
+
+const VW=['home','today','qada','adhkar','progress','saved'];
+const go=()=>{home();safe();todayV();qadaV();progV();dkV()};
+const view=()=>{const h=location.hash.slice(1),v=VW.includes(h)?h:h==='bring'||h==='send'?'saved':'home';if(v==='saved')saved();for(const x of VW)$(x).hidden=x!==v;
  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);if(v==='today'&&!$('today').dataset.k){}go();scrollTo(0,0)};
 addEventListener('hashchange',view);view();
+if(isNew&&location.hash==='#bring'&&window.opener){const o=window.opener,tm=setTimeout(()=>say('Nothing has arrived yet. Tap "Bring my old log across" below.'),5e3);answer(OLD,o,d=>{if(!('raw'in d))return false;clearTimeout(tm);offer(parsed(d.raw),'old')});o.postMessage({app:K,ask:1},OLD)}
+// Another tab may have saved since this one was last looked at. Load its log rather than write over it.
+addEventListener('visibilitychange',()=>{if(!document.hidden&&get(K)!==null&&get(K)!==LAST)location.reload()});
 // When the date changes, move an open Today page on to the new day. A past day opened on purpose stays put.
 let day=today();const roll=()=>{const t=today();if(t===day)return false;if(cur===day)cur=t;day=t;go();return true};setInterval(roll,1000);addEventListener('visibilitychange',roll);addEventListener('pageshow',roll);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
