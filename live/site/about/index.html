@@ -31,7 +31,9 @@ input{font:inherit;min-height:52px;border-radius:12px;border:1px solid var(--lin
 <h2>What Rabb Reconnect is</h2>
 <p>So, with the help of scholars and teachers, I began building simple tools to keep myself organised and turn back to Him. They're free, with no ads and no sign-up.</p>
 <p>They begin with wudhu, salah and planning the day around our prayers. More will follow, insha'Allah, for the Quran, zikr and daily life.</p>
-<video class="intro" controls playsinline preload="none" width="720" height="1280" poster="/about/intro.jpg" aria-label="A 42 second look at the first four Rabb Reconnect apps"><source src="/about/intro.mp4" type="video/mp4"></video>
+<video class="intro" src="/about/intro.mp4" controls playsinline preload="metadata" width="720" height="1280" poster="/about/intro.jpg" aria-label="A 42 second look at the first four Rabb Reconnect apps"></video>
+<script>{// iPhones can ignore the first press of play until the video's details have loaded. If it hasn't started, this presses pause and play again.
+const v=document.querySelector('.intro');let busy=false;v.addEventListener('play',()=>{if(busy||v.readyState)return;busy=true;let n=0;const again=()=>{if(v.readyState||v.paused||n++>3){busy=false;return}v.pause();v.play().catch(()=>{});setTimeout(again,1500)};setTimeout(again,600)})}</script>
 <p>If they help me, I pray they help you. Please keep me in your duas.</p>
 <a class="btn" href="/">See all the apps</a>
 <p class="s" style="margin-top:24px">Made by Mr A Sultan, who also shares tips on staying ahead of scammers at <a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener">@sultans.shield on Instagram</a>.</p>
