@@ -18,6 +18,8 @@ def live(s):
     s=s.replace(' (draft)</title>','</title>')
     return s.replace(r"/(^|\.)github\.io$|^localhost$/",r"/^rabbreconnect\.co\.uk$|^localhost$/")
 h=(src/'index.html').read_text()
+# The dev home page carries a "Test site" label, which must never reach the live site.
+h,n=re.subn(r'<b id="testsite".*?</b>','',h); assert n==1 and 'test site' not in h.lower(),'Test site label'
 tiles={m[1]:m[0] for m in re.finditer(r'<a class="a" href="/([^/"]+)/">.*?</a>',h,re.S)}
 assert set(now+soon)<=set(tiles),set(now+soon)-set(tiles)
 def soonli(a):
