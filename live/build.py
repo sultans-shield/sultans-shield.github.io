@@ -30,7 +30,8 @@ groups=('<section class="g now" aria-labelledby="now"><h2 id="now">Ready to use<
  +''.join(map(soonli,soon))+'</ul></section>\n')
 a=h.index('<div class="groups">')+len('<div class="groups">'); b=h.index('</div>\n<div class="ex">')
 h=h[:a]+'\n'+groups+h[b:]
-css='''.groups,.groups .g{min-width:0}.now{background:#0e4742}.g.soon{background:light-dark(#fff,#13201e);color:var(--ink);border:1px solid var(--line);scroll-margin-top:16px}.g.soon>p{color:var(--soft)}
+# In Ready to use, the third app onwards gets a full-width tile, for the longer descriptions. If the first apps merge, change n+3 to match.
+css='''.groups,.groups .g{min-width:0}.now{background:#0e4742}.now li:nth-child(n+3){grid-column:1/-1}.now li:nth-child(n+3) .a{flex-direction:row;align-items:center;gap:14px}.g.soon{background:light-dark(#fff,#13201e);color:var(--ink);border:1px solid var(--line);scroll-margin-top:16px}.g.soon>p{color:var(--soft)}
 .g.soon ul,.g.soon ul:not(.one){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}.g.soon li,.g.soon ul:not(.one) li:last-child:nth-child(odd){grid-column:auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 .ex{grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.ex{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>'''
