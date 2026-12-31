@@ -4,9 +4,9 @@ Usage, from the repository root: python3 live/build.py . live/site   (add --mock
 Never edit live/site by hand. To launch an app: move it from SOON to LAUNCHED. To release a change to a launched app: just rebuild.
 Commit and push live/site; Cloudflare publishes it using wrangler.jsonc in the repository root."""
 import re,sys,shutil,pathlib,html
-LAUNCHED=['wudhureconnect','salahreconnect','salahtracker','waqtreconnect']
+LAUNCHED=['wudhureconnect','salahreconnect','salahtracker','waqtreconnect','amanahreconnect']
 HOLD=[]   # apps agreed for launch but waiting for a fix
-SOON=['khatm30days','duareconnect','amanahreconnect','khatm24','hifz365','quranwords','asmaulhusna','sahabahreconnect','flight-salah']
+SOON=['khatm30days','duareconnect','khatm24','hifz365','quranwords','asmaulhusna','sahabahreconnect','flight-salah']
 DEV='sultans-shield.github.io'; LIVE='rabbreconnect.co.uk'
 src,out=map(pathlib.Path,sys.argv[1:3]); mock='--mockup' in sys.argv
 if mock: HOLD=[]
@@ -35,9 +35,9 @@ css='''.groups,.groups .g{min-width:0}.now{background:#0e4742}.g.soon{background
 .ex{grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.ex{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>'''
 h=rep(h,'</style>',css)
-TAG='Free apps for wudhu, salah and your day.'
-h=h.replace('Free apps for salah, Quran, zikr and daily life.',TAG).replace('Rabb Reconnect: free apps for salah, Quran, zikr and daily life.','Rabb Reconnect: free apps for wudhu, salah and your day.')
-h=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Rabb Reconnect: free apps for wudhu, salah and your day, with more on the way.',h)
+TAG='Free apps for your salah, your time and your wealth, to help you be ready to meet Allah.'
+h=h.replace('Free apps for salah, Quran, zikr and daily life.',TAG).replace('Rabb Reconnect: free apps for salah, Quran, zikr and daily life.',TAG.replace('Free','Rabb Reconnect: free'))
+h=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Rabb Reconnect: free apps for your salah, your time and your wealth, with more on the way.',h)
 h=re.sub(r'(<meta name="claude:search" content=")[^"]*',r'\1Launch home page for Rabb Reconnect, free apps for Muslims. Apps that are ready open in one tap from a green panel; a second panel shows the icons of apps coming soon. A hub or landing page.',h)
 h=rep(h,'All 14 apps are saved here',f'All {len(now)} apps are saved here'); h=rep(h,'Audio, videos and the league still need a connection.','Videos still need a connection.')
 h=rep(h,', unless you join the Khatm30days league','')
@@ -53,7 +53,7 @@ shutil.copytree(src/'icons',out/'icons')
 for a in now+['about']: shutil.copytree(src/a,out/a)
 s=(src/'screentime/index.html').read_text()
 s=rep(s,"Sultan's Shield","Rabb Reconnect",0)
-s=rep(s," Wealth Reconnect, Dua Reconnect and Seerah Reconnect don't keep a count at all.",''); s,n=re.subn(r'<p class="s">Until 28 December 2026.*?</p>','',s); assert n==1
+s=rep(s," Wealth Reconnect, Dua Reconnect and Seerah Reconnect don't keep a count at all."," Wealth Reconnect doesn't keep a count at all."); s,n=re.subn(r'<p class="s">Until 28 December 2026.*?</p>','',s); assert n==1
 u=rep((src/'support/index.html').read_text(),"Sultan's Shield","Rabb Reconnect",0); (out/'support').mkdir(); (out/'support/index.html').write_text(u)
 (out/'screentime').mkdir(); (out/'screentime/index.html').write_text(s)
 w=(src/'sw.js').read_text()
