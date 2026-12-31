@@ -2,7 +2,7 @@
 // Online visitors always get the latest page; the saved copy is used when there is no connection, or after 4 seconds on a slow one.
 // Copies saved before SINCE still have the old screen time counter, so they are replaced on the next visit. The saved copy stays until the new one has arrived.
 const C='rabb-reconnect-v1',AGE=12*36e5,SINCE=Date.parse('2026-12-28T21:26Z'),O=self.location.origin,APPS=['wudhureconnect', 'salahreconnect', 'salahtracker', 'waqtreconnect'],
- PAGES=['/',...[...APPS,'about','screentime'].map(a=>`/${a}/`)],FILES=['/manifest.webmanifest','/apple-touch-icon.png','/favicon.ico'],FONT=/^fonts\.(googleapis|gstatic)\.com$/;
+ PAGES=['/',...[...APPS,'about','support','screentime'].map(a=>`/${a}/`)],FILES=['/manifest.webmanifest','/apple-touch-icon.png','/favicon.ico'],FONT=/^fonts\.(googleapis|gstatic)\.com$/;
 const fonts=async(c,html)=>{const m=html.match(/href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/);if(!m)return;const u=m[1].replace(/&amp;/g,'&');if(await c.match(u))return;
  try{const r=await fetch(u);if(!r.ok)return;const t=await r.clone().text(),l=[...t.matchAll(/\/\* (?:latin|latin-ext|arabic) \*\/[^}]*url\((https:[^)]+)\)/g)].map(x=>x[1]);await Promise.all(l.map(async x=>{if(!await c.match(x))await c.add(x)}));await c.put(u,r)}catch(e){}};
 const save=async(c,p)=>{const r=await fetch(O+p,{cache:'reload'});if(!r.ok||r.redirected)throw 0;const t=await r.clone().text();await c.put(O+p,r);await fonts(c,t)};

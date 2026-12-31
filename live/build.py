@@ -30,10 +30,9 @@ a=h.index('<div class="groups">')+len('<div class="groups">'); b=h.index('</div>
 h=h[:a]+'\n'+groups+h[b:]
 css='''.groups,.groups .g{min-width:0}.now{background:#0e4742}.g.soon{background:light-dark(#fff,#13201e);color:var(--ink);border:1px solid var(--line);scroll-margin-top:16px}.g.soon>p{color:var(--soft)}
 .g.soon ul,.g.soon ul:not(.one){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}.g.soon li,.g.soon ul:not(.one) li:last-child:nth-child(odd){grid-column:auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
-.ex{grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.ex{grid-template-columns:1fr 1fr}}
+.ex{grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.ex{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>'''
 h=rep(h,'</style>',css)
-h=re.sub(r'<a href="/support/">.*?</a>','',h,flags=re.S)
 TAG='Free apps for wudhu, salah and your day.'
 h=h.replace('Free apps for salah, Quran, zikr and daily life.',TAG).replace('Rabb Reconnect: free apps for salah, Quran, zikr and daily life.','Rabb Reconnect: free apps for wudhu, salah and your day.')
 h=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Rabb Reconnect: free apps for wudhu, salah and your day, with more on the way.',h)
@@ -53,14 +52,15 @@ for a in now+['about']: shutil.copytree(src/a,out/a)
 s=(src/'screentime/index.html').read_text()
 s=rep(s,"Sultan's Shield","Rabb Reconnect",0)
 s=rep(s," Wealth Reconnect, Dua Reconnect and Seerah Reconnect don't keep a count at all.",''); s,n=re.subn(r'<p class="s">Until 28 December 2026.*?</p>','',s); assert n==1
+u=rep((src/'support/index.html').read_text(),"Sultan's Shield","Rabb Reconnect",0); (out/'support').mkdir(); (out/'support/index.html').write_text(u)
 (out/'screentime').mkdir(); (out/'screentime/index.html').write_text(s)
 w=(src/'sw.js').read_text()
 w,n=re.subn(r'APPS=\[[^\]]*\]','APPS='+repr(now),w); assert n==1
-w=rep(w,"'about','support','screentime'","'about','screentime'"); w=rep(w,"C='sultans-shield-v1'","C='rabb-reconnect-v1'"); w=rep(w,"startsWith('sultans-shield-')","startsWith('rabb-reconnect-')")
+w=rep(w,"C='sultans-shield-v1'","C='rabb-reconnect-v1'"); w=rep(w,"startsWith('sultans-shield-')","startsWith('rabb-reconnect-')")
 w=rep(w,"every Sultan's Shield app","every live Rabb Reconnect app"); (out/'sw.js').write_text(w)
 (out/'404.html').write_text(f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Rabb Reconnect</title><style>:root{{color-scheme:light dark}}body{{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;font:18px/1.5 system-ui,sans-serif;background:light-dark(#f7f8f6,#0c1413);color:light-dark(#14211f,#eaf1ee)}}a{{color:light-dark(#b8264f,#ff8fa9)}}</style></head><body><h1>Page not found</h1><p><a href="/">Go to all the apps</a></p></body></html>''')
 # Links inside the apps to something not launched yet land on the Coming soon panel.
-(out/'_redirects').write_text(''.join(f'/{a} /#soon 302\n/{a}/* /#soon 302\n' for a in soon)+'/support / 302\n/support/* / 302\n')
+(out/'_redirects').write_text(''.join(f'/{a} /#soon 302\n/{a}/* /#soon 302\n' for a in soon))
 for p in out.rglob('*'):
     if p.suffix in('.html','.js','.webmanifest') and 'pdfjs' not in p.parts: p.write_text(live(p.read_text()))
 # no-transform stops Cloudflare adding its visitor analytics script to the pages. Ariff's rule: no usage counts, ever.
