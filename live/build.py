@@ -6,7 +6,7 @@ Commit and push live/site; Cloudflare publishes it using wrangler.jsonc in the r
 import re,sys,shutil,pathlib,html
 LAUNCHED=['wudhureconnect','salahreconnect','salahtracker','waqtreconnect','amanahreconnect']
 HOLD=[]   # apps agreed for launch but waiting for a fix
-SOON=['khatm30days','duareconnect','khatm24','hifz365','quranwords','asmaulhusna','sahabahreconnect','flight-salah']
+SOON=['khatm30days','duareconnect','khatm24','hifz365','quranwords','asmaulhusna','sahabahreconnect','seerahreconnect','flight-salah']
 DEV='sultans-shield.github.io'; LIVE='rabbreconnect.co.uk'
 src,out=map(pathlib.Path,sys.argv[1:3]); mock='--mockup' in sys.argv
 if mock: HOLD=[]
