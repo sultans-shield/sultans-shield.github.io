@@ -8,4 +8,5 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method
   const net=fetch(q).then(async r=>{if(r.ok&&!r.redirected)await c.put(PAGE,r.clone());return r});if(!old)return net;e.waitUntil(net.catch(()=>{}));
   // A slow or captive connection falls back to the saved copy after 4 seconds.
   return Promise.race([net.then(r=>r.ok&&!r.redirected?r:old,()=>old),new Promise(r=>setTimeout(()=>r(old),4000))])})());
+ else if(u.origin===self.location.origin&&/\/amanahreconnect\/pdfjs\/[\w.]+\.js$/.test(u.pathname))e.respondWith(caches.open(C).then(async c=>{const o=await c.match(q.url);if(o)return o;const r=await fetch(q);if(r.ok)await c.put(q.url,r.clone());return r}));
  else if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))e.respondWith(caches.open(C).then(async c=>await c.match(q.url)||fetch(q)))});
