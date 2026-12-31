@@ -13,10 +13,7 @@ if mock: HOLD=[]
 now=[a for a in LAUNCHED if a not in HOLD]; soon=[a for a in LAUNCHED if a in HOLD]+SOON
 def rep(s,a,b,n=1):
     assert s.count(a)>=1,('missing',a[:80]); return s.replace(a,b) if n==0 else s.replace(a,b,n)
-# Wealth Reconnect (was Amanah) is not launched yet: live keeps the old name under Coming soon. At its launch, delete this list and the line in live() that uses it.
-HELD_NAME=[('Wealth Reconnect','Amanah Reconnect')]
 def live(s):
-    for a,b in HELD_NAME: s=s.replace(a,b)
     s=s.replace(DEV,LIVE)
     s=s.replace(' (draft)</title>','</title>')
     return s.replace(r"/(^|\.)github\.io$|^localhost$/",r"/^rabbreconnect\.co\.uk$|^localhost$/")
