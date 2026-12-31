@@ -25,13 +25,17 @@ assert set(now+soon)<=set(tiles),set(now+soon)-set(tiles)
 def soonli(a):
     t=tiles[a]; ic=re.search(r'<span class="ic".*?</svg></span>',t,re.S)[0]; nm=re.search(r'<b>(.*?)</b>',t)[1]
     return f'<li>{ic}<span>{nm}</span></li>'
-groups=('<section class="g now" aria-labelledby="now"><h2 id="now">Ready to use</h2><p>Free, with no ads and no sign-up</p><ul>'
- +''.join(f'<li>{tiles[a]}</li>' for a in now)+'</ul></section>\n<section class="g soon" id="soon" aria-labelledby="soonh"><h2 id="soonh">Coming soon</h2><p>More apps are on their way, in sha Allah.</p><ul>'
+# Launched apps keep the boxes they have on the dev page (Salah Reconnect and so on). A box with nothing launched is left out.
+boxes='';shown=[]
+for s in re.findall(r'<section class="g".*?</section>',h,re.S):
+    li=[x for x in re.findall(r'<li>.*?</li>',s,re.S) if re.search(r'href="/([^/"]+)/"',x)[1] in now]
+    if li: boxes+=re.sub(r'(<ul[^>]*>).*</ul>',lambda m:m[1]+''.join(li)+'</ul>',s,flags=re.S)+'\n'; shown+=[re.search(r'href="/([^/"]+)/"',x)[1] for x in li]
+assert sorted(shown)==sorted(now),(shown,now)
+groups=(boxes+'<section class="g soon" id="soon" aria-labelledby="soonh"><h2 id="soonh">Coming soon</h2><p>More apps are on their way, in sha Allah.</p><ul>'
  +''.join(map(soonli,soon))+'</ul></section>\n')
 a=h.index('<div class="groups">')+len('<div class="groups">'); b=h.index('</div>\n<div class="ex">')
 h=h[:a]+'\n'+groups+h[b:]
-# In Ready to use, the third app onwards gets a full-width tile, for the longer descriptions. If the first apps merge, change n+3 to match.
-css='''.groups,.groups .g{min-width:0}.now{background:#0e4742}.now li:nth-child(n+3){grid-column:1/-1}.now li:nth-child(n+3) .a{flex-direction:row;align-items:center;gap:14px}.g.soon{background:light-dark(#fff,#13201e);color:var(--ink);border:1px solid var(--line);scroll-margin-top:16px}.g.soon>p{color:var(--soft)}
+css='''.groups,.groups .g{min-width:0}@media(min-width:700px){.g.soon{grid-column:1/-1}}.g.soon{background:light-dark(#fff,#13201e);color:var(--ink);border:1px solid var(--line);scroll-margin-top:16px}.g.soon>p{color:var(--soft)}
 .g.soon ul,.g.soon ul:not(.one){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}.g.soon li,.g.soon ul:not(.one) li:last-child:nth-child(odd){grid-column:auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 .ex{grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.ex{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>'''
@@ -39,7 +43,7 @@ h=rep(h,'</style>',css)
 TAG='Free apps for your salah, your time and your wealth, to help you be ready to meet Allah.'
 h=h.replace('Free apps for salah, Quran, zikr and daily life.',TAG).replace('Rabb Reconnect: free apps for salah, Quran, zikr and daily life.',TAG.replace('Free','Rabb Reconnect: free'))
 h=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Rabb Reconnect: free apps for your salah, your time and your wealth, with more on the way.',h)
-h=re.sub(r'(<meta name="claude:search" content=")[^"]*',r'\1Launch home page for Rabb Reconnect, free apps for Muslims. Apps that are ready open in one tap from a green panel; a second panel shows the icons of apps coming soon. A hub or landing page.',h)
+h=re.sub(r'(<meta name="claude:search" content=")[^"]*',r'\1Launch home page for Rabb Reconnect, free apps for Muslims. Apps that are ready open in one tap from coloured boxes, Salah Reconnect and Time and Wealth Reconnect; another panel shows the icons of apps coming soon. A hub or landing page.',h)
 h=rep(h,'All 14 apps are saved here',f'All {len(now)} apps are saved here'); h=rep(h,'Audio, videos and the league still need a connection.','Videos still need a connection.')
 h=rep(h,', unless you join the Khatm30days league','')
 if mock:
