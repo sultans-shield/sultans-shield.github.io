@@ -69,10 +69,12 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="nod"><span class="s">Name of the day</span><p class="ar" lang="ar" id="dA"></p><b id="dT"></b><span id="dM"></span></div>
 <div class="ring"><svg viewBox="0 0 180 180" id="ring" aria-hidden="true"></svg><div><b id="rN">0</b><span>of 99 memorised</span></div></div>
 <p class="s" id="hS"></p>
-<button class="lk" id="hKn">I already know some names</button><div class="go2"><a href="#learn" id="hGo">Start today's names</a><a href="#learn" id="hBr">Browse all 99 names</a><a href="#nasheed">Listen to the nasheed</a></div>
+<button class="lk" id="hKn">I already know some names</button><div class="kpb" id="kph1" hidden></div>
+<div class="go2"><a href="#learn" id="hGo">Start today's names</a><a href="#learn" id="hBr">Browse all 99 names</a><a href="#nasheed">Listen to the nasheed</a></div>
 <div class="hq" style="font-style:normal"><p class="ar" lang="ar" style="font-size:26px;line-height:1.8;color:#fff;margin:0">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ</p><p style="margin:2px 0 0"><i>"Allah: there is no god but Him. His are the most beautiful names."</i> <a href="https://quran.com/20/8" target="_blank" rel="noopener">Taha 20:8</a></p>
 <p class="ar" lang="ar" style="font-size:26px;line-height:1.8;color:#fff;margin:14px 0 0">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا</p><p style="margin:2px 0 0"><i>"To Allah belong the most beautiful names, so call on Him by them."</i> <a href="https://quran.com/7/180" target="_blank" rel="noopener">al-A'raf 7:180</a></p></div>
 <p class="hq">"Allah has ninety-nine Names, one hundred less one; whoever memorises them will enter Paradise." <a href="https://sunnah.com/bukhari:7392" target="_blank" rel="noopener">Sahih al-Bukhari 7392</a></p>
+<p><a href="#saved" style="color:inherit">Keep my progress safe</a></p>
 <details class="srcs"><summary>Sources</summary><dl>
 <dt>"His are the most beautiful names"</dt><dd>Quran, <a href="https://quran.com/20/8" target="_blank" rel="noopener">Taha 20:8</a> and <a href="https://quran.com/7/180" target="_blank" rel="noopener">al-A'raf 7:180</a></dd><dt>The 99 Names and their virtue</dt><dd><a href="https://sunnah.com/bukhari:7392" target="_blank" rel="noopener">Sahih al-Bukhari 7392</a> and <a href="https://sunnah.com/muslim:2677a" target="_blank" rel="noopener">Sahih Muslim 2677</a></dd>
 <dt>The list of names used here</dt><dd><a href="https://sunnah.com/tirmidhi:3507" target="_blank" rel="noopener">Jami' at-Tirmidhi 3507</a>, graded weak; the list is thought to be added by a narrator (<a href="https://sunnah.com/bulugh:1382" target="_blank" rel="noopener">Bulugh al-Maram 1382</a>)</dd>
@@ -100,7 +102,7 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="sts"><div><b id="p1"></b><span>memorised</span></div><div><b id="p2"></b><span>learning</span></div><div><b id="p3"></b><span>due for review today</span></div><div><b id="p4"></b><span>day streak</span></div></div>
 <h3>All 99</h3><p class="s">Gold: memorised. Outlined: learning. Tap a number to open the name.</p><div class="grid" id="grid"></div>
 <div class="card"><b>Quizzes</b><p class="s" id="pq"></p></div>
-<button class="wide" id="clr">Clear my progress</button><p class="s">Your progress stays on this phone. Nothing is sent to us (<a href="/screentime/">details</a>).</p>
+<a class="wide" style="border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none" href="#saved">Keep my progress safe</a><button class="wide" id="clr">Clear my progress</button><p class="s">Your progress stays on this phone. Nothing is sent to us (<a href="/screentime/">details</a>).</p>
 </div></section>
 
 <section id="nasheed" hidden><div class="v"><h2>Nasheed</h2><p><b>99 Names of Allah</b> by Kamal Uddin, from the album <i>In the Name of Allah</i> (2005).</p>
@@ -118,6 +120,53 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="kq"><label for="kn">I know the first</label><input id="kn" type="number" inputmode="numeric" min="1" max="99" placeholder="25"><button type="button" id="kg">Tick them</button></div></div>
 <div id="kl"></div><div class="kb"><button class="wide p" style="margin:0" id="ks"></button></div></form></dialog>
 
+<style>.kpb{width:100%;max-width:420px;margin-top:22px;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);text-align:left}.kpb h3{margin:0;color:#fff}.kpb a{display:grid;place-items:center;min-height:52px;border-radius:14px;background:#fff;color:#b8264f;font-weight:700;text-decoration:none;margin-top:12px}.kpb button{border:0;background:none;color:#fff;text-decoration:underline;padding:0;margin-top:6px}
+#saved .kpw,#kpd .kpw{display:grid;place-items:center;width:100%;min-height:54px;border-radius:14px;margin-top:14px}#saved h3{margin:30px 0 6px}#saved p,#kpd p{margin:8px 0 0}#saved .kpc,#saved .kpn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px}#saved .kpl{border:0;background:none;color:var(--rose);text-decoration:underline;padding:0}#kpm{font-weight:700;color:var(--rose)}
+#kpd{width:calc(100% - 32px);max-width:480px;height:fit-content;max-height:85vh;margin:auto;border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink);overflow:auto}#kpd::backdrop{background:rgba(0,0,0,.45)}#kpd h3{margin:0}#kpd textarea{width:100%;box-sizing:border-box;margin-top:12px;font:14px/1.4 monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}#kpd label{display:flex;gap:10px;align-items:center;margin-top:12px}#kpd input[type=checkbox]{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--rosebg)}</style>
+<section id="saved" hidden><div class="v"><h2>Keep my progress safe</h2><div id="kps"></div><input type="file" id="kpf" accept=".json,application/json" aria-label="Choose a saved copy" hidden></div></section>
+<dialog id="kpd" aria-labelledby="kph"><h3 id="kph" tabindex="-1"></h3><div id="kpi"></div><button class="kpw" id="kpx">Cancel</button></dialog>
+<script>
+// Keeps progress safe. The storage key never changes, and old saves must keep loading. Each day's first visit keeps an untouched
+// copy before the app reads or changes anything, and the newest five stay on the phone. Nothing here is sent anywhere.
+// Browsers, Home Screen apps and phones each keep their own progress, so people carry it over by copy and paste or by a file.
+window.Keep=(K=>{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),js=t=>{try{return JSON.parse(t)}catch(e){return null}};
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const CP=K+'_copy_',copies=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(CP)).sort().reverse()}catch(e){return[]}},now=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)};
+const keep=raw=>{if(raw&&put(CP+now(),raw))for(const k of copies().slice(5))del(k)};
+let last=get(K),saves=true,bad=false,cfg=null,msg='';try{msg=sessionStorage.getItem(K+'_msg')||'';sessionStorage.removeItem(K+'_msg')}catch(e){}
+if(isO(js(last))){if(!copies().some(k=>k.startsWith(CP+now().slice(0,10))))keep(last)}else if(last){bad=true;if(!get(K+'_unread'))put(K+'_unread',last)}
+// If the phone's storage is full, the oldest copies make way for the progress itself.
+const save=S=>{const r=JSON.stringify(S);saves=put(K,r);for(const k of copies().reverse()){if(saves)break;del(k);saves=put(K,r)}if(saves)last=r};
+const clear=()=>{for(const k of[...copies(),K+'_unread'])del(k);bad=false};
+const ICON=navigator.standalone===true,say=t=>{$('kpm').textContent=t},pop=(t,h)=>{$('kph').textContent=t;$('kpi').innerHTML=h;if(!$('kpd').open)$('kpd').showModal();$('kph').focus()};
+const swap=(raw,m)=>{keep(get(K));$('kpd').close();if(!put(K,raw)){say('There is no room left on this phone, so nothing was changed.');return}last=raw;try{sessionStorage.setItem(K+'_msg',m)}catch(e){}history.replaceState(null,'','#saved');location.reload()};
+const offer=o=>{const B=isO(o)?cfg.clean(o):null;if(!B||!cfg.any(B)){$('kpd').close();say('There is no '+cfg.name+' progress in that copy.');return}const A=JSON.parse(JSON.stringify(cfg.state())),q=cfg.ask&&cfg.any(A)&&cfg.ask(A,B);
+ pop('Bring this progress in?',`<p>Found ${esc(cfg.says(B))}.</p><p class="s">It is added to what is here now. ${esc(cfg.rule)}</p>${q?`<label><input type="checkbox" id="kpq" checked><span>${esc(q)}</span></label>`:''}<button class="kpw p" id="kpo">Bring it in</button>`);
+ $('kpo').onclick=()=>{put(K+'_mv','1');swap(JSON.stringify(cfg.merge(A,B,!q||$('kpq').checked)),'Your progress is here. Brought in: '+cfg.says(B)+'.')}};
+const pack=()=>JSON.stringify({app:K,at:new Date().toISOString(),data:cfg.state()}),read=t=>{const o=js(t);return isO(o)&&o.app===K?o.data:null};
+const copyAll=async()=>{const t=pack();try{await navigator.clipboard.writeText(t);say('Copied. Now open the app where you want your progress, go to "Keep my progress safe" and tap "Paste my progress".')}catch(e){pop('Copy your progress',`<p class="s">Select everything in the box and copy it.</p><textarea id="kpt" rows="6" readonly aria-label="Your progress">${esc(t)}</textarea>`);$('kpt').focus();$('kpt').select()}};
+const pasteAll=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(read(t))return offer(read(t));
+ pop('Paste your progress','<p class="s">Copy it first where you used the app before. Then press and hold in this box and choose Paste.</p><textarea id="kpt" rows="5" aria-label="Paste here"></textarea><p id="kpe" role="alert" style="color:var(--rose)"></p><button class="kpw p" id="kpg">Continue</button>');$('kpg').onclick=()=>{const o=read($('kpt').value.trim());if(o)offer(o);else $('kpe').textContent='That is not '+cfg.name+' progress. Tap "Copy my progress" in the other place, then try again.'}};
+const file=async()=>{if(window.claude){say('This view cannot save files. Use Copy my progress instead.');return}const n=K+'-progress-'+now().slice(0,10)+'.json',fl=new File([pack()],n,{type:'application/json'}),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let sent=false;
+ if(ios&&navigator.canShare?.({files:[fl]}))try{await navigator.share({files:[fl]});sent=true}catch(e){if(e.name==='AbortError'){say('Not saved.');return}}
+ if(!sent){const a=document.createElement('a'),u=URL.createObjectURL(fl);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}say('Copy made. Look for '+n+' in your files.')};
+const show=()=>{const S=cfg.state(),c=copies().map(k=>{const o=js(get(k)),d=isO(o)&&cfg.clean(o);return d&&cfg.any(d)?{k,d}:null}).filter(Boolean),L=k=>{const d=new Date(k.slice(CP.length));return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+k.slice(CP.length+11,CP.length+16)},paste=ICON&&!cfg.any(S),m=msg;msg='';
+ $('kps').innerHTML=`<p>Updates to the app keep your progress. It is stored on this phone only, in the browser you are using now.</p><p class="s"><b>${cfg.any(S)?'Here now: '+esc(cfg.says(S))+'.':'Nothing is saved here yet.'}</b></p><p id="kpm" role="status">${esc(m)}</p>
+ ${saves?'':'<div class="kpn"><b>This browser is not saving</b><p>It may be in private mode, or full.</p></div>'}${bad?'<div class="kpn"><b>Your progress could not be read</b><p>The app has kept it aside. Go back to an earlier copy below, or bring in one you saved.</p></div>':''}
+ <h3>Move it on this phone</h3><p class="s">From one browser to another, such as Safari to Chrome, or into the app on your Home Screen. Tap Copy where your progress is now, then open this same page in the other place and tap Paste.</p><button class="kpw ${paste?'':'p'}" id="kpa">Copy my progress</button><button class="kpw ${paste?'p':''}" id="kpb">Paste my progress</button>
+ <h3>Move it to a new phone</h3><p class="s">Save a copy, send the file to yourself, then open this page on the new phone and bring it in. It is also a safe copy to keep in case this phone is lost.</p><button class="kpw p" id="kp1">Save a copy</button><button class="kpw" id="kp2">Bring in a saved copy</button>
+ <h3>Earlier copies on this phone</h3><p class="s">The app keeps the last few by itself, one for each day you open it.</p>${c.length?c.map((x,i)=>`<div class="kpc"><b>${L(x.k)}</b><p class="s">${esc(cfg.says(x.d))}</p><button class="kpl" data-cp="${i}">Go back to this copy</button></div>`).join(''):'<p class="s">None yet.</p>'}
+ <h3>On an iPhone</h3><p class="s">Safari can clear a page's progress if you do not open it for a week. An app on your Home Screen is not cleared this way, but it starts empty, so move your progress into it first.</p>`;
+ $('kpa').onclick=copyAll;$('kpb').onclick=pasteAll;$('kp1').onclick=file;$('kp2').onclick=()=>$('kpf').click();
+ for(const b of $('kps').querySelectorAll('[data-cp]'))b.onclick=()=>{const x=c[+b.dataset.cp];pop('Go back to this copy?',`<p>It holds ${esc(cfg.says(x.d))}, from ${L(x.k)}.</p><p class="s">It replaces what is here now. What is here now is kept as a copy too, so you can change your mind.</p><button class="kpw p" id="kpo">Go back to it</button>`);$('kpo').onclick=()=>swap(get(x.k),'Done. You are back to the copy from '+L(x.k)+'.')}};
+const box=()=>{const b=$('kph1'),h=!saves?['This browser is not saving','It may be in private mode, or full.','What can I do?']:bad?['Your progress could not be read','It has been kept aside, and earlier copies are on this phone.','Get my progress back']:ICON&&!get(K+'_mv')&&!cfg.any(cfg.state())?['Used this in your browser first?','Your progress there does not show here by itself. Bring it over with copy and paste.','Bring my progress here',1]:null;
+ b.hidden=!h;b.innerHTML=h?`<h3>${h[0]}</h3><p class="s">${h[1]}</p><a href="#saved">${h[2]}</a>${h[3]?'<button id="kph2">I have nothing to bring</button>':''}`:'';if($('kph2'))$('kph2').onclick=()=>{put(K+'_mv','1');box()}};
+const init=c=>{cfg=c;$('kpx').onclick=()=>$('kpd').close();$('kpf').onchange=async()=>{const f=$('kpf').files[0];$('kpf').value='';if(!f)return;const o=read(await f.text());if(o)offer(o);else say('That file is not a '+cfg.name+' copy.')};if(cfg.any(cfg.state()))navigator.storage?.persist?.().catch(()=>{});
+ // Another tab may have saved since this one was last looked at. Load its progress rather than write over it.
+ addEventListener('visibilitychange',()=>{if(!document.hidden&&get(K)!==null&&get(K)!==last)location.reload()})};
+return{init,save,clear,show,box}})('asmaulhusna');
+</script>
 <nav aria-label="Main"><div>
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
 <a href="#names"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Names</a>
@@ -131,7 +180,7 @@ const D={"T":[["الرَّحْمٰنُ","Ar-Rahman","The Most Merciful","59:22",
 const K='asmaulhusna',DEF={n:{},pace:3,nd:{d:0,c:0},days:[],qz:{n:0,ok:0,best:0}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K))||{})}catch(e){S={...DEF}}if(typeof S.n!=='object'||!S.n)S.n={};if(!Array.isArray(S.days))S.days=[];
 if(!Number.isInteger(S.b)||S.b<0||S.b>98)S.b=0;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>Keep.save(S);
 const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const IV=[0,1,3,7,16,35],st=i=>{const x=S.n[i];return!x?'n':x.lv>=3?'m':'l'},due=i=>S.n[i]&&S.n[i].due<=day();
 const SURA='https://quran.com/',ref=t=>{const r=t[3],v=t[4];if(r.startsWith('s:'))return`From the Sunnah: <a href="https://sunnah.com/${r.slice(2)}" target="_blank" rel="noopener">${r.slice(2).replace('abudawud:','Sunan Abi Dawud ')}</a>`;
@@ -225,16 +274,25 @@ const progV=()=>{$('p1').textContent=T.filter((_,i)=>st(i)==='m').length;$('p2')
  $('grid').innerHTML=T.map((t,i)=>`<button class="${st(i)==='m'?'m':st(i)==='l'?'l':''}" data-i="${i}" aria-label="${i+1}, ${t[1]}">${i+1}</button>`).join('');
  $('pq').textContent=S.qz.n?`${S.qz.ok} of ${S.qz.n} answers right (${Math.round(S.qz.ok/S.qz.n*100)}%). Best quiz: ${S.qz.best} out of 10.`:'No quizzes yet. Try one on the Memorise tab.'};
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openName(+b.dataset.i)};
-$('clr').onclick=()=>{if(confirm('Clear all your progress on this phone? This cannot be undone.')){S={...DEF,n:{},nd:{d:0,c:0},days:[],qz:{n:0,ok:0,best:0}};save();go()}};
+$('clr').onclick=()=>{if(confirm('Clear all your progress on this phone? This cannot be undone.')){Keep.clear();S={...DEF,n:{},nd:{d:0,c:0},days:[],qz:{n:0,ok:0,best:0}};save();go()}};
 
 // Nasheed
 $('sg').innerHTML=T.map((t,i)=>t[5]?`<button data-i="${i}">${t[1]}<span class="ar" lang="ar">${t[0]}</span></button>`:'').join('');
 $('sg').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openName(+b.dataset.i)};
 $('xn').innerHTML=X.map(x=>`<div class="xn"><b>${x[1]}</b><span class="ar" lang="ar">${x[0]}</span><span>${x[2]} · ${ref([x[0],x[1],x[2],x[3],''])}</span></div>`).join('');
 
-const VW=['home','names','learn','progress','nasheed'];
-const go=()=>{home();namesV();todayV();progV();if(M==='b')browseV();if(M==='q')quizV();if(M==='o')orderV()};
-const view=()=>{const v=VW.includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const x of VW)$(x).hidden=x!==v;
+// For the "Keep my progress safe" page. Only known fields are taken from a copy, each as the type it should be.
+const whole=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,DM=1e6;
+Keep.init({name:'Al-Asma-ul-Husna',state:()=>S,rule:'Nothing already here is removed.',any:o=>Object.keys(o.n||{}).length>0||(o.qz||{}).n>0,
+ says:o=>{const v=Object.values(o.n||{}),m=v.filter(x=>x.lv>=3).length,q=(o.qz||{}).n||0;return`${m} ${m===1?'name':'names'} memorised, ${v.length-m} being learned${q?` and ${q} quiz ${q===1?'answer':'answers'}`:''}`},
+ clean:o=>{const r={n:{},pace:[1,3,5].includes(o.pace)?o.pace:3,nd:o.nd&&whole(o.nd.d,0,DM)&&whole(o.nd.c,-99,99)?{d:o.nd.d,c:o.nd.c}:{d:0,c:0},days:(Array.isArray(o.days)?o.days:[]).filter(d=>whole(d,0,DM)),qz:{n:0,ok:0,best:0},qa:{},b:whole(o.b,0,98)?o.b:0};
+  for(let i=0;i<99;i++){const x=(o.n||{})[i];if(x&&whole(x.lv,1,5)&&whole(x.due,0,DM))r.n[i]={lv:x.lv,due:x.due};const a=(o.qa||{})[i];if(whole(a,1,DM))r.qa[i]=a}for(const k of['n','ok','best','r','l']){const x=(o.qz||{})[k];if(whole(x,0,DM))r.qz[k]=x}return r},
+ // The further a name has got, the more it counts. Quiz totals come from whichever side has answered more, so nothing is counted twice.
+ merge:(A,B)=>{if(!Object.keys(A.n).length)A.pace=B.pace;for(const i in B.n){const a=A.n[i],b=B.n[i];if(!a||b.lv>a.lv||b.lv===a.lv&&b.due>a.due)A.n[i]=b}A.days=[...new Set([...A.days,...B.days])].sort((a,b)=>a-b).slice(-400);
+  if(B.nd.d>A.nd.d)A.nd=B.nd;else if(B.nd.d===A.nd.d)A.nd.c=Math.max(A.nd.c,B.nd.c);const best=Math.max(A.qz.best||0,B.qz.best);if(B.qz.n>A.qz.n){A.qz=B.qz;A.qa=B.qa}A.qz={...A.qz,best};if(!A.b)A.b=B.b;return A}});
+const VW=['home','names','learn','progress','nasheed','saved'];
+const go=()=>{home();Keep.box();namesV();todayV();progV();if(M==='b')browseV();if(M==='q')quizV();if(M==='o')orderV()};
+const view=()=>{const v=VW.includes(location.hash.slice(1))?location.hash.slice(1):'home';if(v==='saved')Keep.show();for(const x of VW)$(x).hidden=x!==v;
  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);go();if(!(v==='names'&&open>=0))scrollTo(0,0)};
 addEventListener('hashchange',view);view();addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
