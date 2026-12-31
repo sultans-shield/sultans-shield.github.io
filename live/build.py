@@ -42,7 +42,7 @@ TAG='Free apps for wudhu, salah and your day.'
 h=h.replace('Free apps for salah, Quran, zikr and daily life.',TAG).replace('Rabb Reconnect: free apps for salah, Quran, zikr and daily life.','Rabb Reconnect: free apps for wudhu, salah and your day.')
 h=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Rabb Reconnect: free apps for wudhu, salah and your day, with more on the way.',h)
 h=re.sub(r'(<meta name="claude:search" content=")[^"]*',r'\1Launch home page for Rabb Reconnect, free apps for Muslims. Apps that are ready open in one tap from a green panel; a second panel shows the icons of apps coming soon. A hub or landing page.',h)
-h=rep(h,'All 13 apps are saved here',f'All {len(now)} apps are saved here'); h=rep(h,'Audio, videos and the league still need a connection.','Videos still need a connection.')
+h=rep(h,'All 14 apps are saved here',f'All {len(now)} apps are saved here'); h=rep(h,'Audio, videos and the league still need a connection.','Videos still need a connection.')
 h=rep(h,', unless you join the Khatm30days league','')
 if mock:
     h=re.sub(r"<script>if\('serviceWorker'.*?</script>",'',h,flags=re.S)
@@ -56,7 +56,7 @@ shutil.copytree(src/'icons',out/'icons')
 for a in now+['about']: shutil.copytree(src/a,out/a)
 s=(src/'screentime/index.html').read_text()
 s=rep(s,"Sultan's Shield","Rabb Reconnect",0)
-s=rep(s," Wealth Reconnect and Dua Reconnect don't keep a count at all.",''); s,n=re.subn(r'<p class="s">Until 28 December 2026.*?</p>','',s); assert n==1
+s=rep(s," Wealth Reconnect, Dua Reconnect and Seerah Reconnect don't keep a count at all.",''); s,n=re.subn(r'<p class="s">Until 28 December 2026.*?</p>','',s); assert n==1
 (out/'screentime').mkdir(); (out/'screentime/index.html').write_text(s)
 w=(src/'sw.js').read_text()
 w,n=re.subn(r'APPS=\[[^\]]*\]','APPS='+repr(now),w); assert n==1

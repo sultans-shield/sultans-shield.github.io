@@ -11,6 +11,7 @@ Free apps for Quran and salah, at https://sultans-shield.github.io/
 - waqtreconnect: Time Reconnect (was Waqt Reconnect), a day planner built around salah
 - amanahreconnect: Wealth Reconnect (was Amanah Reconnect), a family preparation record, money tracker and Hanafi Zakat calculator. Sends nothing and keeps no screen time tally
 - duareconnect: daily duas and adhkar by time and occasion, each with its source. Not yet reviewed by a scholar. Sends nothing and keeps no screen time tally
+- seerahreconnect: thirty daily steps through the Prophet's life, from Yaqeen Institute with sunnah.com as backup. Not yet reviewed by a scholar. Sends nothing and keeps no screen time tally. Not in live/build.py's lists yet
 - flight-salah: prayer times on a flight. sw.js keeps it working offline
 
 The apps don't send usage counts. The small screen time script on most pages only adds to `ss_time` in the phone's own storage, for the /screentime/ page. The Khatm30days league is the only feature that stores anything online.
