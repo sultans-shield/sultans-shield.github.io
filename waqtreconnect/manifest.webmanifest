@@ -1,6 +1,6 @@
 {
- "name": "Waqt Reconnect",
- "short_name": "Waqt",
+ "name": "Time Reconnect",
+ "short_name": "Time",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
