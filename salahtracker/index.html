@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="SalahTracker"><meta name="mobile-web-app-capable" content="yes">
 <title>SalahTracker</title>
-<meta name="description" content="Track your five daily prayers and jama'ah, work out and make up Qada-e-Umri, and count your adhkar.">
-<link rel="canonical" href="https://sultans-shield.github.io/salahtracker/"><meta property="og:url" content="https://sultans-shield.github.io/salahtracker/"><meta property="og:title" content="SalahTracker"><meta property="og:description" content="Track your five daily prayers and jama'ah, work out and make up Qada-e-Umri, and count your adhkar.">
+<meta name="description" content="Track your five daily prayers and jama'ah, work out and make up Qadha-e-Umri, and count your adhkar.">
+<link rel="canonical" href="https://sultans-shield.github.io/salahtracker/"><meta property="og:url" content="https://sultans-shield.github.io/salahtracker/"><meta property="og:title" content="SalahTracker"><meta property="og:description" content="Track your five daily prayers and jama'ah, work out and make up Qadha-e-Umri, and count your adhkar.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1b160c);--card:light-dark(#fff,#2a2314);--ink:light-dark(#33270f,#f4eedf);--soft:light-dark(#6b5a38,#cbbd9c);--line:light-dark(#e7dcc3,#4a3e24);--deep:#5c4211;--gold:light-dark(#a87a1c,#e8b74f);--rose:light-dark(#b8264f,#ff8fa9);--rosebg:#c92f5a;--ok:light-dark(#2f7a4f,#6fd39a)}
@@ -38,11 +38,12 @@ nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px
 #di{width:calc(100% - 32px);max-width:480px;max-height:85vh;border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink)}#di::backdrop{background:rgba(0,0,0,.45)}#di textarea{width:100%;margin-top:12px;font:14px/1.4 monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}#saved ol{padding-left:22px;margin:8px 0 0}#saved .lk{border:0;background:none;color:var(--rose);text-decoration:underline;padding:0}
 /* Today */
 .day{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:8px}.day button{padding:0;font-size:22px}.day div{text-align:center}.day b{display:block;font-size:19px}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.pr .n{font-weight:700;font-size:19px}.pr .n small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
-.tk{display:grid;justify-items:center;gap:2px;min-width:72px;min-height:58px;padding:6px 8px;border-radius:12px;font-size:13px;color:var(--soft)}.tk i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);font-style:normal;font-weight:700;color:#fff}.tk[aria-pressed=true]{color:var(--ink);font-weight:700}.tk[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}.tk.jm[aria-pressed=true] i{background:var(--gold);border-color:var(--gold)}.tk:disabled{opacity:.35}
-.ms{grid-column:1/-1;justify-self:start;min-height:36px;padding:2px 0;border:0;background:none;color:var(--rose);font-size:14px;text-decoration:underline}
+.pr{padding:14px 0;border-bottom:1px solid var(--line)}.pr .n{font-weight:700;font-size:19px}.pr .n small{font-weight:400;font-size:14px;color:var(--soft);margin-left:8px}
+.op{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.op.w3 .tk:first-child{grid-column-start:2}
+.tk{display:grid;justify-items:center;gap:2px;min-height:58px;padding:6px 2px;border-radius:12px;font-size:13px;color:var(--soft)}.tk i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);font-style:normal;font-weight:700;color:light-dark(#fff,#1b160c)}.tk[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--tc)}.tk[aria-pressed=true] i{background:var(--tc);border-color:var(--tc)}.tk{--tc:var(--ok)}.tk.o-j{--tc:var(--gold)}.tk.o-q{--tc:light-dark(#2b6788,#86c5e6)}.tk.o-x{--tc:var(--rose)}
+.ms{margin:8px 0 0;font-size:14px;color:var(--soft)}
 .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rw b{font-size:28px;color:var(--gold)}
-/* Qada */
+/* Qadha */
 .qr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.qr b{font-size:19px}.qr span{display:block;font-size:14px;color:var(--soft)}.qr button{min-width:48px;padding:0 12px}
 .big{font-size:40px;font-weight:700;font-family:"Reem Kufi",sans-serif;color:var(--gold);line-height:1.1}
 /* Adhkar */
@@ -58,10 +59,10 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 #shm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end}#shm>div{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:auto}#shm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}#shm .g a,#shm .g button{display:grid;place-items:center;min-height:56px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:none}
 .tbr{display:flex;align-items:center;gap:14px}@media(max-width:350px){.tb,.tbr{gap:8px}.tb .allapps,.tb .shr{font-size:14px;gap:4px}.tb .shr{padding:0 9px}}</style></head><body>
 
-<section id="home"><div class="v"><h1>SalahTracker</h1><p>Your daily prayers, your Qada, your adhkar.</p>
+<section id="home"><div class="v"><h1>SalahTracker</h1><p>Your daily prayers, your Qadha, your adhkar.</p>
 <div class="dots" id="dots"></div>
 <p id="verdict"></p><p class="s" id="hs"></p>
-<div class="stats"><div><b id="h1"></b><span>day streak</span></div><div><b id="h2"></b><span>in jama'ah this week</span></div><div><b id="h3"></b><span>Qada left</span></div></div>
+<div class="stats"><div><b id="h1"></b><span>day streak</span></div><div><b id="h2"></b><span>in jama'ah this week</span></div><div><b id="h3"></b><span>Qadha outstanding</span></div></div>
 <div class="mvb" id="hS" hidden></div>
 <div class="go2"><a href="#today">Mark today's prayers</a><a href="#adhkar">Adhkar</a></div>
 <p><a href="#saved" style="color:inherit">Keep my prayer log safe</a></p>
@@ -70,20 +71,21 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <dt>Jama'ah is 27 or 25 times better</dt><dd><a href="https://sunnah.com/bukhari:645" target="_blank" rel="noopener">Sahih al-Bukhari 645</a> and <a href="https://sunnah.com/bukhari:646" target="_blank" rel="noopener">646</a></dd>
 <dt>Jumu'ah</dt><dd><a href="https://sunnah.com/muslim:857b" target="_blank" rel="noopener">Sahih Muslim 857</a></dd>
 <dt>Seventy times in Ramadan</dt><dd><a href="https://sunnah.com/mishkat:1965" target="_blank" rel="noopener">Mishkat al-Masabih 1965</a>, graded weak</dd>
-<dt>Making up a missed prayer</dt><dd><a href="https://sunnah.com/bukhari:597" target="_blank" rel="noopener">Sahih al-Bukhari 597</a> and <a href="https://sunnah.com/muslim:684" target="_blank" rel="noopener">Sahih Muslim 684</a></dd><dt>Qada, puberty and Witr in the Hanafi school</dt><dd><a href="https://shamela.ws/book/12117/116" target="_blank" rel="noopener">Nur al-Idah, p. 92</a> and <a href="https://shamela.ws/book/14262/438" target="_blank" rel="noopener">Kanz al-Daqa'iq, p. 573</a></dd>
+<dt>Making up a missed prayer</dt><dd><a href="https://sunnah.com/bukhari:597" target="_blank" rel="noopener">Sahih al-Bukhari 597</a> and <a href="https://sunnah.com/muslim:684" target="_blank" rel="noopener">Sahih Muslim 684</a></dd><dt>Qadha, puberty and Witr in the Hanafi school</dt><dd><a href="https://shamela.ws/book/12117/116" target="_blank" rel="noopener">Nur al-Idah, p. 92</a> and <a href="https://shamela.ws/book/14262/438" target="_blank" rel="noopener">Kanz al-Daqa'iq, p. 573</a></dd>
 <dt>Adhkar, from sunnah.com</dt><dd>Sahih Muslim <a href="https://sunnah.com/muslim:2137" target="_blank" rel="noopener">2137</a>, <a href="https://sunnah.com/muslim:408" target="_blank" rel="noopener">408</a>, <a href="https://sunnah.com/muslim:2702" target="_blank" rel="noopener">2702</a>, <a href="https://sunnah.com/muslim:597" target="_blank" rel="noopener">597</a> and <a href="https://sunnah.com/muslim:2704" target="_blank" rel="noopener">2704</a>; Sahih al-Bukhari <a href="https://sunnah.com/bukhari:3370" target="_blank" rel="noopener">3370</a>, <a href="https://sunnah.com/bukhari:6307" target="_blank" rel="noopener">6307</a>, <a href="https://sunnah.com/bukhari:6406" target="_blank" rel="noopener">6406</a>, <a href="https://sunnah.com/bukhari:6403" target="_blank" rel="noopener">6403</a> and <a href="https://sunnah.com/bukhari:6409" target="_blank" rel="noopener">6409</a></dd></dl></details>
 </div><footer><p>Made by Mr A Sultan, who also shares tips on avoiding scams at <a href="https://www.instagram.com/sultans.shield" target="_blank" rel="noopener">@sultans.shield</a>.</p><a class="mo" href="../">More free apps</a></footer></section>
 
 <section id="today" hidden><div class="v"><h2>Today</h2>
 <div class="day"><button id="dp" aria-label="Previous day">‹</button><div><b id="dt"></b><span class="s" id="dh"></span></div><button id="dn" aria-label="Next day">›</button></div>
+<p class="s">Qadha: you made it up the same day. Missed: you still owe it, so it goes on your <a href="#qada">Qadha Outstanding</a> list.</p>
 <div id="prs"></div>
 <div class="card"><div class="rw"><span>Good deeds for this day, at least</span><b id="pts">0</b></div><p class="s" id="ptx"></p></div>
-<div class="note"><b>How the counter works</b>Every good deed is written as at least ten (<a href="https://quran.com/6/160" target="_blank" rel="noopener">al-An'am 6:160</a>), so a prayer alone counts 10. Prayer in jama'ah is 27 times better than alone (<a href="https://sunnah.com/bukhari:645" target="_blank" rel="noopener">Bukhari 645</a>; 25 times in <a href="https://sunnah.com/bukhari:646" target="_blank" rel="noopener">Bukhari 646</a>), so it counts 270. <span id="rmn"></span> Only Allah knows the true reward. This is just to keep you going.</div>
+<div class="note"><b>How the counter works</b>Every good deed is written as at least ten (<a href="https://quran.com/6/160" target="_blank" rel="noopener">al-An'am 6:160</a>), so a prayer alone counts 10, and so does Qadha. Prayer in jama'ah is 27 times better than alone (<a href="https://sunnah.com/bukhari:645" target="_blank" rel="noopener">Bukhari 645</a>; 25 times in <a href="https://sunnah.com/bukhari:646" target="_blank" rel="noopener">Bukhari 646</a>), so it counts 270. <span id="rmn"></span> Only Allah knows the true reward. This is just to keep you going.</div>
 <label class="mt" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="rmd" style="width:26px;height:26px;margin:0;flex:none;accent-color:var(--rosebg)"> Count the Ramadan ×70 in Ramadan</label>
 <p class="s">Some scholars mention it, from a narration graded weak (<a href="https://sunnah.com/mishkat:1965" target="_blank" rel="noopener">Mishkat 1965</a>).</p>
 </div></section>
 
-<section id="qada" hidden><div class="v"><h2>Qada-e-Umri</h2>
+<section id="qada" hidden><div class="v"><h2>Qadha-e-Umri</h2>
 <p>Most classical scholars say that a missed fard prayer, whether missed through forgetting, sleep or past neglect, stays as a debt to be made up. People with years of missed prayers estimate how many they owe since reaching puberty, then pray them steadily alongside their daily prayers until the debt is clear.</p><p class="s">The Prophet ﷺ said that whoever forgets a prayer should pray it when they remember it, and that there is no other expiation for it (<a href="https://sunnah.com/bukhari:597" target="_blank" rel="noopener">Sahih al-Bukhari 597</a>, <a href="https://sunnah.com/muslim:684" target="_blank" rel="noopener">Sahih Muslim 684</a>).</p>
 <div id="qt"></div>
 <h3 id="qch">Work out what you owe</h3>
@@ -97,7 +99,7 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <label class="mt">Days of bleeding after each birth, on average<input type="number" id="nd" inputmode="numeric" min="0" max="40"></label>
 <p class="s">Salah is not owed for days of a period or bleeding after birth, so these are taken off.</p></div>
 <div id="cres" class="note" hidden></div>
-<button class="wide p" id="cuse" hidden>Use this as my Qada</button>
+<button class="wide p" id="cuse" hidden>Use this as my Qadha</button>
 </div>
 <div class="note"><b>Good to know</b>Witr is included, because in the Hanafi school it is made up too. With many to make up, intend "the first Fajr I owe", then the next, and so on (<a href="https://shamela.ws/book/12117/116" target="_blank" rel="noopener">Nur al-Idah, p. 92</a>). If there are no signs of puberty, the Hanafi fatwa is 15 years; the earliest is 12 for boys and 9 for girls (<a href="https://shamela.ws/book/14262/438" target="_blank" rel="noopener">Kanz al-Daqa'iq, p. 573</a>). Make sincere tawbah too, and keep going. Allah sees the effort.</div>
 </div></section>
@@ -108,7 +110,7 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <div class="sts"><div><b id="p1"></b><span>day streak, all five prayed</span></div><div><b id="p2"></b><span>best streak</span></div><div><b id="p3"></b><span>prayers in the last 30 days</span></div><div><b id="p4"></b><span>of them in jama'ah</span></div></div>
 <h3>Last 5 weeks</h3><p class="s">Green: all five prayed. Gold: some prayed. Tap a day to open it.</p><div class="cal" id="cal"></div>
 <div class="card"><div class="rw"><span>Good deeds this week, at least</span><b id="pw">0</b></div><div class="rw mt"><span>Since you started</span><b id="pa">0</b></div></div>
-<h3>Qada made up</h3><div id="pq"></div>
+<h3>Qadha made up</h3><div id="pq"></div>
 <a class="wide" style="border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none" href="#saved">Keep my prayer log safe</a>
 <button class="wide" id="clr">Clear all my data</button>
 <p class="s">Everything stays on this phone. Nothing is sent to us (<a href="/screentime/">details</a>).</p>
@@ -121,7 +123,7 @@ a.allapps{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding
 <nav aria-label="Main"><div>
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
 <a href="#today"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Today</a>
-<a href="#qada"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>Qada</a>
+<a href="#qada"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>Qadha</a>
 <a href="#adhkar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/></svg>Adhkar</a>
 <a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
 </div></nav>
@@ -151,8 +153,11 @@ let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{d
 const hdate=k=>{if(!HF)return null;try{const o={};for(const p of HF.formatToParts(parse(k)))o[p.type]=parseInt(p.value,10);const y=o.year||o.relatedYear;return o.day&&HM[o.month-1]&&y>1300&&y<1700?{d:o.day,m:o.month,y}:null}catch(e){return null}};
 const ramadan=k=>{const h=hdate(k);return!!h&&h.m===9},hij=k=>{const h=hdate(k);return h?`${h.d} ${HM[h.m-1]} ${h.y}\u00a0AH`:''};
 const fri=k=>parse(k).getDay()===5;
-// Good-deed estimate: at least 10 for a prayer, 27 times that in jama'ah, and ×70 for fard in Ramadan if switched on.
-const pts=(k,p,r)=>{if(!r||!r.p)return 0;let v=10;if(r.j)v*=27;if(S.rm&&ramadan(k)&&p!=='w')v*=70;return v};
+// What is marked for a prayer: j jama'ah, p prayed, q Qadha (made up the same day), x missed, '' nothing.
+// Qadha is saved as prayed with q added, so copies of the app from before this option still read it as prayed.
+const mark=x=>!x?'':x.j?'j':x.p?(x.q?'q':'p'):x.x?'x':'';
+// Good-deed estimate: at least 10 for a prayer, Qadha included, 27 times that in jama'ah, and ×70 for fard in Ramadan if switched on.
+const pts=(k,p,r)=>{if(!r||!r.p)return 0;let v=10;if(mark(r)==='q')return v;if(r.j)v*=27;if(S.rm&&ramadan(k)&&p!=='w')v*=70;return v};
 const dayPts=k=>{const d=S.d[k]||{};return PR.reduce((t,[p])=>t+pts(k,p,d[p]),0)};
 const full=k=>{const d=S.d[k]||{};return FARD.every(p=>d[p]&&d[p].p)},some=k=>{const d=S.d[k]||{};return FARD.some(p=>d[p]&&d[p].p)};
 const streak=()=>{let k=today(),n=0;if(!full(k))k=add(k,-1);while(full(k)){n++;k=add(k,-1)}return n};
@@ -175,29 +180,29 @@ const todayV=()=>{const k=cur,d=S.d[k]||{},r=ramadan(k),t=today();
  $('dh').textContent=(k===t||k===add(t,-1)?parse(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · ':'')+hij(k)+(r?' · Ramadan':'');
  $('dn').disabled=k>=t;
  $('prs').innerHTML=PR.map(([p,nm])=>{const x=d[p]||{},w=p==='w',ju=p==='z'&&fri(k),jOK=!w||r;
-  return`<div class="pr"><span class="n">${ju?'Jumu\'ah':nm}<small>${w?'Wajib in the Hanafi school':ju?'Or Zuhr, if you could not attend':'Fard'}</small></span>
-  <button class="tk" data-p="${p}" data-f="p" aria-pressed="${!!x.p}"><i>${x.p?'✓':''}</i>Prayed</button>
-  ${jOK?`<button class="tk jm" data-p="${p}" data-f="j" aria-pressed="${!!x.j}"><i>${x.j?'✓':''}</i>Jama'ah</button>`:'<span></span>'}
-  ${x.p?'':x.x?`<button class="ms" data-p="${p}" data-f="u">Added to Qada · undo</button>`:`<button class="ms" data-p="${p}" data-f="x">Missed it? Add to Qada</button>`}</div>`}).join('');
- $('pts').textContent=nf(dayPts(k));const jj=PR.filter(([p])=>d[p]&&d[p].j).length,pp=PR.filter(([p])=>d[p]&&d[p].p).length;
- $('ptx').textContent=pp?`${pp} prayed${jj?`, ${jj} in jama'ah`:''}${fri(k)&&d.z&&d.z.j?'. On Jumu\'ah, the one who listens to the khutbah in silence is forgiven until the next Friday, and three days more (Sahih Muslim 857, on sunnah.com).':''}${S.rm&&r?'. Ramadan ×70 counted.':''}`:'Tap Prayed, and Jama\'ah if you prayed with others.';
+  const m=mark(x),b=(f,t)=>`<button class="tk o-${f}" data-p="${p}" data-f="${f}" aria-pressed="${m===f}"><i>${m===f?(f==='x'?'✕':'✓'):''}</i>${t}</button>`,nn=ju?'Jumu\'ah':nm;
+  return`<div class="pr"><span class="n">${nn}<small>${w?'Wajib in the Hanafi school':ju?'Or Zuhr, if you could not attend':'Fard'}</small></span>
+  <div class="op${jOK?'':' w3'}" role="group" aria-label="${nn}">${jOK?b('j','Jama\'ah'):''}${b('p','Prayed')}${b('q','Qadha')}${b('x','Missed')}</div>${m==='x'?'<p class="ms">Added to Qadha Outstanding. Tap Missed again to undo.</p>':''}</div>`}).join('');
+ $('pts').textContent=nf(dayPts(k));const jj=PR.filter(([p])=>d[p]&&d[p].j).length,pp=PR.filter(([p])=>d[p]&&d[p].p).length,qq=PR.filter(([p])=>mark(d[p])==='q').length;
+ $('ptx').textContent=pp?`${pp} prayed${jj?`, ${jj} in jama'ah`:''}${qq?`, ${qq} as Qadha`:''}${fri(k)&&d.z&&d.z.j?'. On Jumu\'ah, the one who listens to the khutbah in silence is forgiven until the next Friday, and three days more (Sahih Muslim 857, on sunnah.com).':''}${S.rm&&r?'. Ramadan ×70 counted.':''}`:'Tap Jama\'ah if you prayed with others, or Prayed if you prayed alone.';
  $('rmn').textContent=r?'It is Ramadan, so fard prayers are multiplied by 70 if the box below is ticked.':'';$('rmd').checked=S.rm};
-$('prs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||roll())return;const k=cur,p=b.dataset.p,f=b.dataset.f,d=S.d[k]=S.d[k]||{},x=d[p]=d[p]||{};
- if(f==='p'){x.p=!x.p;if(!x.p)x.j=false;else if(x.x){x.x=false;qAdj(p,-1)}}
- else if(f==='j'){x.j=!x.j;if(x.j)x.p=true;if(x.x){x.x=false;qAdj(p,-1)}}
- else if(f==='x'){x.x=true;qAdj(p,1)}else if(f==='u'){x.x=false;qAdj(p,-1)}
- if(!x.p&&!x.j&&!x.x)delete d[p];if(!Object.keys(d).length)delete S.d[k];save();go()};
+$('prs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||roll())return;const k=cur,p=b.dataset.p,f=b.dataset.f,d=S.d[k]=S.d[k]||{},was=mark(d[p]),to=was===f?'':f;
+ // One answer for each prayer. Tapping the chosen one clears it. Only Missed is on the Qadha Outstanding list.
+ if(was==='x')qAdj(p,-1);if(to==='x')qAdj(p,1);
+ if(!to)delete d[p];else d[p]=to==='x'?{x:true}:{p:true,j:to==='j',...(to==='q'?{q:true}:{})};if(!Object.keys(d).length)delete S.d[k];save();go()};
 $('dp').onclick=()=>{cur=add(cur,-1);todayV()};$('dn').onclick=()=>{if(cur<today()){cur=add(cur,1);todayV()}};
 $('rmd').onchange=()=>{S.rm=$('rmd').checked;save();go()};
 
-// Qada
-const qAdj=(p,n)=>{S.q=S.q||{f:0,z:0,a:0,m:0,i:0,w:0};S.q[p]=Math.max(0,(S.q[p]||0)+n)};
+// Qadha
+const qAdj=(p,n)=>{S.q=S.q||{f:0,z:0,a:0,m:0,i:0,w:0};const fit=()=>{if((S.qd[p]||0)>S.q[p])S.qd[p]=S.q[p]};S.q[p]=S.q[p]||0;
+ // Never more made up than owed, or the next missed prayer would not show as outstanding.
+ fit();S.q[p]=Math.max(0,S.q[p]+n);fit()};
 const qadaV=()=>{const q=S.q;$('qch').textContent=q?'Work it out again':'Work out what you owe';
  if(!q){$('qt').innerHTML='';}else{const left=qLeft(),tot=PR.reduce((t,[p])=>t+(q[p]||0),0),done=tot-left,days=Math.ceil(Math.max(...PR.map(([p])=>Math.max(0,(q[p]||0)-(S.qd[p]||0))))/S.pace);
   const fin=new Date();fin.setDate(fin.getDate()+days);
-  $('qt').innerHTML=`<div class="card"><div class="rw"><span>Still to make up</span><span class="big">${nf(left)}</span></div><div class="bar"><b style="width:${tot?done/tot*100:0}%"></b></div><p class="s">${nf(done)} made up so far${left?`. At ${S.pace} of each a day, you finish around ${fin.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}, in sha Allah.`:'. Alhamdulillah, all clear.'}</p>
+  $('qt').innerHTML=`<div class="card"><div class="rw"><span>Qadha Outstanding</span><span class="big">${nf(left)}</span></div><div class="bar"><b style="width:${tot?done/tot*100:0}%"></b></div><p class="s">${nf(done)} made up so far${left?`. At ${S.pace} of each a day, you finish around ${fin.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}, in sha Allah.`:'. Alhamdulillah, all clear.'}</p>
   <label class="mt">How many of each prayer a day?<select id="pace">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===S.pace?'selected':''}>${n} of each, ${n*6} prayers a day</option>`).join('')}</select></label>
-  ${PR.map(([p,nm])=>{const l=Math.max(0,(q[p]||0)-(S.qd[p]||0));return`<div class="qr"><span><b>${nm}</b><span>${nf(l)} left of ${nf(q[p]||0)}</span></span><button data-q="${p}" data-n="-1" aria-label="Undo one ${nm}">−</button><button class="p" data-q="${p}" data-n="1" ${l?'':'disabled'}>Made one up</button></div>`}).join('')}
+  ${PR.map(([p,nm])=>{const l=Math.max(0,(q[p]||0)-(S.qd[p]||0));return`<div class="qr"><span><b>${nm}</b><span>${nf(l)} outstanding of ${nf(q[p]||0)}</span></span><button data-q="${p}" data-n="-1" aria-label="Undo one ${nm}">−</button><button class="p" data-q="${p}" data-n="1" ${l?'':'disabled'}>Made one up</button></div>`}).join('')}
   <button class="wide" id="qall">I made up one of each today</button></div>`;
   $('pace').onchange=e=>{S.pace=+e.target.value;save();qadaV()};$('qall').onclick=()=>{for(const[p]of PR)if((q[p]||0)>(S.qd[p]||0))S.qd[p]=(S.qd[p]||0)+1;S.qlog=S.qlog||{};S.qlog[today()]=(S.qlog[today()]||0)+6;save();go()}}
  const c=S.calc;for(const b of $('sx').children)b.setAttribute('aria-pressed',b.dataset.k===c.sx);$('fem').hidden=c.sx!=='f';
@@ -212,7 +217,7 @@ const calcV=()=>{const c=S.calc;for(const[id,f]of[['dob','dob'],['pub','pub'],['
  r.hidden=false;u.hidden=!owe;r.innerHTML=`<b>About ${nf(owe)} of each prayer</b>That is ${nf(owe*6)} prayers in all: Fajr, Zuhr, Asr, Maghrib, Isha and Witr. It covers ${(days/365.25).toFixed(1)} years${off?`, less ${nf(off)} days of periods and bleeding after birth`:''}${+c.shr?`, less the ${c.shr}% you prayed`:''}. At one of each a day, that is about ${(owe/365.25).toFixed(1)} years.`};
 $('sx').onclick=e=>{const b=e.target.closest('button');if(b){S.calc.sx=b.dataset.k;if(S.calc.sx==='m'&&S.calc.pub<12)S.calc.pub=12;save();qadaV()}};
 for(const id of['dob','pub','reg','shr','hd','nb','nd'])$(id).oninput=()=>{S.calc[id]=$(id).value;save();calcV()};
-$('cuse').onclick=()=>{if(!S.cn)return;if(S.qc&&!confirm('Replace your current Qada numbers with this new estimate? What you have made up so far is kept.'))return;
+$('cuse').onclick=()=>{if(!S.cn)return;if(S.qc&&!confirm('Replace your current Qadha numbers with this new estimate? What you have made up so far is kept.'))return;
  const ex={};for(const k in S.d)for(const[p]of PR)if(S.d[k][p]&&S.d[k][p].x)ex[p]=(ex[p]||0)+1;
  S.q={};for(const[p]of PR)S.q[p]=S.cn+(ex[p]||0);S.qc=S.cn;save();go();scrollTo(0,0)};
 $('qt').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const p=b.dataset.q,n=+b.dataset.n;S.qd[p]=Math.max(0,Math.min(S.q[p]||0,(S.qd[p]||0)+n));S.qlog=S.qlog||{};S.qlog[today()]=Math.max(0,(S.qlog[today()]||0)+n);save();go()};
@@ -239,24 +244,24 @@ const progV=()=>{const t=today();let n=0,j=0,w=0,all=0;for(let i=0;i<30;i++){con
  const st=parse(add(t,-34));const off=(st.getDay()+6)%7;let h='';for(const x of['M','T','W','T','F','S','S'])h+=`<div style="border:0">${x}</div>`;for(let i=0;i<off;i++)h+='<div style="border:0"></div>';
  for(let i=34;i>=0;i--){const k=add(t,-i),d=S.d[k]||{},c=FARD.filter(p=>d[p]&&d[p].p).length;h+=`<div class="${c===5?'f':c?'h':''} ${k===t?'t':''}" data-k="${k}" role="button" tabindex="0" aria-label="${parse(k).toDateString()}, ${c} of 5"><b>${parse(k).getDate()}</b>${c}/5</div>`}
  $('cal').innerHTML=h;
- $('pq').innerHTML=S.q?`<p>${nf(PR.reduce((s,[p])=>s+(S.qd[p]||0),0))} made up, ${nf(qLeft())} to go. <a href="#qada">Open Qada</a></p>`:'<p class="s">Not set up yet. <a href="#qada">Work out your Qada</a></p>'};
+ $('pq').innerHTML=S.q?`<p>${nf(PR.reduce((s,[p])=>s+(S.qd[p]||0),0))} made up, ${nf(qLeft())} outstanding. <a href="#qada">Open Qadha</a></p>`:'<p class="s">Not set up yet. <a href="#qada">Work out your Qadha</a></p>'};
 $('cal').onclick=e=>{const c=e.target.closest('[data-k]');if(c){cur=c.dataset.k;location.hash='#today'}};
-$('clr').onclick=()=>{if(confirm('Delete every prayer, Qada and adhkar record on this phone? This cannot be undone.')){for(const k of[...copies(),K+'_unread'])localStorage.removeItem(k);BAD=false;S={...DEF,d:{},qd:{},c:{},calc:{...DEF.calc}};save();go()}};
+$('clr').onclick=()=>{if(confirm('Delete every prayer, Qadha and adhkar record on this phone? This cannot be undone.')){for(const k of[...copies(),K+'_unread'])localStorage.removeItem(k);BAD=false;S={...DEF,d:{},qd:{},c:{},calc:{...DEF.calc}};save();go()}};
 
 // Keeping the log safe: a file the person saves, copies kept on the phone, and moving from the old web address.
 // Phones keep each web address's log apart. The old address is written in two parts so the live build does not change it.
 const OLD='https://sultans-shield.github'+'.io',NEW='https://rabbreconnect.co'+'.uk',isOld=location.origin===OLD,isNew=location.origin===NEW,ICON=navigator.standalone===true,DAYK=/^\d{4}-\d\d-\d\d$/,PK=PR.map(p=>p[0]);
 const num=x=>Number.isFinite(+x)?Math.max(0,Math.min(1e6,Math.round(+x))):0,tot=o=>PK.reduce((t,p)=>t+num((o||{})[p]),0),pl=(n,a,b)=>nf(n)+' '+(n===1?a:b);
 const cnt=o=>({p:Object.values(o.d||{}).reduce((t,x)=>t+PK.filter(p=>x&&x[p]&&x[p].p).length,0),m:tot(o.qd),q:o.q?tot(o.q):0,x:Object.values(o.d||{}).length});
-const any=o=>{const c=cnt(o);return c.p+c.m+c.q+c.x>0},says=o=>{const c=cnt(o);return pl(c.p,'prayer','prayers')+' marked'+(c.q?`, and ${nf(c.m)} of ${nf(c.q)} Qada made up`:'')};
+const any=o=>{const c=cnt(o);return c.p+c.m+c.q+c.x>0},says=o=>{const c=cnt(o);return pl(c.p,'prayer','prayers')+' marked'+(c.q?`, and ${nf(c.m)} of ${nf(c.q)} Qadha made up`:'')};
 // A file can come from anywhere, so only known fields are taken, each as the type it should be.
 const incoming=o=>{if(!isO(o)||!isO(o.d))return null;const nums=q=>isO(q)?Object.fromEntries(PK.map(p=>[p,num(q[p])])):null,days=l=>isO(l)?Object.fromEntries(Object.entries(l).filter(([k])=>DAYK.test(k)).map(([k,n])=>[k,num(n)])):{},r={d:{},q:nums(o.q),qd:nums(o.qd)||{},qlog:days(o.qlog),c:{},cd:DAYK.test(o.cd)?o.cd:''};
- for(const k in o.d)if(DAYK.test(k)&&isO(o.d[k]))for(const p of PK){const x=o.d[k][p];if(isO(x)&&(x.p||x.j||x.x))(r.d[k]=r.d[k]||{})[p]={p:!!(x.p||x.j),j:!!x.j,x:!!x.x&&!x.p&&!x.j}}
+ for(const k in o.d)if(DAYK.test(k)&&isO(o.d[k]))for(const p of PK){const x=o.d[k][p];if(isO(x)&&(x.p||x.j||x.x))(r.d[k]=r.d[k]||{})[p]={p:!!(x.p||x.j),j:!!x.j,x:!!x.x&&!x.p&&!x.j,...(x.q&&x.p&&!x.j?{q:true}:{})}}
  if(isO(o.c))for(const d of DK)if(o.c[d.id])r.c[d.id]=num(o.c[d.id]);if(o.qc)r.qc=num(o.qc);if(o.cn)r.cn=num(o.cn);r.pace=Math.min(5,num(o.pace)||1);const c=isO(o.calc)?o.calc:{};r.calc={sx:c.sx==='f'?'f':'m',dob:DAYK.test(c.dob)?c.dob:'',reg:DAYK.test(c.reg)?c.reg:'',shr:['25','50','75'].includes(String(c.shr))?String(c.shr):'0'};for(const f of['pub','hd','nb','nd'])r.calc[f]=c[f]===undefined?DEF.calc[f]:num(c[f]);return r};
 // Adds B to A. Nothing in A is removed, and bringing the same log in twice does not count anything twice.
 const inside=(b,a)=>PK.every(p=>num((b.qd||{})[p])<=num((a.qd||{})[p]))&&Object.keys(b.qlog||{}).every(k=>num(b.qlog[k])<=num((a.qlog||{})[k]));
 const merge=(A,B)=>{const missed=(o,p)=>Object.values(o.d).filter(x=>x[p]&&x[p].x).length,base=(o,p)=>Math.max(0,num((o.q||{})[p])-missed(o,p)),bs=PK.map(p=>A.q&&A.qc?base(A,p):Math.max(base(A,p),base(B,p)));
- for(const k in B.d){const a=A.d[k]=A.d[k]||{};for(const p in B.d[k]){const x=a[p]||{},y=B.d[k][p],pr=!!(x.p||y.p);a[p]={p:pr,j:!!(x.j||y.j),x:!pr&&!!(x.x||y.x)}}}
+ for(const k in B.d){const a=A.d[k]=A.d[k]||{};for(const p in B.d[k]){const x=a[p]||{},y=B.d[k][p],pr=!!(x.p||y.p);const ms=[mark(x),mark(y)];a[p]={p:pr,j:!!(x.j||y.j),x:!pr&&!!(x.x||y.x),...(ms.includes('q')&&!ms.includes('p')&&!ms.includes('j')?{q:true}:{})}}}
  if(A.q||B.q){A.q={};PK.forEach((p,i)=>A.q[p]=bs[i]+missed(A,p))}
  // Made-up counts: an earlier state of the same log adds nothing, a log brought before adds only what is new in it, and any other log is added.
  A.qlog=A.qlog||{};if(inside(A,B)){A.qd={...B.qd};A.qlog={...B.qlog}}else if(!inside(B,A)){const z=A.br&&inside(A.br,B)?A.br:{qd:{},qlog:{}};for(const p of PK)A.qd[p]=num(A.qd[p])+num(B.qd[p])-num((z.qd||{})[p]);for(const k in B.qlog)A.qlog[k]=num(A.qlog[k])+B.qlog[k]-num((z.qlog||{})[k])}
@@ -279,7 +284,7 @@ const PATH='/salahtracker/',answer=(from,src,fn)=>{const f=e=>{if(e.origin===fro
 const give=()=>{const w=window.open(NEW+PATH+'#bring');if(!w){location.href=NEW+PATH+'#bring';return}answer(NEW,w,d=>{if(!d.ask)return false;w.postMessage({app:K,raw:get(K)},NEW)})};
 const bring=()=>{const w=window.open(OLD+PATH+'#send','salahold');if(!w){say('Your browser stopped the old address from opening. Allow pop-ups for this page and try again.');return}say('Looking at the old address…');const tm=setTimeout(()=>say('The old address did not answer. Open the app the way you used to, go to "Keep my prayer log safe" and tap Copy my log, then paste it here.'),2e4);answer(OLD,w,d=>{if(!('raw'in d))return false;clearTimeout(tm);say('');offer(parsed(d.raw),'old')})};
 const saved=()=>{const c=copies().map(k=>{const o=parsed(get(k));return isO(o)&&isO(o.d)&&any(o)?{k,o}:null}).filter(Boolean),L=k=>{const[d,t]=k.slice(CP.length).split('T');return parse(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+t.slice(0,5)},msg=SM;SM='';
- $('sv').innerHTML=`<p>Updates to the app keep your prayers, Qada and adhkar. They are stored on this phone only, so save a copy now and then in case the phone is lost or its browser is cleared.</p>
+ $('sv').innerHTML=`<p>Updates to the app keep your prayers, Qadha and adhkar. They are stored on this phone only, so save a copy now and then in case the phone is lost or its browser is cleared.</p>
  <p class="s"><b>${any(S)?'Here now: '+says(S)+'.':'Nothing is marked here yet.'}</b></p><p id="sm1" role="status" style="color:var(--gold);font-weight:700">${esc(msg)}</p>
  ${saves?'':'<div class="note"><b>This browser is not saving</b>It may be in private mode, or full.</div>'}${BAD?'<div class="note"><b>Your log could not be read</b>The app has kept it aside. Go back to an earlier copy below, or bring in one you saved.</div>':''}
  ${isOld?`<h3>Move to the new site</h3><p class="s">The app is now at rabbreconnect.co.uk.</p>${ICON?'':'<button class="wide p" id="s6">Move my log to the new site</button><p class="s">Use this if you open the new site in this browser. It opens in a new tab and shows what it found. Tap Bring it in. Nothing here is removed.</p>'}<p class="s">${ICON?'Tap':'If that does not work, or you use an iPhone Home Screen icon, tap'} Copy my log below. Then open the new app, tap "Keep my prayer log safe" on its Home page, and tap Paste my log.</p>`:''}
@@ -310,8 +315,8 @@ addEventListener('visibilitychange',()=>{if(!document.hidden&&get(K)!==null&&get
 let day=today();const roll=()=>{const t=today();if(t===day)return false;if(cur===day)cur=t;day=t;go();return true};setInterval(roll,1000);addEventListener('visibilitychange',roll);addEventListener('pageshow',roll);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script>
-<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share SalahTracker</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Track your prayers and jama'ah, make up Qada-e-Umri, and count your adhkar.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
-<script>{const U="https://sultans-shield.github.io/salahtracker/",T="Track your prayers and jama'ah, make up Qada-e-Umri, and count your adhkar. Free, from Rabb Reconnect:",e=encodeURIComponent,m=document.getElementById("shm");
+<div id="shm" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div><h3 id="shh" style="margin:0">Share SalahTracker</h3><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Track your prayers and jama'ah, make up Qadha-e-Umri, and count your adhkar.</p><div class="g" id="shg"></div><button id="shx" style="margin-top:12px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700">Close</button></div></div>
+<script>{const U="https://sultans-shield.github.io/salahtracker/",T="Track your prayers and jama'ah, make up Qadha-e-Umri, and count your adhkar. Free, from Rabb Reconnect:",e=encodeURIComponent,m=document.getElementById("shm");
 const ap=[["WhatsApp","https://wa.me/?text="+e(T+" "+U)],["Telegram","https://t.me/share/url?url="+e(U)+"&text="+e(T)],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(U)],["X","https://x.com/intent/post?text="+e(T)+"&url="+e(U)],["Email","mailto:?subject="+e("SalahTracker")+"&body="+e(T+" "+U)]];
 document.getElementById("shg").innerHTML=ap.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button id="shc">Copy link</button>';
 document.getElementById("shc").onclick=async function(){try{await navigator.clipboard.writeText(U);this.textContent="Copied"}catch(x){prompt("Copy this link",U)}};
