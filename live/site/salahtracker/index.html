@@ -145,8 +145,11 @@ const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMon
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 const nf=n=>Math.round(n).toLocaleString('en-GB');
 // Ramadan is month 9 of the Hijri calendar (Umm al-Qura). Local moon sighting can differ by a day.
-const ramadan=k=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(parse(k)).find(p=>p.type==='month').value==='9'}catch(e){return false}};
-const hij=k=>{try{return new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(parse(k))}catch(e){return''}};
+// Some Android phones know the Islamic date but not its month names ("23 July 1448 BC"), so only numbers are taken from the phone.
+const HM=['Muharram','Safar','Rabi\' al-Awwal','Rabi\' al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Sha\'ban','Ramadan','Shawwal','Dhul Qa\'dah','Dhul Hijjah'];
+let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});if(!/islamic/.test(HF.resolvedOptions().calendar))HF=null}catch(e){HF=null}
+const hdate=k=>{if(!HF)return null;try{const o={};for(const p of HF.formatToParts(parse(k)))o[p.type]=parseInt(p.value,10);const y=o.year||o.relatedYear;return o.day&&HM[o.month-1]&&y>1300&&y<1700?{d:o.day,m:o.month,y}:null}catch(e){return null}};
+const ramadan=k=>{const h=hdate(k);return!!h&&h.m===9},hij=k=>{const h=hdate(k);return h?`${h.d} ${HM[h.m-1]} ${h.y}\u00a0AH`:''};
 const fri=k=>parse(k).getDay()===5;
 // Good-deed estimate: at least 10 for a prayer, 27 times that in jama'ah, and ×70 for fard in Ramadan if switched on.
 const pts=(k,p,r)=>{if(!r||!r.p)return 0;let v=10;if(r.j)v*=27;if(S.rm&&ramadan(k)&&p!=='w')v*=70;return v};
